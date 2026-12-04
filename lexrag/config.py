@@ -16,7 +16,7 @@ CONFIGS_DIR = ROOT_DIR / "configs"
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql+psycopg://lexrag:lexrag@localhost:5432/lexrag",
+    "postgresql+psycopg://lexrag:lexrag@localhost:5433/lexrag",
 )
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 CACHE_DIR = Path(os.getenv("CACHE_DIR", ".cache"))
