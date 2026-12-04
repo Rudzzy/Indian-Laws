@@ -1,0 +1,33 @@
+[project]
+name = "lexrag"
+version = "0.1.0"
+description = "Cited Q&A over Indian statutes, with a rigorous evaluation harness."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2.3",
+    "pgvector>=0.3.6",
+    "pydantic>=2.10.0",
+    "pymupdf>=1.25.0",
+    "pytesseract>=0.3.13",
+    "sentence-transformers>=3.3.1",
+    "rank-bm25>=0.2.2",
+    "google-genai>=1.0.0",
+    "pandas>=2.2.3",
+    "numpy>=2.0.0",
+    "matplotlib>=3.9.2",
+    "pytest>=8.3.4",
+    "python-dotenv>=1.0.1",
+    "tenacity>=9.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
