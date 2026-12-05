@@ -15,6 +15,8 @@ class Section(BaseModel):
     text: str
     page_start: int
     page_end: int
+    is_repealed: bool = False
+    footnotes: list[str] = []
 
 
 class Chunk(BaseModel):
