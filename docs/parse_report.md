@@ -78,7 +78,7 @@
 ### `rte_2009` — Right of Children to Free and Compulsory Education Act
 - Expected: 39, Found: 39 (Repealed: 0), Empty: 0, Duplicates: 0, Markers stripped: 13, Page numbers removed: 20, >20k: 0, <30 (non-repealed): 0
 - Shortest 5 (active): §28 (134c), §20 (150c), §10 (212c), §30 (280c), §17 (291c)
-- Longest 5 (active): §2 (4222c), §38 (3513c), §8 (2252c), §12 (2104c), §21 (1798c)
+- Longest 5 (active): §2 (4222c), §38 (3513c), §12 (2104c), §8 (1736c), §9 (1714c)
 
 ### `pocso_2012` — Protection of Children from Sexual Offences Act
 - Expected: 47, Found: 47 (Repealed: 0), Empty: 0, Duplicates: 0, Markers stripped: 18, Page numbers removed: 20, >20k: 0, <30 (non-repealed): 0

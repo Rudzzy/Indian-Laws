@@ -17,6 +17,7 @@ class Section(BaseModel):
     page_end: int
     is_repealed: bool = False
     footnotes: list[str] = []
+    state_amendments: list[str] = []
 
 
 class Chunk(BaseModel):

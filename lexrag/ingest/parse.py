@@ -52,6 +52,24 @@ REPEALED_PLACEHOLDER_RE = re.compile(
     r"(?:\[?(?:Repealed|Omitted)\.?(?:\]|\.?$)|(?:Rep\.|Repealed|Omitted)\s+by\b)",
     re.IGNORECASE,
 )
+STATE_AMENDMENT_START_RE = re.compile(
+    r"(?:^|\n)\s*(?:"
+    r"STATE\s+AMENDMENT[S]?\b"
+    r"|\[Vide\s+[A-Za-z\s]+Act\s+\d+\s+of\s+\d{4}[^\]]*\]"
+    r"|[A-Z][A-Za-z\s&]{2,40}\n\s*Amendment\s+of\s+section\b"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def _split_state_amendments(text: str) -> tuple[str, list[str]]:
+    """Split trailing state-amendment blocks from central statutory text."""
+    m = STATE_AMENDMENT_START_RE.search(text)
+    if not m:
+        return text, []
+    central = text[: m.start()].strip()
+    sa_block = text[m.start() :].strip()
+    return central, ([sa_block] if sa_block else [])
 
 
 def _load_manifest(manifest_path: Path = MANIFEST_PATH) -> dict[str, dict[str, str]]:
@@ -351,6 +369,7 @@ def parse_pages_to_sections(
                 initial_open=open_amendment_depth,
             )
             markers_stripped_total += stripped_cnt
+            body, state_amends = _split_state_amendments(body)
             clean_title = strip_amendment_markers(cur_title)[0] if cur_title else None
 
             fns: list[str] = []
@@ -371,6 +390,7 @@ def parse_pages_to_sections(
                     page_end=cur_page_end,
                     is_repealed=_is_repealed_section(body),
                     footnotes=fns,
+                    state_amendments=state_amends,
                 )
             )
         cur_no = None

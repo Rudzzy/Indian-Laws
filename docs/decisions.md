@@ -19,3 +19,8 @@
 - **What**: Footnotes stored in `Section.footnotes` are page-level (extracted from the bottom of PDF pages on which a section spans) rather than section-level, and are never indexed into vector/BM25 stores or used for T05 candidate question drafting.
 - **Why**: Statutory PDFs place footnotes at the page footer without unambiguous section boundaries (e.g. a footnote on page 32 may reference a neighboring section). Keeping them separate prevents cross-section contamination during retrieval and evaluation.
 - **Alternatives**: Mapping footnotes to sections via regex on `"s. N"` inside footnote text; error-prone and unnecessary since footnotes describe amendment history rather than substantive rules.
+
+## D6: State amendments policy (`Section.state_amendments`)
+- **What**: Added `state_amendments: list[str] = []` to `Section` in `lexrag/types.py` and split trailing `STATE AMENDMENT` / `[Vide ... Act ...]` / `<State>\nAmendment of section` blocks out of `Section.text`.
+- **Why**: Keeps central statutory text clean and avoids state-specific variations polluting central-law indexing (T07) and T05 candidate question drafting.
+- **Alternatives**: Keeping state amendments inline in `Section.text`; risks generating questions or answers that conflate a single state's amendment with central law.

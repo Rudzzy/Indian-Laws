@@ -71,3 +71,17 @@ def test_parse_pages_to_sections_strips_subheadings_and_asterisks():
     assert len(secs) == 2
     assert "AGGRAVATED" not in secs[0].text
     assert "*" not in secs[0].text
+
+def test_parse_pages_extracts_state_amendments():
+    pages = [
+        "1. Short title.—This Act applies to all.\n"
+        "5. Revocation.—A proposal may be revoked.\n"
+        "STATE AMENDMENT\n"
+        "Uttar Pradesh\n"
+        "Amendment of section 5 of Act (9 of 1872).—In section 5, insert Explanation.",
+    ]
+    secs = parse_pages_to_sections("contract_1872", "Indian Contract Act", pages)
+    assert len(secs) == 2
+    assert secs[1].text == "Revocation.—A proposal may be revoked."
+    assert len(secs[1].state_amendments) == 1
+    assert "Uttar Pradesh" in secs[1].state_amendments[0]
