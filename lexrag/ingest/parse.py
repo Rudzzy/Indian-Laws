@@ -33,11 +33,11 @@ END_OF_SECTIONS_RE = re.compile(
 
 MAX_SECTION_CHARS = 20_000
 MIN_SECTION_CHARS = 30
-REPEALED_BODY_RE = re.compile(
-    r"^\s*(?:\[[^\]]+\]\.?\s*)?(?:\[?(?:Repealed|Omitted)\b|\bRep\.\s+by\b|\bOmitted\s+by\b)",
+REPEALED_PLACEHOLDER_RE = re.compile(
+    r"^\s*(?:\[[^\]]{1,250}\]\.?\s*[-—–.]*\s*)?"
+    r"(?:\[?(?:Repealed|Omitted)\.?(?:\]|\.?$)|(?:Rep\.|Repealed|Omitted)\s+by\b)",
     re.IGNORECASE,
 )
-REPEALED_ANY_RE = re.compile(r"\b(?:Rep\.\s+by|Omitted\s+by|Repealed|Omitted)\b", re.IGNORECASE)
 
 
 def _load_manifest(manifest_path: Path = MANIFEST_PATH) -> dict[str, dict[str, str]]:
@@ -236,11 +236,7 @@ def _is_valid_next_section(
 
 def _is_repealed_section(text: str) -> bool:
     t = text.strip()
-    if REPEALED_BODY_RE.match(t):
-        return True
-    if len(t) < 250 and REPEALED_ANY_RE.search(t):
-        return True
-    return False
+    return bool(REPEALED_PLACEHOLDER_RE.match(t))
 
 
 def parse_pages_to_sections(
@@ -265,6 +261,7 @@ def parse_pages_to_sections(
     seen_nos: set[str] = set()
     last_base = 0
     current_chapter: Optional[str] = None
+    expect_chapter_title = False
     in_arrangement = False
     markers_stripped_total = 0
 
@@ -336,7 +333,20 @@ def parse_pages_to_sections(
 
             if CHAPTER_RE.match(line):
                 current_chapter = strip_amendment_markers(re.sub(r"\s+", " ", line))[0]
+                expect_chapter_title = True
                 continue
+
+            if expect_chapter_title:
+                expect_chapter_title = False
+                if (
+                    not sec_re.match(line)
+                    and len(line) <= 120
+                    and any(c.isalpha() for c in line)
+                    and line == line.upper()
+                ):
+                    title_clean = strip_amendment_markers(re.sub(r"\s+", " ", line))[0]
+                    current_chapter = f"{current_chapter}: {title_clean}"
+                    continue
 
             m = sec_re.match(line)
             if m:
