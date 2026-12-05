@@ -14,3 +14,8 @@
 - **What**: Added `is_repealed: bool = False` and `footnotes: list[str] = []` with defaults to `Section` in `lexrag/types.py`.
 - **Why**: To separate bottom-of-page statutory footnotes (detected by font size and page y-position) from section body text, and to flag repealed/omitted sections so they can be excluded from indexing (T07) and candidate question generation (T05).
 - **Alternatives**: Dropping footnotes completely or filtering repealed sections during chunking; storing them on `Section` keeps raw parsed metadata auditable while preserving backwards compatibility.
+
+## D6: Footnotes policy (page-level only)
+- **What**: Footnotes stored in `Section.footnotes` are page-level (extracted from the bottom of PDF pages on which a section spans) rather than section-level, and are never indexed into vector/BM25 stores or used for T05 candidate question drafting.
+- **Why**: Statutory PDFs place footnotes at the page footer without unambiguous section boundaries (e.g. a footnote on page 32 may reference a neighboring section). Keeping them separate prevents cross-section contamination during retrieval and evaluation.
+- **Alternatives**: Mapping footnotes to sections via regex on `"s. N"` inside footnote text; error-prone and unnecessary since footnotes describe amendment history rather than substantive rules.

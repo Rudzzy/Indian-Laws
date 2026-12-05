@@ -17,10 +17,6 @@ logger = logging.getLogger(__name__)
 MANIFEST_PATH = DATA_DIR / "manifest.csv"
 CHAPTER_RE = re.compile(r"^(?:\d+\s*\[)*CHAPTER\s+[IVXLC0-9]+(?:\s*[-—:.]?\s*.*)?$", re.IGNORECASE)
 SECTION_RE = re.compile(r"^\s*((?:\d+\s*\[)+)?(\d+[A-Z]{0,2})\.\s*((?:\d+\[)?[^\d\s.].+)$")
-FOOTNOTE_TEXT_RE = re.compile(
-    r"^(?:\d+\.|\*)\s*(?:Subs\.|Ins\.|Omitted|Rep\.|Repealed|Clause|Section|The\s+words)",
-    re.IGNORECASE,
-)
 ARRANGEMENT_RE = re.compile(r"^(?:ARRANGEMENT|ARRENGMENT)\s+OF\s+SECTIONS$|^CONTENTS$", re.IGNORECASE)
 BODY_START_RE = re.compile(
     r"^(?:BE\s+it\s+enacted|It\s+is\s+hereby\s+enacted|An\s+Act\s+to\s+)",
@@ -34,6 +30,20 @@ END_OF_SECTIONS_RE = re.compile(
     r"^(?:\d+\[)*(?:THE\s+)?(?:FIRST|SECOND|THIRD|FOURTH|FIFTH)?\s*SCHEDULE(?:\s*[.—\-\]]|$)"
     r"|^STATEMENT\s+OF\s+OBJECTS\s+AND\s+REASONS",
 )
+
+FOOTNOTE_START_RE = re.compile(
+    r"^\s*(?:"
+    r"(?:\*?\d+\.|\*+)\s*(?:Subs\.|Ins\.|Omitted|Rep\.|Repealed|Amended|Added|"
+    r"The\s+(?:words|word|brackets|figures|letters|expression|Act|Chapters)|Clause|Cl\.|"
+    r"Sub-clause|Sub-section|Section|Proviso|Explanation|For\s+[\"“]|w\.e\.f\.|See\s+|Vide\s+|"
+    r"S\.\s+\d+|Ss\.\s+|Now\s+|Cf\.|As\s+to\s+|In\s+s\.|appointed\s+to\s+prepare|"
+    r"\[?(?:Subs|Ins|Omitted|Rep)\b|\d{1,2}(?:st|nd|rd|th)\s+[A-Z][a-z]+,?\s+\d{4})"
+    r"|\*+\.\s*(?:Vide|The|Subs|Ins|Omitted|Rep|See|\d+\.)"
+    r")",
+    re.IGNORECASE,
+)
+ASTERISK_LINE_RE = re.compile(r"^\s*(?:\d+\s*)?(?:\*\s*)+$")
+SUBHEADING_RE = re.compile(r"^[A-Z]\s*\.[—–-]\s*[A-Z][A-Z0-9\s,()'’—–-]+$")
 
 MAX_SECTION_CHARS = 20_000
 MIN_SECTION_CHARS = 30
@@ -62,10 +72,13 @@ def _detect_body_font_size(doc: pymupdf.Document) -> float:
     return sizes.most_common(1)[0][0] if sizes else 11.0
 
 
-def strip_amendment_markers(text: str) -> tuple[str, int]:
-    """Strip inline amendment markers like '1[' and their matching ']', returning (cleaned, count)."""
+def strip_amendment_markers(
+    text: str,
+    initial_open: int = 0,
+) -> tuple[str, int, int]:
+    """Strip inline amendment markers ('N[') and matching ']', returning (cleaned, stripped_count, remaining_open)."""
     out: list[str] = []
-    stack: list[bool] = []  # True = strip matching ']', False = keep matching ']'
+    stack: list[bool] = [True] * initial_open
     count = 0
     i = 0
     n = len(text)
@@ -85,20 +98,25 @@ def strip_amendment_markers(text: str) -> tuple[str, int]:
             out.append(ch)
         elif ch == "]":
             if stack and stack.pop():
-                pass  # drop matching ']' for amendment marker
+                pass
             else:
                 out.append(ch)
         else:
             out.append(ch)
         i += 1
-    return "".join(out), count
+    remaining_open = sum(1 for flag in stack if flag)
+    return "".join(out), count, remaining_open
 
 
-def extract_pages_and_footnotes(pdf_path: Path) -> tuple[list[str], list[list[str]]]:
-    """Extract body text per page and separate bottom-of-page footnotes using font size + y-position."""
+def extract_pages_and_footnotes(
+    pdf_path: Path,
+    stats_out: Optional[dict[str, int]] = None,
+) -> tuple[list[str], list[list[str]]]:
+    """Extract body text per page, removing page numbers and separating footnote blocks."""
     pages: list[str] = []
     page_footnotes: list[list[str]] = []
     ocr_warned = False
+    page_numbers_removed = 0
 
     with pymupdf.open(pdf_path) as doc:
         body_size = _detect_body_font_size(doc)
@@ -134,8 +152,17 @@ def extract_pages_and_footnotes(pdf_path: Path) -> tuple[list[str], list[list[st
                     continue
 
             h = float(page.rect.height) or 1.0
+            # Detect optional horizontal separator rule above bottom footnote block
+            sep_ys = [
+                float(d["rect"].y0) / h
+                for d in page.get_drawings()
+                if d["rect"].width > 40 and d["rect"].height < 5 and 0.45 <= (float(d["rect"].y0) / h) <= 0.92
+            ]
+            sep_y = max(sep_ys) if sep_ys else None
+
             body_lines: list[str] = []
             fn_lines: list[str] = []
+            in_footnote_block = False
 
             for b in page.get_text("dict").get("blocks", []):
                 for ln in b.get("lines", []):
@@ -144,7 +171,6 @@ def extract_pages_and_footnotes(pdf_path: Path) -> tuple[list[str], list[list[st
                         continue
                     y0_rel = float(ln["bbox"][1]) / h
 
-                    # Compute dominant non-superscript span size for this line
                     line_sizes: Counter[float] = Counter()
                     for sp in spans:
                         t = sp.get("text", "").strip()
@@ -153,7 +179,6 @@ def extract_pages_and_footnotes(pdf_path: Path) -> tuple[list[str], list[list[st
                             line_sizes[sz] += len(t)
                     dom_size = line_sizes.most_common(1)[0][0] if line_sizes else body_size
 
-                    # Reconstruct line text, dropping standalone superscript footnote digits (not followed by '[')
                     parts: list[str] = []
                     for idx, sp in enumerate(spans):
                         sp_txt = sp.get("text", "")
@@ -162,7 +187,6 @@ def extract_pages_and_footnotes(pdf_path: Path) -> tuple[list[str], list[list[st
                         if sp_sz <= super_max_size and stripped and (stripped.isdigit() or stripped == "*"):
                             next_txt = spans[idx + 1].get("text", "") if idx + 1 < len(spans) else ""
                             if not next_txt.lstrip().startswith("["):
-                                # Standalone superscript footnote marker (e.g. '1' before '151.')
                                 continue
                         parts.append(sp_txt)
 
@@ -170,14 +194,50 @@ def extract_pages_and_footnotes(pdf_path: Path) -> tuple[list[str], list[list[st
                     if not line_str:
                         continue
 
-                    if dom_size <= footnote_max_size and (y0_rel >= 0.50 or FOOTNOTE_TEXT_RE.match(line_str)):
+                    # Remove standalone page numbers in top/bottom margins
+                    if line_str.isdigit() and (y0_rel >= 0.91 or y0_rel <= 0.08):
+                        page_numbers_removed += 1
+                        continue
+
+                    # Remove IndiaCode watermark
+                    if line_str == "IndiaCode" and 0.25 <= y0_rel <= 0.65:
+                        continue
+
+                    # Footnote state machine: must start with numbered/starred footnote pattern
+                    # at footnote font size (or explicit Subs./Ins./Omitted/Rep. in bottom 30% of page).
+                    is_fn_size = dom_size <= footnote_max_size
+                    starts_fn = bool(FOOTNOTE_START_RE.match(line_str)) and (
+                        is_fn_size
+                        or (
+                            y0_rel >= 0.70
+                            and bool(
+                                re.match(
+                                    r"^\s*(?:\*?\d+\.|\*+)\s*(?:Subs\.|Ins\.|Omitted|Rep\.)",
+                                    line_str,
+                                    re.IGNORECASE,
+                                )
+                            )
+                        )
+                    )
+                    below_sep = sep_y is not None and y0_rel > sep_y and is_fn_size
+
+                    if starts_fn or (not in_footnote_block and below_sep and FOOTNOTE_START_RE.match(line_str)):
+                        in_footnote_block = True
                         fn_lines.append(line_str)
+                    elif in_footnote_block:
+                        if is_fn_size and not CHAPTER_RE.match(line_str) and not line_str.lower().startswith("illustration"):
+                            fn_lines.append(line_str)
+                        else:
+                            in_footnote_block = False
+                            body_lines.append(line_str)
                     else:
                         body_lines.append(line_str)
 
             pages.append("\n".join(body_lines))
             page_footnotes.append(fn_lines)
 
+    if stats_out is not None:
+        stats_out["page_numbers_removed"] = page_numbers_removed
     return pages, page_footnotes
 
 
@@ -239,8 +299,7 @@ def _is_valid_next_section(
 
 
 def _is_repealed_section(text: str) -> bool:
-    t = text.strip()
-    return bool(REPEALED_PLACEHOLDER_RE.match(t))
+    return bool(REPEALED_PLACEHOLDER_RE.match(text.strip()))
 
 
 def parse_pages_to_sections(
@@ -268,6 +327,7 @@ def parse_pages_to_sections(
     expect_chapter_title = False
     in_arrangement = False
     markers_stripped_total = 0
+    open_amendment_depth = 0
 
     cur_no: Optional[str] = None
     cur_title: Optional[str] = None
@@ -278,14 +338,18 @@ def parse_pages_to_sections(
     cur_page_end = 1
 
     def _flush() -> None:
-        nonlocal cur_no, cur_title, cur_chapter, cur_open_markers, cur_lines, cur_page_start, cur_page_end, markers_stripped_total
+        nonlocal cur_no, cur_title, cur_chapter, cur_open_markers, cur_lines
+        nonlocal cur_page_start, cur_page_end, markers_stripped_total, open_amendment_depth
         if cur_no is not None:
             raw_body = "\n".join(cur_lines).strip()
             if not raw_body:
                 raw_body = cur_title or ""
             if cur_open_markers:
                 raw_body = cur_open_markers + raw_body
-            body, stripped_cnt = strip_amendment_markers(raw_body)
+            body, stripped_cnt, open_amendment_depth = strip_amendment_markers(
+                raw_body,
+                initial_open=open_amendment_depth,
+            )
             markers_stripped_total += stripped_cnt
             clean_title = strip_amendment_markers(cur_title)[0] if cur_title else None
 
@@ -339,8 +403,16 @@ def parse_pages_to_sections(
                     stats_out["markers_stripped"] = markers_stripped_total
                 return sections
 
+            if ASTERISK_LINE_RE.match(line) or SUBHEADING_RE.match(line):
+                continue
+
             if CHAPTER_RE.match(line):
-                current_chapter = strip_amendment_markers(re.sub(r"\s+", " ", line))[0]
+                ch_clean, ch_cnt, open_amendment_depth = strip_amendment_markers(
+                    re.sub(r"\s+", " ", line),
+                    initial_open=open_amendment_depth,
+                )
+                markers_stripped_total += ch_cnt
+                current_chapter = ch_clean
                 expect_chapter_title = True
                 continue
 
@@ -352,7 +424,11 @@ def parse_pages_to_sections(
                     and any(c.isalpha() for c in line)
                     and line == line.upper()
                 ):
-                    title_clean = strip_amendment_markers(re.sub(r"\s+", " ", line))[0]
+                    title_clean, t_cnt, open_amendment_depth = strip_amendment_markers(
+                        re.sub(r"\s+", " ", line),
+                        initial_open=open_amendment_depth,
+                    )
+                    markers_stripped_total += t_cnt
                     current_chapter = f"{current_chapter}: {title_clean}"
                     continue
 
@@ -405,7 +481,7 @@ def parse_act(doc_id: str, stats_out: Optional[dict[str, int]] = None) -> list[S
     pdf_path = RAW_DIR / f"{doc_id}.{row.get('format') or 'pdf'}"
     if not pdf_path.exists():
         raise FileNotFoundError(f"Missing PDF: {pdf_path}")
-    pages, page_footnotes = extract_pages_and_footnotes(pdf_path)
+    pages, page_footnotes = extract_pages_and_footnotes(pdf_path, stats_out=stats_out)
     return parse_pages_to_sections(
         doc_id=doc_id,
         act_title=row["title"],
@@ -439,8 +515,8 @@ def parse_all() -> tuple[list[Section], str]:
     report_lines = [
         "# Parse Report",
         "",
-        "| doc_id | expected | found | diff | repealed | markers_stripped | >20k | <30 (non-rep) | status | gaps |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---|---|",
+        "| doc_id | expected | found | diff | repealed | markers_stripped | pagenums_removed | >20k | <30 (non-rep) | status | gaps |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
     ]
     detail_lines: list[str] = ["", "## Per-Act Details", ""]
 
@@ -455,6 +531,7 @@ def parse_all() -> tuple[list[Section], str]:
         pct = abs(diff) / expected if expected else 0.0
         repealed_cnt = sum(1 for s in secs if s.is_repealed)
         markers_stripped = stats.get("markers_stripped", 0)
+        pagenums_removed = stats.get("page_numbers_removed", 0)
         empty_cnt = sum(1 for s in secs if not s.text.strip())
         dup_cnt = len(secs) - len({s.section_no for s in secs})
         oversize = [s for s in secs if len(s.text) > MAX_SECTION_CHARS]
@@ -473,7 +550,8 @@ def parse_all() -> tuple[list[Section], str]:
 
         report_lines.append(
             f"| `{doc_id}` | {expected} | {found} | {diff:+d} ({pct:.1%}) | "
-            f"{repealed_cnt} | {markers_stripped} | {len(oversize)} | {len(undersize_non_rep)} | {status} | {gap_str} |"
+            f"{repealed_cnt} | {markers_stripped} | {pagenums_removed} | "
+            f"{len(oversize)} | {len(undersize_non_rep)} | {status} | {gap_str} |"
         )
 
         active_secs = [s for s in secs if not s.is_repealed]
@@ -484,7 +562,7 @@ def parse_all() -> tuple[list[Section], str]:
         detail_lines.append(
             f"- Expected: {expected}, Found: {found} (Repealed: {repealed_cnt}), "
             f"Empty: {empty_cnt}, Duplicates: {dup_cnt}, Markers stripped: {markers_stripped}, "
-            f">20k: {len(oversize)}, <30 (non-repealed): {len(undersize_non_rep)}"
+            f"Page numbers removed: {pagenums_removed}, >20k: {len(oversize)}, <30 (non-repealed): {len(undersize_non_rep)}"
         )
         detail_lines.append(f"- Shortest 5 (active): {shortest}")
         detail_lines.append(f"- Longest 5 (active): {longest}")
