@@ -24,3 +24,8 @@
 - **What**: Added `state_amendments: list[str] = []` to `Section` in `lexrag/types.py` and split trailing `STATE AMENDMENT` / `[Vide ... Act ...]` / `<State>\nAmendment of section` blocks out of `Section.text`.
 - **Why**: Keeps central statutory text clean and avoids state-specific variations polluting central-law indexing (T07) and T05 candidate question drafting.
 - **Alternatives**: Keeping state amendments inline in `Section.text`; risks generating questions or answers that conflate a single state's amendment with central law.
+
+## D2: Generator model (`gemini-2.5-flash`)
+- **What**: Selected `gemini-2.5-flash` as `GENERATOR_MODEL` in `lexrag/config.py`.
+- **Why**: Standard Flash-tier Gemini model available on the free tier with system-instruction support and JSON output mode.
+- **Alternatives**: `gemini-2.5-pro` (higher cost/stricter free-tier rate limits) or `gemini-2.0-flash` (older generation).
