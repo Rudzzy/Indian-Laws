@@ -21,7 +21,7 @@ def test_strip_amendment_markers_preserves_normal_brackets():
 def test_parse_pages_to_sections_basic():
     pages = [
         "ARRANGEMENT OF SECTIONS\n1. Short title.\n2. Definitions.\nBE it enacted by Parliament\nCHAPTER I\nPreliminary\n1. Short title.—(1) This Act may be called...\n2. Definitions.—In this Act, unless the context otherwise requires—\n(a) 'Board' means...",
-        "CHAPTER II\nPOWERS AND FUNCTIONS\n2A. Special power.—1[The Board] may...\n3. [Repealed.].\n4. Repeal.—The Old Act, 1990 is hereby repealed.",
+        "CHAPTER II\nPOWERS AND FUNCTIONS\n1[2A. Special power.—1[The Board] may...]\n3. [Repealed.].\n1 [4. Repeal.—The Old Act, 1990 is hereby repealed.]",
     ]
     secs = parse_pages_to_sections("sample_act", "Sample Act, 2020", pages)
     assert [s.section_no for s in secs] == ["1", "2", "2A", "3", "4"]
@@ -31,4 +31,5 @@ def test_parse_pages_to_sections_basic():
     assert secs[2].text == "Special power.—The Board may..."
     assert secs[3].is_repealed is True
     assert secs[4].is_repealed is False
+    assert secs[4].text == "Repeal.—The Old Act, 1990 is hereby repealed."
     assert all(s.text.strip() for s in secs)

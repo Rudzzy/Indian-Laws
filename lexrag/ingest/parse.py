@@ -15,8 +15,12 @@ from lexrag.types import Section
 logger = logging.getLogger(__name__)
 
 MANIFEST_PATH = DATA_DIR / "manifest.csv"
-CHAPTER_RE = re.compile(r"^(?:\d+\[)*CHAPTER\s+[IVXLC0-9]+(?:\s*[-—:.]?\s*.*)?$", re.IGNORECASE)
-SECTION_RE = re.compile(r"^\s*(?:\d+\[)*(\d+[A-Z]{0,2})\.\s*((?:\d+\[)?[^\d\s.].+)$")
+CHAPTER_RE = re.compile(r"^(?:\d+\s*\[)*CHAPTER\s+[IVXLC0-9]+(?:\s*[-—:.]?\s*.*)?$", re.IGNORECASE)
+SECTION_RE = re.compile(r"^\s*((?:\d+\s*\[)+)?(\d+[A-Z]{0,2})\.\s*((?:\d+\[)?[^\d\s.].+)$")
+FOOTNOTE_TEXT_RE = re.compile(
+    r"^(?:\d+\.|\*)\s*(?:Subs\.|Ins\.|Omitted|Rep\.|Repealed|Clause|Section|The\s+words)",
+    re.IGNORECASE,
+)
 ARRANGEMENT_RE = re.compile(r"^(?:ARRANGEMENT|ARRENGMENT)\s+OF\s+SECTIONS$|^CONTENTS$", re.IGNORECASE)
 BODY_START_RE = re.compile(
     r"^(?:BE\s+it\s+enacted|It\s+is\s+hereby\s+enacted|An\s+Act\s+to\s+)",
@@ -166,7 +170,7 @@ def extract_pages_and_footnotes(pdf_path: Path) -> tuple[list[str], list[list[st
                     if not line_str:
                         continue
 
-                    if dom_size <= footnote_max_size and y0_rel >= 0.50:
+                    if dom_size <= footnote_max_size and (y0_rel >= 0.50 or FOOTNOTE_TEXT_RE.match(line_str)):
                         fn_lines.append(line_str)
                     else:
                         body_lines.append(line_str)
@@ -268,16 +272,19 @@ def parse_pages_to_sections(
     cur_no: Optional[str] = None
     cur_title: Optional[str] = None
     cur_chapter: Optional[str] = None
+    cur_open_markers: str = ""
     cur_lines: list[str] = []
     cur_page_start = 1
     cur_page_end = 1
 
     def _flush() -> None:
-        nonlocal cur_no, cur_title, cur_chapter, cur_lines, cur_page_start, cur_page_end, markers_stripped_total
+        nonlocal cur_no, cur_title, cur_chapter, cur_open_markers, cur_lines, cur_page_start, cur_page_end, markers_stripped_total
         if cur_no is not None:
             raw_body = "\n".join(cur_lines).strip()
             if not raw_body:
                 raw_body = cur_title or ""
+            if cur_open_markers:
+                raw_body = cur_open_markers + raw_body
             body, stripped_cnt = strip_amendment_markers(raw_body)
             markers_stripped_total += stripped_cnt
             clean_title = strip_amendment_markers(cur_title)[0] if cur_title else None
@@ -304,6 +311,7 @@ def parse_pages_to_sections(
             )
         cur_no = None
         cur_title = None
+        cur_open_markers = ""
         cur_lines = []
 
     for page_idx, page_text in enumerate(cleaned, start=1):
@@ -350,8 +358,9 @@ def parse_pages_to_sections(
 
             m = sec_re.match(line)
             if m:
-                cand_no = m.group(1)
-                rest = m.group(2).strip()
+                open_markers = re.sub(r"\s+", "", m.group(1) or "")
+                cand_no = m.group(2)
+                rest = m.group(3).strip()
                 if last_base == 0 and cand_no == "1" and not REAL_SEC1_RE.match(line):
                     continue
                 if _is_valid_next_section(
@@ -364,6 +373,7 @@ def parse_pages_to_sections(
                     seen_nos.add(cand_no)
                     last_base, _ = _parse_section_key(cand_no)
                     cur_no = cand_no
+                    cur_open_markers = open_markers
                     title_split = re.split(r"\s*[.—–-]{1,2}\s*(?=\(\d+\)|[A-Z])", rest, maxsplit=1)
                     if len(title_split) == 2 and len(title_split[0]) <= 150:
                         cur_title = title_split[0].strip(" .—–-")

@@ -4,18 +4,18 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
 | `rti_2005` | 31 | 31 | +0 (0.0%) | 0 | 8 | 0 | 0 | OK | none |
 | `consumer_2019` | 107 | 107 | +0 (0.0%) | 0 | 2 | 1 | 0 | FLAG | none |
-| `it_2000` | 125 | 125 | +0 (0.0%) | 16 | 125 | 0 | 0 | OK | none |
+| `it_2000` | 125 | 125 | +0 (0.0%) | 16 | 140 | 0 | 0 | OK | none |
 | `dpdp_2023` | 44 | 44 | +0 (0.0%) | 0 | 0 | 0 | 0 | OK | none |
 | `pwdva_2005` | 37 | 37 | +0 (0.0%) | 0 | 0 | 0 | 0 | OK | none |
 | `bns_2023` | 358 | 358 | +0 (0.0%) | 0 | 0 | 0 | 0 | OK | none |
 | `bnss_2023` | 531 | 531 | +0 (0.0%) | 0 | 0 | 0 | 0 | OK | none |
 | `bsa_2023` | 170 | 170 | +0 (0.0%) | 0 | 0 | 0 | 0 | OK | none |
-| `mv_1988` | 257 | 257 | +0 (0.0%) | 7 | 284 | 0 | 0 | OK | none |
-| `ni_1881` | 155 | 154 | -1 (0.6%) | 1 | 48 | 0 | 0 | OK | none |
-| `contract_1872` | 268 | 268 | +0 (0.0%) | 72 | 14 | 0 | 0 | OK | none |
-| `rte_2009` | 39 | 39 | +0 (0.0%) | 0 | 11 | 0 | 0 | OK | none |
-| `pocso_2012` | 47 | 47 | +0 (0.0%) | 0 | 14 | 0 | 0 | OK | none |
-| `rera_2016` | 92 | 92 | +0 (0.0%) | 0 | 9 | 0 | 0 | OK | none |
+| `mv_1988` | 257 | 257 | +0 (0.0%) | 7 | 312 | 0 | 0 | OK | none |
+| `ni_1881` | 155 | 155 | +0 (0.0%) | 1 | 59 | 0 | 0 | OK | none |
+| `contract_1872` | 268 | 268 | +0 (0.0%) | 72 | 17 | 0 | 0 | OK | none |
+| `rte_2009` | 39 | 39 | +0 (0.0%) | 0 | 13 | 0 | 0 | OK | none |
+| `pocso_2012` | 47 | 47 | +0 (0.0%) | 0 | 18 | 0 | 0 | OK | none |
+| `rera_2016` | 92 | 92 | +0 (0.0%) | 0 | 10 | 0 | 0 | OK | none |
 
 ## Per-Act Details
 
@@ -31,8 +31,8 @@
 - Flagged >20k: §2 (24129c)
 
 ### `it_2000` — The Information Technology Act
-- Expected: 125, Found: 125 (Repealed: 16), Empty: 0, Duplicates: 0, Markers stripped: 125, >20k: 0, <30 (non-repealed): 0
-- Shortest 5 (active): §60 (144c), §32 (148c), §40A (168c), §27 (187c), §84A (197c)
+- Expected: 125, Found: 125 (Repealed: 16), Empty: 0, Duplicates: 0, Markers stripped: 140, >20k: 0, <30 (non-repealed): 0
+- Shortest 5 (active): §60 (144c), §32 (148c), §40A (167c), §27 (187c), §84A (197c)
 - Longest 5 (active): §2 (8708c), §87 (5278c), §43 (3228c), §46 (2247c), §89 (2154c)
 
 ### `dpdp_2023` — The Digital Personal Data Protection Act
@@ -61,31 +61,31 @@
 - Longest 5 (active): §26 (6192c), §12 (5799c), §63 (4692c), §2 (4627c), §95 (4488c)
 
 ### `mv_1988` — Motor Vehicles Act
-- Expected: 257, Found: 257 (Repealed: 7), Empty: 0, Duplicates: 0, Markers stripped: 284, >20k: 0, <30 (non-repealed): 0
+- Expected: 257, Found: 257 (Repealed: 7), Empty: 0, Duplicates: 0, Markers stripped: 312, >20k: 0, <30 (non-repealed): 0
 - Shortest 5 (active): §118 (141c), §13 (161c), §85 (186c), §97 (191c), §188 (199c)
 - Longest 5 (active): §2 (11836c), §88 (9292c), §51 (7519c), §150 (6146c), §96 (5840c)
 
 ### `ni_1881` — Negotiable Instruments Act
-- Expected: 155, Found: 154 (Repealed: 1), Empty: 0, Duplicates: 0, Markers stripped: 48, >20k: 0, <30 (non-repealed): 0
-- Shortest 5 (active): §12 (119c), §116 (130c), §65 (137c), §3 (147c), §19 (149c)
-- Longest 5 (active): §142A (1798c), §138 (1730c), §141 (1711c), §143 (1669c), §143A (1663c)
+- Expected: 155, Found: 155 (Repealed: 1), Empty: 0, Duplicates: 0, Markers stripped: 59, >20k: 0, <30 (non-repealed): 0
+- Shortest 5 (active): §12 (119c), §116 (130c), §65 (137c), §3 (147c), §131A (148c)
+- Longest 5 (active): §142A (1797c), §138 (1730c), §141 (1711c), §143 (1669c), §143A (1662c)
 
 ### `contract_1872` — Indian Contract Act
-- Expected: 268, Found: 268 (Repealed: 72), Empty: 0, Duplicates: 0, Markers stripped: 14, >20k: 0, <30 (non-repealed): 0
+- Expected: 268, Found: 268 (Repealed: 72), Empty: 0, Duplicates: 0, Markers stripped: 17, >20k: 0, <30 (non-repealed): 0
 - Shortest 5 (active): §185 (79c), §213 (89c), §249 (91c), §79 (93c), §186 (101c)
 - Longest 5 (active): §73 (6636c), §28 (3005c), §23 (2873c), §74 (2531c), §25 (2485c)
 
 ### `rte_2009` — Right of Children to Free and Compulsory Education Act
-- Expected: 39, Found: 39 (Repealed: 0), Empty: 0, Duplicates: 0, Markers stripped: 11, >20k: 0, <30 (non-repealed): 0
+- Expected: 39, Found: 39 (Repealed: 0), Empty: 0, Duplicates: 0, Markers stripped: 13, >20k: 0, <30 (non-repealed): 0
 - Shortest 5 (active): §28 (134c), §20 (150c), §10 (212c), §30 (280c), §17 (291c)
 - Longest 5 (active): §2 (4224c), §38 (3516c), §8 (2254c), §12 (2107c), §21 (1798c)
 
 ### `pocso_2012` — Protection of Children from Sexual Offences Act
-- Expected: 47, Found: 47 (Repealed: 0), Empty: 0, Duplicates: 0, Markers stripped: 14, >20k: 0, <30 (non-repealed): 0
+- Expected: 47, Found: 47 (Repealed: 0), Empty: 0, Duplicates: 0, Markers stripped: 18, >20k: 0, <30 (non-repealed): 0
 - Shortest 5 (active): §12 (216c), §8 (243c), §1 (289c), §41 (302c), §10 (309c)
 - Longest 5 (active): §5 (4796c), §9 (4673c), §33 (2338c), §2 (2102c), §19 (2010c)
 
 ### `rera_2016` — Real Estate (Regulation and Development) Act
-- Expected: 92, Found: 92 (Repealed: 0), Empty: 0, Duplicates: 0, Markers stripped: 9, >20k: 0, <30 (non-repealed): 0
+- Expected: 92, Found: 92 (Repealed: 0), Empty: 0, Duplicates: 0, Markers stripped: 10, >20k: 0, <30 (non-repealed): 0
 - Shortest 5 (active): §92 (126c), §21 (158c), §88 (176c), §89 (180c), §73 (230c)
 - Longest 5 (active): §2 (15343c), §11 (6182c), §4 (5089c), §84 (4370c), §14 (3272c)
