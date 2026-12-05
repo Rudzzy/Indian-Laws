@@ -29,3 +29,8 @@
 - **What**: Selected `gemini-2.5-flash` as `GENERATOR_MODEL` in `lexrag/config.py`.
 - **Why**: Standard Flash-tier Gemini model available on the free tier with system-instruction support and JSON output mode.
 - **Alternatives**: `gemini-2.5-pro` (higher cost/stricter free-tier rate limits) or `gemini-2.0-flash` (older generation).
+
+## D6: Clause-gap audit note (nested Roman numerals)
+- **What**: Corrected the interpretation of `(i)->(k)` clause-gap flags reported during T04 parsing verification.
+- **Why**: RTI Act §2(j), DPDP Act §2(j), and IT Act §2(j) (as well as BNSS §2(j)) all exist in the PDFs and parsed `Section.text`; the `(i)->(k)` flags were scanner false positives caused by nested Roman-numeral sub-clauses `(i)` (e.g. inside clause `(f)`/`(h)`) appearing before outer clause `(k)`. No clauses were missing from the PDFs.
+- **Alternatives**: Writing an indentation-aware clause-level parser; unnecessary since section text itself is complete.
