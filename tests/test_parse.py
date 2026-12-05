@@ -85,3 +85,18 @@ def test_parse_pages_extracts_state_amendments():
     assert secs[1].text == "Revocation.—A proposal may be revoked."
     assert len(secs[1].state_amendments) == 1
     assert "Uttar Pradesh" in secs[1].state_amendments[0]
+
+def test_parse_keeps_mixed_case_chapter_ref_and_strips_nospace_chapter_and_asterisks():
+    pages = [
+        "CHAPTER I\n1. Short title.—It extends to India *** and *different dates apply.\n"
+        "2. Definitions.—“authority” means an authority under\n"
+        "Chapter IV;\n"
+        "CHAPTERVII\nELECTRONIC CERTIFICATES\n"
+        "3. Next section.—Body text here.",
+    ]
+    secs = parse_pages_to_sections("sample_act", "Sample Act", pages)
+    assert [s.section_no for s in secs] == ["1", "2", "3"]
+    assert secs[0].text == "Short title.—It extends to India and different dates apply."
+    assert "Chapter IV;" in secs[1].text
+    assert "CHAPTERVII" not in secs[1].text
+    assert secs[2].chapter == "CHAPTERVII: ELECTRONIC CERTIFICATES"

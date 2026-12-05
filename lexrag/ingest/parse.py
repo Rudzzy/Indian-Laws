@@ -15,7 +15,7 @@ from lexrag.types import Section
 logger = logging.getLogger(__name__)
 
 MANIFEST_PATH = DATA_DIR / "manifest.csv"
-CHAPTER_RE = re.compile(r"^(?:\d+\s*\[)*CHAPTER\s+[IVXLC0-9]+(?:\s*[-—:.]?\s*.*)?$", re.IGNORECASE)
+CHAPTER_RE = re.compile(r"^(?:\d+\s*\[)*CHAPTER\s*[IVXLC0-9]+(?:\s*[-—:.]?\s*.*)?$")
 SECTION_RE = re.compile(r"^\s*((?:\d+\s*\[)+)?(\d+[A-Z]{0,2})\.\s*((?:\d+\[)?[^\d\s.].+)$")
 ARRANGEMENT_RE = re.compile(r"^(?:ARRANGEMENT|ARRENGMENT)\s+OF\s+SECTIONS$|^CONTENTS$", re.IGNORECASE)
 BODY_START_RE = re.compile(
@@ -37,13 +37,32 @@ FOOTNOTE_START_RE = re.compile(
     r"The\s+(?:words|word|brackets|figures|letters|expression|Act|Chapters)|Clause|Cl\.|"
     r"Sub-clause|Sub-section|Section|Proviso|Explanation|For\s+[\"“]|w\.e\.f\.|See\s+|Vide\s+|"
     r"S\.\s+\d+|Ss\.\s+|Now\s+|Cf\.|As\s+to\s+|In\s+s\.|appointed\s+to\s+prepare|"
-    r"\[?(?:Subs|Ins|Omitted|Rep)\b|\d{1,2}(?:st|nd|rd|th)\s+[A-Z][a-z]+,?\s+\d{4})"
+    r"\[?(?:Subs|Ins|Omitted|Rep)\b|\d{1,2}(?:st|nd|rd|th)\s+(?:day\s+of\s+)?[A-Z][a-z]+,?\s+\d{4})"
     r"|\*+\.\s*(?:Vide|The|Subs|Ins|Omitted|Rep|See|\d+\.)"
     r")",
     re.IGNORECASE,
 )
 ASTERISK_LINE_RE = re.compile(r"^\s*(?:\d+\s*)?(?:\*\s*)+$")
 SUBHEADING_RE = re.compile(r"^[A-Z]\s*\.[—–-]\s*[A-Z][A-Z0-9\s,()'’—–-]+$")
+ITALIC_HEADING_PREFIX = "__ITALIC_HEADING__:"
+ITALIC_SKIP_RE = re.compile(
+    r"^(?:Illustration|Explanation|Exception|State\s+Amendment|Provided|Note\b|\[)",
+    re.IGNORECASE,
+)
+
+
+def strip_omission_asterisks(text: str) -> str:
+    """Remove inline omission markers like '***' and stray '*' attached to words."""
+    lines: list[str] = []
+    for ln in text.splitlines():
+        ln = re.sub(r"\s*\*{2,}", "", ln)
+        ln = re.sub(r"(?<!\S)\*(?=[A-Za-z])", "", ln)
+        ln = re.sub(r"(?<=[A-Za-z.,;])\*(?!\S)", "", ln)
+        ln = re.sub(r"\s+([.,;:])", r"\1", ln)
+        ln = re.sub(r" {2,}", " ", ln).strip()
+        if ln:
+            lines.append(ln)
+    return "\n".join(lines)
 
 MAX_SECTION_CHARS = 20_000
 MIN_SECTION_CHARS = 30
@@ -221,25 +240,28 @@ def extract_pages_and_footnotes(
                     if line_str == "IndiaCode" and 0.25 <= y0_rel <= 0.65:
                         continue
 
-                    # Footnote state machine: must start with numbered/starred footnote pattern
-                    # at footnote font size (or explicit Subs./Ins./Omitted/Rep. in bottom 30% of page).
+                    # Footnote state machine: either below a horizontal separator rule at footnote size,
+                    # or matching numbered/starred footnote start at footnote size.
                     is_fn_size = dom_size <= footnote_max_size
-                    starts_fn = bool(FOOTNOTE_START_RE.match(line_str)) and (
-                        is_fn_size
-                        or (
-                            y0_rel >= 0.70
-                            and bool(
-                                re.match(
-                                    r"^\s*(?:\*?\d+\.|\*+)\s*(?:Subs\.|Ins\.|Omitted|Rep\.)",
-                                    line_str,
-                                    re.IGNORECASE,
+                    below_sep = sep_y is not None and y0_rel > sep_y and is_fn_size
+                    starts_fn = below_sep or (
+                        bool(FOOTNOTE_START_RE.match(line_str))
+                        and (
+                            is_fn_size
+                            or (
+                                y0_rel >= 0.70
+                                and bool(
+                                    re.match(
+                                        r"^\s*(?:\*?\d+\.|\*+)\s*(?:Subs\.|Ins\.|Omitted|Rep\.)",
+                                        line_str,
+                                        re.IGNORECASE,
+                                    )
                                 )
                             )
                         )
                     )
-                    below_sep = sep_y is not None and y0_rel > sep_y and is_fn_size
 
-                    if starts_fn or (not in_footnote_block and below_sep and FOOTNOTE_START_RE.match(line_str)):
+                    if starts_fn:
                         in_footnote_block = True
                         fn_lines.append(line_str)
                     elif in_footnote_block:
@@ -249,7 +271,21 @@ def extract_pages_and_footnotes(
                             in_footnote_block = False
                             body_lines.append(line_str)
                     else:
-                        body_lines.append(line_str)
+                        # Mark standalone italic non-sentence headings so parse_pages_to_sections
+                        # can strip them when immediately preceding a new section.
+                        non_empty_spans = [sp for sp in spans if sp.get("text", "").strip()]
+                        all_italic = bool(non_empty_spans) and all(bool(sp.get("flags", 0) & 2) for sp in non_empty_spans)
+                        if (
+                            all_italic
+                            and len(line_str) <= 100
+                            and line_str[-1] not in ".;:,—–-)"
+                            and not ITALIC_SKIP_RE.match(line_str)
+                            and not CHAPTER_RE.match(line_str)
+                            and not SECTION_RE.match(line_str)
+                        ):
+                            body_lines.append(f"{ITALIC_HEADING_PREFIX}{line_str}")
+                        else:
+                            body_lines.append(line_str)
 
             pages.append("\n".join(body_lines))
             page_footnotes.append(fn_lines)
@@ -355,11 +391,21 @@ def parse_pages_to_sections(
     cur_page_start = 1
     cur_page_end = 1
 
+    headings_stripped_total = 0
+
     def _flush() -> None:
         nonlocal cur_no, cur_title, cur_chapter, cur_open_markers, cur_lines
-        nonlocal cur_page_start, cur_page_end, markers_stripped_total, open_amendment_depth
+        nonlocal cur_page_start, cur_page_end, markers_stripped_total, open_amendment_depth, headings_stripped_total
         if cur_no is not None:
-            raw_body = "\n".join(cur_lines).strip()
+            # Strip any trailing standalone italic sub-heading lines right before next section/chapter
+            while cur_lines and cur_lines[-1].startswith(ITALIC_HEADING_PREFIX):
+                cur_lines.pop()
+                headings_stripped_total += 1
+            clean_lines = [
+                ln[len(ITALIC_HEADING_PREFIX) :] if ln.startswith(ITALIC_HEADING_PREFIX) else ln
+                for ln in cur_lines
+            ]
+            raw_body = "\n".join(clean_lines).strip()
             if not raw_body:
                 raw_body = cur_title or ""
             if cur_open_markers:
@@ -370,6 +416,7 @@ def parse_pages_to_sections(
             )
             markers_stripped_total += stripped_cnt
             body, state_amends = _split_state_amendments(body)
+            body = strip_omission_asterisks(body)
             clean_title = strip_amendment_markers(cur_title)[0] if cur_title else None
 
             fns: list[str] = []
@@ -421,35 +468,40 @@ def parse_pages_to_sections(
                 _flush()
                 if stats_out is not None:
                     stats_out["markers_stripped"] = markers_stripped_total
+                    stats_out["headings_stripped"] = headings_stripped_total
                 return sections
 
-            if ASTERISK_LINE_RE.match(line) or SUBHEADING_RE.match(line):
+            plain_line = line[len(ITALIC_HEADING_PREFIX) :] if line.startswith(ITALIC_HEADING_PREFIX) else line
+            if ASTERISK_LINE_RE.match(plain_line) or SUBHEADING_RE.match(plain_line):
+                headings_stripped_total += 1
                 continue
 
-            if CHAPTER_RE.match(line):
+            if CHAPTER_RE.match(plain_line):
                 ch_clean, ch_cnt, open_amendment_depth = strip_amendment_markers(
-                    re.sub(r"\s+", " ", line),
+                    re.sub(r"\s+", " ", plain_line),
                     initial_open=open_amendment_depth,
                 )
                 markers_stripped_total += ch_cnt
                 current_chapter = ch_clean
                 expect_chapter_title = True
+                headings_stripped_total += 1
                 continue
 
             if expect_chapter_title:
                 expect_chapter_title = False
                 if (
-                    not sec_re.match(line)
-                    and len(line) <= 120
-                    and any(c.isalpha() for c in line)
-                    and line == line.upper()
+                    not sec_re.match(plain_line)
+                    and len(plain_line) <= 120
+                    and any(c.isalpha() for c in plain_line)
+                    and plain_line == plain_line.upper()
                 ):
                     title_clean, t_cnt, open_amendment_depth = strip_amendment_markers(
-                        re.sub(r"\s+", " ", line),
+                        re.sub(r"\s+", " ", plain_line),
                         initial_open=open_amendment_depth,
                     )
                     markers_stripped_total += t_cnt
                     current_chapter = f"{current_chapter}: {title_clean}"
+                    headings_stripped_total += 1
                     continue
 
             m = sec_re.match(line)
@@ -489,6 +541,7 @@ def parse_pages_to_sections(
     _flush()
     if stats_out is not None:
         stats_out["markers_stripped"] = markers_stripped_total
+        stats_out["headings_stripped"] = headings_stripped_total
     return sections
 
 
@@ -535,8 +588,8 @@ def parse_all() -> tuple[list[Section], str]:
     report_lines = [
         "# Parse Report",
         "",
-        "| doc_id | expected | found | diff | repealed | markers_stripped | pagenums_removed | >20k | <30 (non-rep) | status | gaps |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
+        "| doc_id | expected | found | diff | repealed | markers_stripped | pagenums_removed | headings_stripped | >20k | <30 (non-rep) | status | gaps |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
     ]
     detail_lines: list[str] = ["", "## Per-Act Details", ""]
 
@@ -552,6 +605,7 @@ def parse_all() -> tuple[list[Section], str]:
         repealed_cnt = sum(1 for s in secs if s.is_repealed)
         markers_stripped = stats.get("markers_stripped", 0)
         pagenums_removed = stats.get("page_numbers_removed", 0)
+        headings_stripped = stats.get("headings_stripped", 0)
         empty_cnt = sum(1 for s in secs if not s.text.strip())
         dup_cnt = len(secs) - len({s.section_no for s in secs})
         oversize = [s for s in secs if len(s.text) > MAX_SECTION_CHARS]
@@ -570,7 +624,7 @@ def parse_all() -> tuple[list[Section], str]:
 
         report_lines.append(
             f"| `{doc_id}` | {expected} | {found} | {diff:+d} ({pct:.1%}) | "
-            f"{repealed_cnt} | {markers_stripped} | {pagenums_removed} | "
+            f"{repealed_cnt} | {markers_stripped} | {pagenums_removed} | {headings_stripped} | "
             f"{len(oversize)} | {len(undersize_non_rep)} | {status} | {gap_str} |"
         )
 
