@@ -44,3 +44,14 @@
 - **What**: Selected `gemini-3.5-flash` (version `3.5-flash-05-2026`, non-preview, non-experimental) as `JUDGE_MODEL` in `lexrag/config.py` at temperature `0.0`.
 - **Why**: Distinct from `GENERATOR_MODEL` (`gemini-2.5-flash`), supports strict JSON output at `temperature=0`, and avoids Pro-tier daily limits while being newer than `2.5-flash`.
 - **Limitation (for README)**: Both generator (`gemini-2.5-flash`) and judge (`gemini-3.5-flash`) belong to the Gemini model family, so residual same-family bias cannot be ruled out; mitigated via human agreement calibration (T14 / H5).
+
+## D3 Update: Switch `JUDGE_MODEL` to `gemini-2.5-flash`
+- **What**: Switched `JUDGE_MODEL` back from `gemini-3.5-flash` to `gemini-2.5-flash` (temperature `0.0`).
+- **Why**: Live evaluation showed `gemini-3.5-flash` routes to `gemini-3.6-flash` with a `20 RPD` Free-Tier limit, which cannot complete a 60-item dev run (~102 judge calls). Per D3 fallback, `gemini-2.5-flash` is the usable model on this key.
+- **Self-preference risk & validation**: Generator and judge are now the **same model** (`gemini-2.5-flash`), creating self-preference bias risk. We mitigate and measure this via blind human hand-grading of 25 sampled answers at **Checkpoint H5** (T14 Cohen's kappa).
+- **Future option**: `gemini-3.5-flash` (or `gemini-2.5-pro`) remains a documented option if billing/Tier-1 quota is enabled later.
+
+## D1: Gemini embedding model (`gemini-embedding-001`, 768 dims)
+- **What**: Selected `gemini-embedding-001` with `output_dimensionality=768`, `RETRIEVAL_DOCUMENT` for documents, and `RETRIEVAL_QUERY` for queries.
+- **Why**: `text-embedding-004` is superseded/unavailable on the API key; `gemini-embedding-001` is the current recommended Gemini text-embedding model supporting configurable MRL dimensionality (`768` matches the spec's D1 target). Docs: https://ai.google.dev/gemini-api/docs/embeddings.
+- **Alternatives**: `gemini-embedding-2` or native `3072` dimensions; `gemini-embedding-001` at `768` follows D1 directly and fits pgvector HNSW cleanly.

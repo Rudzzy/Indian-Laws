@@ -6,6 +6,5 @@
   "rerank": false,
   "k": 5,
   "candidates": 30,
-  "prompt_version": "answer_v1"
+  "prompt_version": "answer_v2"
 }
-

@@ -1,0 +1,152 @@
+{
+  "dev_028": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_043": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_014": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_045": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "partial",
+    "judge_faithfulness": 1.0
+  },
+  "dev_027": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_026": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_001": {
+    "answerable": true,
+    "refused": true,
+    "judge_correctness_label": "incorrect",
+    "judge_faithfulness": null
+  },
+  "dev_015": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_011": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "incorrect",
+    "judge_faithfulness": 1.0
+  },
+  "dev_042": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "partial",
+    "judge_faithfulness": 1.0
+  },
+  "dev_006": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_047": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "partial",
+    "judge_faithfulness": 1.0
+  },
+  "dev_048": {
+    "answerable": true,
+    "refused": true,
+    "judge_correctness_label": "incorrect",
+    "judge_faithfulness": null
+  },
+  "dev_039": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "partial",
+    "judge_faithfulness": 1.0
+  },
+  "dev_016": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_054": {
+    "answerable": false,
+    "refused": true,
+    "judge_correctness_label": null,
+    "judge_faithfulness": null
+  },
+  "dev_033": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_005": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_037": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_017": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_031": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_044": {
+    "answerable": true,
+    "refused": true,
+    "judge_correctness_label": "incorrect",
+    "judge_faithfulness": null
+  },
+  "dev_036": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_040": {
+    "answerable": true,
+    "refused": false,
+    "judge_correctness_label": "correct",
+    "judge_faithfulness": 1.0
+  },
+  "dev_052": {
+    "answerable": false,
+    "refused": true,
+    "judge_correctness_label": null,
+    "judge_faithfulness": null
+  }
+}

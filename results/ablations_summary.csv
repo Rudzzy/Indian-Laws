@@ -1,0 +1,14 @@
+experiment,variant,chunk,header,embed,retrieval,rerank,candidates,k,recall_at_5_any,recall_at_5_all,mrr,ndcg_at_10,sec_per_query,gained_vs_baseline,lost_vs_baseline,result_file
+A_chunk,chunk=fixed,fixed,False,bge,dense,False,30,5,0.8824,0.817,0.7268,0.7269,0.0494,"dev_046,dev_048",dev_045,20261206T214840Z_847cb20f.json
+A_chunk,chunk=recursive,recursive,False,bge,dense,False,30,5,0.8627,0.8039,0.7235,0.7196,0.2595,,,20261206T181153Z_5d66e88b.json
+A_chunk,chunk=section,section,False,bge,dense,False,30,5,0.902,0.8497,0.749,0.7545,0.0487,"dev_001,dev_046",,20261206T215050Z_b8e8948a.json
+B_header,header=False,section,False,bge,dense,False,30,5,0.902,0.8497,0.749,0.7545,0.0487,"dev_001,dev_046",,20261206T215050Z_b8e8948a.json
+B_header,header=True,section,True,bge,dense,False,30,5,0.8627,0.7941,0.768,0.7444,0.0541,"dev_013,dev_046","dev_022,dev_028",20261206T215642Z_e755f119.json
+C_embed,embed=bge,section,False,bge,dense,False,30,5,0.902,0.8497,0.749,0.7545,0.0487,"dev_001,dev_046",,20261206T215050Z_b8e8948a.json
+D_retrieval,retrieval=dense,section,False,bge,dense,False,30,5,0.902,0.8497,0.749,0.7545,0.0487,"dev_001,dev_046",,20261206T215050Z_b8e8948a.json
+D_retrieval,retrieval=bm25,section,False,bge,bm25,False,30,5,0.7255,0.6667,0.5559,0.5672,0.0088,dev_039,"dev_005,dev_007,dev_012,dev_017,dev_020,dev_044,dev_058,dev_059",20261206T220951Z_8b727340.json
+D_retrieval,retrieval=hybrid,section,False,bge,hybrid,False,30,5,0.8627,0.8203,0.6886,0.7081,0.0543,,,20261206T221000Z_c61f5f21.json
+E_rerank,"rerank=False,cands=30",section,False,bge,dense,False,30,5,0.902,0.8497,0.749,0.7545,0.0487,"dev_001,dev_046",,20261206T215050Z_b8e8948a.json
+E_rerank,"rerank=True,cands=10",section,False,bge,dense,True,10,5,0.8824,0.8203,0.7186,0.728,7.6169,dev_046,,20261206T221742Z_2bed516e.json
+E_rerank,"rerank=True,cands=20",section,False,bge,dense,True,20,5,0.8824,0.8235,0.7284,0.7332,9.5566,"dev_046,dev_048",dev_044,20261206T222723Z_28846329.json
+E_rerank,"rerank=True,cands=30",section,False,bge,dense,True,30,5,0.8824,0.8333,0.7431,0.7446,1.7767,"dev_046,dev_048",dev_044,20261206T222916Z_415a53d9.json

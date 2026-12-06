@@ -28,10 +28,10 @@ BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 RERANKER_MODEL = "BAAI/bge-reranker-base"
 
 # Gemini models (populated per D1, D2, D3 when used)
-GEMINI_EMBED_MODEL = "text-embedding-004"
+GEMINI_EMBED_MODEL = "gemini-embedding-001"
 GEMINI_EMBED_DIM = 768
 GENERATOR_MODEL = "gemini-2.5-flash"
-JUDGE_MODEL = "gemini-3.5-flash"
+JUDGE_MODEL = "gemini-2.5-flash"
 GENERATOR_TEMPERATURE = 0.2
 JUDGE_TEMPERATURE = 0.0
 

@@ -42,7 +42,7 @@ class Config(BaseModel):
     rerank: bool = False
     k: int = 5                  # chunks passed to the LLM
     candidates: int = 30        # candidates before rerank
-    prompt_version: str = "answer_v1"
+    prompt_version: str = "answer_v2"
 
 
 class Retrieved(BaseModel):

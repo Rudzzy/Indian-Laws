@@ -25,7 +25,7 @@ def test_default_config():
     assert cfg.rerank is False
     assert cfg.k == 5
     assert cfg.candidates == 30
-    assert cfg.prompt_version == "answer_v1"
+    assert cfg.prompt_version == "answer_v2"
 
 
 def test_answer_and_eval_item():

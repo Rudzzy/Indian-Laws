@@ -3,11 +3,12 @@ import json
 import logging
 from functools import lru_cache
 from pathlib import Path
+import time
 from typing import Optional
 
 import numpy as np
 from sentence_transformers import SentenceTransformer
-from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
+from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
 from lexrag.config import (
     BGE_EMBED_DIM,
@@ -43,11 +44,16 @@ def _embed_cache_path(model: str, is_query: bool, text: str) -> Path:
     return CACHE_DIR / "embed" / model / f"{key}.npy"
 
 
+def _is_retryable_embed_err(exc: BaseException) -> bool:
+    msg = str(exc)
+    return "PerDay" not in msg and "GenerateRequestsPerDay" not in msg
+
+
 @retry(
     reraise=True,
     stop=stop_after_attempt(5),
     wait=wait_exponential(multiplier=2, min=2, max=60),
-    retry=retry_if_exception_type(Exception),
+    retry=retry_if_exception(_is_retryable_embed_err),
 )
 def _call_gemini_embed(texts: list[str], is_query: bool) -> np.ndarray:
     from google import genai
@@ -105,9 +111,25 @@ def embed_texts(
             )
             computed = _l2_normalize(np.asarray(computed, dtype=np.float32))
         elif model == "gemini":
+            # Free tier: 30,000 TPM / 1,000 RPD (each item in batch counts as 1 request).
+            # Save each batch to disk cache immediately so partial runs are resumable.
+            gem_batch = 32
             batches: list[np.ndarray] = []
-            for start in range(0, len(missing_texts), batch_size):
-                batches.append(_call_gemini_embed(missing_texts[start : start + batch_size], is_query))
+            total_batches = (len(missing_texts) + gem_batch - 1) // gem_batch
+            for b_idx, start in enumerate(range(0, len(missing_texts), gem_batch), 1):
+                if b_idx > 1:
+                    time.sleep(22.0)
+                if total_batches > 1 and (b_idx % 5 == 0 or b_idx == total_batches):
+                    logger.info("Gemini embed batch %d/%d", b_idx, total_batches)
+                batch_vecs = _call_gemini_embed(missing_texts[start : start + gem_batch], is_query)
+                batches.append(batch_vecs)
+                for offset in range(len(batch_vecs)):
+                    orig_idx = missing_indices[start + offset]
+                    vec = batch_vecs[offset]
+                    results[orig_idx] = vec
+                    cpath = _embed_cache_path(model, is_query, texts[orig_idx])
+                    cpath.parent.mkdir(parents=True, exist_ok=True)
+                    np.save(cpath, vec)
             computed = np.vstack(batches)
         else:
             raise ValueError(f"Unknown embed model: {model}")

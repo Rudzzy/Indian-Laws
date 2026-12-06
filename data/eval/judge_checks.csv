@@ -1,0 +1,385 @@
+id,question,gold_answer,system_answer,cited_sections_text,human_correctness,human_faithfulness
+dev_028,Can I get a copy of the notes a judge made after visiting the scene of an offence?,"Yes. The memorandum of relevant facts recorded at a local inspection forms part of the case record, and if the prosecutor, complainant, accused or any other party wants it, a copy must be furnished free of cost.","Yes, if a Judge or Magistrate visits and inspects a place in which an offence is alleged to have been committed and records a memorandum of relevant facts observed, that memorandum forms part of the record of the case [bnss_2023 §347]. If the prosecutor, complainant, accused, or any other party to the case so desires, a copy of that memorandum shall be furnished to them free of cost [bnss_2023 §347].","[bnss_2023 §347]
+Local inspection.—(1) Any Judge or Magistrate may, at any stage of any inquiry, trial or other
+proceeding, after due notice to the parties, visit and inspect any place in which an offence is alleged to have
+been committed, or any other place which it is in his opinion necessary to view for the purpose of properly
+appreciating the evidence given at such inquiry or trial, and shall without unnecessary delay record a
+memorandum of any relevant facts observed at such inspection.
+(2) Such memorandum shall form part of the record of the case and if the prosecutor, complainant or
+accused or any other party to the case, so desires, a copy of the memorandum shall be furnished to him free
+of cost.",,
+dev_043,"Which body is the national nodal agency for protecting critical information infrastructure, and which agency handles national cyber incident response?","The Central Government may designate a Government organisation, by notification, as the national nodal agency for Critical Information Infrastructure Protection. It appoints an agency called the Indian Computer Emergency Response Team as the national agency for cyber security incident response (collecting and analysing information on cyber incidents, forecasts and alerts, emergency measures, coordination of response, and guidelines and advisories).","The Central Government may designate any organization of the Government as the national nodal agency in respect of Critical Information Infrastructure Protection by notification in the Official Gazette [it_2000 §70A]. 
+
+Additionally, the Central Government shall appoint an agency of the Government called the Indian Computer Emergency Response Team to serve as the national agency for incident response in the area of cyber security [it_2000 §70B].","[it_2000 §70A]
+National nodal agency.–(1) The Central Government may, by notification published in the
+Official Gazette, designate any organisation of the Government as the national nodal agency in respect of
+Critical Information Infrastructure Protection.
+(2) The national nodal agency designated under sub-section (1) shall be responsible for all measures
+including Research and Development relating to protection of Critical Information Infrastructure.
+(3) The manner of performing functions and duties of the agency referred to in sub-section (1) shall
+be such as may be prescribed.
+
+---
+
+[it_2000 §70B]
+Indian Computer Emergency Response Team to serve as national agency for incident
+response.–(1) The Central Government shall, by notification in the Official Gazette, appoint an agency of
+the Government to be called the Indian Computer Emergency Response Team.
+(2) The Central Government shall provide the agency referred to in sub-section (1) with a Director
+General and such other officers and employees as may be prescribed.
+(3) The salary and allowances and terms and conditions of the Director-General and other officers and
+employees shall be such as may be prescribed.
+(4) The Indian Computer Emergency Response Team shall serve as the national agency for
+performing the following functions in the area of cyber security,–
+(a) collection, analysis and dissemination of information on cyber incidents;
+(b) forecast and alerts of cyber security incidents;
+(c) emergency measures for handling cyber security incidents;
+(d) coordination of cyber incidents response activities;
+(e) issue guidelines, advisories, vulnerability notes and white papers relating to information
+security practices, procedures, preventation, response and reporting of cyber incidents;
+(f) such other functions relating to cyber security as may be prescribed.
+(5) The manner of performing functions and duties of the agency referred to in sub-section (1) shall
+be such as may be prescribed.
+(6) For carrying out the provisions of sub-section (4), the agency referred to in sub-section (1) may
+call for information and give direction to the service providers, intermediaries, data centres, body
+corporate and any other person.
+(7) Any service provider, intermediaries, data centres, body corporate or person who fails to provide
+the information called for or comply with the direction under sub-section (6), shall be punishable with
+imprisonment for a term which may extend to one year or with fine which may extend to one crore
+rupees or with both.
+(8) No court shall take cognizance of any offence under this section, except on a complaint made by
+an officer authorised in this behalf by the agency referred to in sub-section (1).",,
+dev_014,"If someone pleads guilty and is convicted, can they still appeal?","Mostly no. There is no appeal if the conviction is by a High Court. If it is by a Court of Session or a Magistrate of the first or second class, an appeal lies only as to the extent or legality of the sentence.","Where an accused person has pleaded guilty and has been convicted on such plea, there shall be no appeal if the conviction is by a High Court [bnss_2023 §416]. If the conviction is by a Court of Session or Magistrate of the first or second class, there shall be no appeal except as to the extent or legality of the sentence [bnss_2023 §416].","[bnss_2023 §416]
+No appeal in certain cases when accused pleads guilty.—Notwithstanding anything in section
+415, where an accused person has pleaded guilty and has been convicted on such plea, there shall be no
+appeal,—
+(i) if the conviction is by a High Court; or
+(ii) if the conviction is by a Court of Session or Magistrate of the first or second class, except as to
+the extent or legality of the sentence.",,
+dev_045,"Can a business charge a customer a heavy penalty for breaking a contract, and what if the penalty is out of proportion to the loss?","Under the Contract Act, where a contract names a sum or a penalty for breach, the party complaining is entitled to reasonable compensation not exceeding the amount named or the penalty stipulated, whether or not actual loss is proved. Under the Consumer Protection Act, a contract imposing a penalty on the consumer that is wholly disproportionate to the loss caused by the breach is an 'unfair contract', and the State Commission may declare unfair contract terms null and void.","When a contract has been broken and a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled to receive reasonable compensation from the party who has broken the contract, whether or not actual damage or loss is proved to have been caused thereby [contract_1872 §74]. This reasonable compensation cannot exceed the amount named or the penalty stipulated for [contract_1872 §74].","[contract_1872 §74]
+Compensation for breach of contract where penalty stipulated for.—When a contract has
+been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the
+contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled,
+whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who
+has broken the contract reasonable compensation not exceeding the amount so named or, as the case may
+be, the penalty stipulated for.
+Explanation.—A stipulation for increased interest from the date of default may be a stipulation by
+way of penalty.
+Exception.—When any person enters into any bail-bond, recognizance or other instrument of the
+same nature, or, under the provisions of any law, or under the orders of the Central Government or of
+any State Government, gives any bond for the performance of any public duty or act in which the
+public are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the
+whole sum mentioned therein.
+Explanation.—A person who enters into a contract with Government does not necessarily thereby
+undertake any public duty, or promise to do an act in which the public are interested.
+(a)A contracts with B to pay B Rs. 1,000, if he fails to pay B Rs. 500 on a given day. A fails to pay B Rs. 500 on that day. B
+is entitled to recover from A such compensation, not exceeding Rs. 1,000, as the Court considers reasonable.
+(b)A contracts with B that, if Apractises as a surgeon within Calcutta, he will pay B Rs. 5,000. A practises as a surgeon in
+Calcutta. B is entitled to such compensation; not exceeding Rs. 5,000, as the Court considers reasonable.
+(c)A gives a recognizance binding him in a penalty of Rs. 500 to appear in Court on a certain day. He forfeits his
+recognizance. He is liable to pay the whole penalty.
+(d)A gives B a bond for the repayment of Rs. 1,000 with interest at 12 per cent. at the end of six months, with a stipulation
+that, in case of default, interest shall be payable at the rate of 75 per cent. from the date of default. This is a stipulation by way of
+penalty, and B is only entitled to recover from A such compensation as the Court considers reasonable.
+(e) A, who owes money to B a money-lender, undertakes to repay him by delivering to him 10 maunds of grain on a certain
+date, and stipulates that, in the event of his not delivering the stipulated amount by the stipulated date, he shall be liable to deliver
+20 maunds. This is a stipulation by way of penalty, and B is only entitled to reasonable compensation in case of breach.
+(f) A undertakes to repay B a loan of Rs. 1,000 by five equal monthly instalments, with a stipulation that in default of
+payment of any instalment, the whole shall become due. This stipulation is not by way of penalty, and the contract may be
+enforced according to its terms.
+(g) A borrows Rs. 100 from B and gives him a bond for Rs. 200 payable by five yearly instalments of Rs. 40, with a
+stipulation that, in default of payment of any instalment, the whole shall become due. This is a stipulation by way of penalty.",,
+dev_027,How is interest calculated on a promissory note that states an interest rate?,"At the specified rate on the principal amount due, from the date of the instrument until tender or realization of the amount, or until such date after a suit is filed as the Court directs.","When interest at a specified rate is expressly made payable on a promissory note, interest shall be calculated at the rate specified on the amount of the principal money due thereon [ni_1881 §79]. This calculation runs from the date of the instrument until the tender or realization of such amount, or until such date after the institution of a suit to recover such amount as the Court directs [ni_1881 §79].","[ni_1881 §79]
+Interest when rate specified.—When interest at a specified rate is expressly made payable on a
+promissory note or bill of exchange, interest shall be calculated at the rate specified, on the amount of the
+principal money due thereon, from the date of the instrument, until tender or realization of such amount,
+or until such date after the institution of a suit to recover such amount as the Court directs.",,
+dev_026,"What is the punishment for sexual intercourse obtained through a false promise of marriage or other deceit, when it does not amount to rape?","Imprisonment of either description for up to ten years, and fine. 'Deceitful means' includes inducement or false promise of employment or promotion, or marrying by suppressing identity.","Whoever, by deceitful means or by making a promise to marry to a woman without any intention of fulfilling the same, has sexual intercourse with her, when such sexual intercourse does not amount to the offence of rape, shall be punished with imprisonment of either description for a term which may extend to ten years and shall also be liable to fine [bns_2023 §69].","[bns_2023 §69]
+Sexual intercourse by employing deceitful means, etc.—Whoever, by deceitful means or by
+making promise to marry to a woman without any intention of fulfilling the same, has sexual intercourse
+with her, such sexual intercourse not amounting to the offence of rape, shall be punished with
+imprisonment of either description for a term which may extend to ten years and shall also be liable to
+fine.
+Explanation.— “deceitful means” shall include inducement for, or false promise of employment or
+promotion, or marrying by suppressing identity.",,
+dev_001,Who counts as a 'banker' under the law on cheques and promissory notes?,A banker includes any person acting as a banker and any post office savings bank.,"INSUFFICIENT_EVIDENCE
+Nothing in the provided excerpts defines who counts as a 'banker'.",,,
+dev_015,Can a witness look at their own notes in court to remember what happened?,"Yes. A witness may refresh his memory by referring to a writing made by himself at the time of the transaction or so soon afterwards that it was fresh in his memory, or a writing made by another person that he read within that time and knew to be correct. With the Court's permission he may use a copy if there is sufficient reason for not producing the original, and an expert may refer to professional treatises.","Yes, a witness may, while under examination, refresh their memory by referring to any writing made by themselves at the time of the transaction concerning which they are questioned, or so soon afterwards that the Court considers it likely that the transaction was at that time fresh in their memory [bsa_2023 §162]. Additionally, with the permission of the Court, a witness may refer to a copy of such a document, provided the Court is satisfied that there is sufficient reason for the non-production of the original [bsa_2023 §162].","[bsa_2023 §162]
+Refreshing memory.—(1) A witness may, while under examination, refresh his memory by
+referring to any writing made by himself at the time of the transaction concerning which he is questioned,
+or so soon afterwards that the Court considers it likely that the transaction was at that time fresh in his
+memory:
+Provided that the witness may also refer to any such writing made by any other person, and read by
+the witness within the time aforesaid, if when he read it, he knew it to be correct.
+(2) Whenever a witness may refresh his memory by reference to any document, he may, with the
+permission of the Court, refer to a copy of such document:
+Provided that the Court be satisfied that there is sufficient reason for the non-production of the
+original:
+Provided further that an expert may refresh his memory by reference to professional treatises.",,
+dev_011,What can I do if the National Consumer Commission passes an order against me in my absence?,The aggrieved party can apply to the National Commission to set aside the ex parte order.,"The National Commission has the power to review any order passed by it if there is an error apparent on the face of the record, either on its own motion or upon an application made by any of the parties within thirty days of the order [consumer_2019 §60].
+
+Not covered by the excerpts: What remedies are available when an order is passed by the National Commission specifically in a party's absence, other than a review for an error apparent on the face of the record.","[consumer_2019 §60]
+Review by National Commission in certain cases.—The National Commission shall have the
+power to review any of the order passed by it if there is an error apparent on the face of the record, either
+of its own motion or on an application made by any of the parties within thirty days of such order.",,
+dev_042,"Who helps a domestic violence victim get medical care and a safe shelter, and can registered organisations do this too?",A Protection Officer must make a safe shelter home available if the aggrieved person requires it and get her medically examined if she has bodily injuries. Registered service providers (voluntary associations or companies registered with the State Government) can also get the aggrieved person medically examined and ensure she is provided shelter in a shelter home if she so requires.,"Yes, registered organisations can help a domestic violence victim get medical care and a safe shelter [pwdva_2005 §10]. 
+
+Specifically, a voluntary association or company registered under specified laws with the objective of protecting women's rights and interests (and registered as a service provider with the State Government) has the power to:
+- Get the aggrieved person medically examined and forward a copy of the medical report to the Protection Officer and the local police station [pwdva_2005 §10].
+- Ensure that the aggrieved person is provided shelter in a shelter home if she requires it, and forward a report of her lodging to the local police station [pwdva_2005 §10]. 
+- Request the person in charge of a shelter home to provide shelter to the aggrieved person, which the shelter home must then provide [pwdva_2005 §6].
+
+Not covered by the excerpts: Other specific individuals or entities outside of registered service providers, shelter homes, and magistrates that may also be responsible for helping a victim get medical care or safe shelter.","[pwdva_2005 §10]
+Service providers.—(1) Subject to such rules as may be made in this behalf, any voluntary
+association registered under the Societies Registration Act, 1860 (21 of 1860) or a company registered
+under the Companies Act, 1956 (1 of 1956) or any other law for the time being in force with the objective
+of protecting the rights and interests of women by any lawful means including providing of legal aid,
+medical, financial or other assistance shall register itself with the State Government as a service provider
+for the purposes of this Act.
+(2) A service provider registered under sub-section (1) shall have the power to—
+(a) record the domestic incident report in the prescribed form if the aggrieved person so desires
+and forward a copy thereof to the Magistrate and the Protection Officer having jurisdiction in the area
+where the domestic violence took place;
+(b) get the aggrieved person medically examined and forward a copy of the medical report to the
+Protection Officer and the police station within the local limits of which the domestic violence took
+place;
+(c) ensure that the aggrieved person is provided shelter in a shelter home, if she so requires and
+forward a report of the lodging of the aggrieved person in the shelter home to the police station within
+the local limits of which the domestic violence took place.
+(3) No suit, prosecution or other legal proceeding shall lie against any service provider or any
+member of the service provider who is, or who is deemed to be, acting or purporting to act under this Act,
+for anything which is in good faith done or intended to be done in the exercise of powers or discharge of
+functions under this Act towards the prevention of the commission of domestic violence.
+
+---
+
+[pwdva_2005 §6]
+Duties of shelter homes.—If an aggrieved person or on her behalf a Protection Officer or a service
+provider requests the person in charge of a shelter home to provide shelter to her, such person in charge of
+the shelter home shall provide shelter to the aggrieved person in the shelter home.",,
+dev_006,"What is a 'pledge' of goods, and what are the two parties called?",The bailment of goods as security for payment of a debt or performance of a promise is called a pledge. The bailor is called the pawnor and the bailee is called the pawnee.,"A ""pledge"" is defined as the bailment of goods as security for payment of a debt or performance of a promise [contract_1872 §172]. 
+
+The two parties are called the ""pawnor"" (the bailor in this case) and the ""pawnee"" (the bailee) [contract_1872 §172].","[contract_1872 §172]
+“Pledge”“pawnor”,and “pawnee” defined.—The bailment of goods as security for payment of
+a debt or performance of a promise is called “pledge”. The bailor is in this case called the “pawnor”. The
+bailee is called the “pawnee”.",,
+dev_047,"What can happen, in civil and criminal law, if a husband's family harasses a woman for dowry or is cruel to her?","Under the domestic violence law, harassing, harming or endangering the aggrieved person to coerce her or her relatives into meeting an unlawful dowry demand is domestic violence, and she can apply to a Magistrate for relief. Under the Bharatiya Nyaya Sanhita, a husband or his relative who subjects a woman to cruelty is punishable with imprisonment of up to three years and fine.","If a husband or his relative subjects a woman to cruelty, they shall be punished with imprisonment for a term that may extend to three years and shall also be liable to a fine [bns_2023 §85]. 
+
+Furthermore, if the death of a woman is caused by burns or bodily injury or occurs otherwise than under normal circumstances within seven years of her marriage, and it is shown that soon before her death she was subjected to cruelty or harassment by her husband or any relative for or in connection with any demand for dowry, it is called a ""dowry death"" [bns_2023 §80]. The husband or relative shall be deemed to have caused her death and shall be punished with imprisonment for a term not less than seven years, which may extend to imprisonment for life [bns_2023 §80].
+
+When the question is whether a person has committed a dowry death and it is shown that soon before her death she was subjected to cruelty or harassment by that person for or in connection with a dowry demand, the Court shall presume that the person caused the dowry death [bsa_2023 §118]. Additionally, if a married woman commits suicide within seven years of her marriage and it is shown that her husband or his relative subjected her to cruelty, the Court may presume, having regard to all other circumstances, that the suicide had been abetted by the husband or relative [bsa_2023 §117].
+
+Not covered by the excerpts: Civil law consequences and remedies (other than preliminary definitions under the Protection of Women from Domestic Violence Act, 2005) are not fully detailed in the provided text.","[bns_2023 §85]
+Husband or relative of husband of a woman subjecting her to cruelty.—Whoever, being the
+husband or the relative of the husband of a woman, subjects such woman to cruelty shall be punished
+with imprisonment for a term which may extend to three years and shall also be liable to fine.
+
+---
+
+[bns_2023 §80]
+Dowry death.—(1) Where the death of a woman is caused by any burns or bodily injury or
+occurs otherwise than under normal circumstances within seven years of her marriage and it is shown that
+soon before her death she was subjected to cruelty or harassment by her husband or any relative of her
+husband for, or in connection with, any demand for dowry, such death shall be called “dowry death”, and
+such husband or relative shall be deemed to have caused her death.
+Explanation.—For the purposes of this sub-section, “dowry” shall have the same meaning as in
+section 2 of the Dowry Prohibition Act, 1961 (28 of 1961).
+(2) Whoever commits dowry death shall be punished with imprisonment for a term which shall not be
+less than seven years but which may extend to imprisonment for life.
+
+---
+
+[bsa_2023 §118]
+Presumption as to dowry death.—When the question is whether a person has committed the
+dowry death of a woman and it is shown that soon before her death, such woman had been subjected by
+such person to cruelty or harassment for, or in connection with, any demand for dowry, the Court shall
+presume that such person had caused the dowry death.
+Explanation.—For the purposes of this section, “dowry death” shall have the same meaning as
+in section 80 of the Bharatiya Nyaya Sanhita, 2023.
+
+---
+
+[bsa_2023 §117]
+Presumption as to abetment of suicide by a married woman.—When the question is whether
+the commission of suicide by a woman had been abetted by her husband or any relative of her husband
+and it is shown that she had committed suicide within a period of seven years from the date of her
+marriage and that her husband or such relative of her husband had subjected her to cruelty, the Court may
+presume, having regard to all the other circumstances of the case, that such suicide had been abetted by
+her husband or by such relative of her husband.
+Explanation.—For the purposes of this section, “cruelty” shall have the same meaning as in
+section 86 of the Bharatiya Nyaya Sanhita, 2023.",,
+dev_048,Is an email or other electronic record treated as a 'document' under the criminal code and the evidence law?,"Yes. Under the Bharatiya Nyaya Sanhita, 'document' includes electronic and digital records intended to be used, or which may be used, as evidence. Under the Bharatiya Sakshya Adhiniyam, 'document' includes electronic and digital records, including emails, server logs, documents on computers or smartphones, messages, websites, locational evidence and voice mail stored on digital devices.","INSUFFICIENT_EVIDENCE: The provided excerpts do not define whether an email or electronic record is treated as a 'document' under the criminal code and the evidence law, though they reference electronic records and electronic or digital records in relation to forgery, legal recognition of information in electronic form, and presumptions.",,,
+dev_039,"Who is primarily liable on a bill of exchange or cheque, and who is liable only as a surety?","Unless the contract says otherwise, the maker of a note or cheque, the drawer of a bill until acceptance, and the acceptor are primarily liable as principal debtors, and the other parties are liable as sureties. Among those sureties, each prior party is also liable as a principal debtor in respect of each subsequent party.","The acceptor of a bill of exchange is the principal debtor, and a surety guaranteeing the payment of a bill of exchange by the acceptor is liable as a surety (with a liability co-extensive with that of the principal debtor, unless otherwise provided by the contract) [contract_1872 §128]. 
+
+Not covered by the excerpts: The complete statutory provisions detailing every category of person primarily liable versus those liable only as a surety across all contexts of a bill of exchange or cheque.","[contract_1872 §128]
+Surety’s liability.—The liability of the surety is co- extensive with that of the principal debtor,
+unless it is otherwise provided by the contract.
+A guarantees to B the payment of a bill of exchange by C, the acceptor. The bill is dishonoured by C. A is liable, not only
+for the amount of the bill, but also for any interest and charges which may have become due on it.",,
+dev_016,Can I sue a government officer or the Controller for something done in good faith under the IT Act?,"No. No suit, prosecution or other legal proceeding lies against the Central Government, the State Government, the Controller or any person acting on his behalf, or adjudicating officers, for anything done or intended to be done in good faith under the Act or any rule, regulation or order made under it.","No suit, prosecution, or other legal proceeding shall lie against the Controller or any person acting on behalf of him, or the Central Government or State Government, for anything which is in good faith done or intended to be done in pursuance of the Information Technology Act or any rule, regulation, or order made thereunder [it_2000 §84].","[it_2000 §84]
+Protection of action taken in good faith.–No suit, prosecution or other legal proceeding shall lie
+against the Central Government, the State Government, the Controller or any person acting on behalf of
+him, and adjudicating officers for anything which is in good faith done or intended to be done in
+pursuance of this Act or any rule, regulation or order made thereunder.",,
+dev_054,How does the California Consumer Privacy Act regulate the sale of personal information?,INSUFFICIENT_EVIDENCE,"INSUFFICIENT_EVIDENCE
+The provided excerpts contain no mention of the California Consumer Privacy Act or its regulations regarding the sale of personal information.",,,
+dev_033,How many teacher posts in a government school may be left vacant?,"The appointing authority must ensure that teacher vacancies in a school established, owned, controlled or substantially financed by the appropriate Government or a local authority do not exceed ten per cent of the total sanctioned strength.","The appointing authority in relation to a school established, owned, controlled, or substantially financed by funds provided directly or indirectly by the appropriate Government or by a local authority shall ensure that the vacancy of teachers in a school under its control shall not exceed ten per cent of the total sanctioned strength [rte_2009 §26].","[rte_2009 §26]
+Filling up vacancies of teachers.—The appointing authority, in relation to a school established,
+owned, controlled or substantially financed by funds provided directly or indirectly by the appropriate
+Government or by a local authority, shall ensure that vacancy of teacher in a school under its control shall
+not exceed ten per cent. of the total sanctioned strength.",,
+dev_005,"In the law of evidence, what is an 'admission'?","A statement, oral or documentary or in electronic form, which suggests any inference as to any fact in issue or relevant fact, and which is made by the persons and in the circumstances mentioned in the Adhiniyam.","An admission is defined as a statement, oral or documentary or contained in electronic form, which suggests any inference as to any fact in issue or relevant fact, and which is made by any of the persons, and under the circumstances, mentioned in the statute [bsa_2023 §15].","[bsa_2023 §15]
+Admission defined.—An admission is a statement, oral or documentary or contained in
+electronic form, which suggests any inference as to any fact in issue or relevant fact, and which is made
+by any of the persons, and under the circumstances, hereinafter mentioned.",,
+dev_037,"Can I cancel a contract because I was mistaken about the law, or because only one side was mistaken about a fact?","Generally no. A contract is not voidable because of a mistake about a law in force in India (a mistake about a law not in force in India has the same effect as a mistake of fact), and a contract is not voidable merely because one of the parties was under a mistake as to a matter of fact.","A contract is not voidable merely because it was caused by one of the parties to it being under a mistake as to a matter of fact [contract_1872 §22]. Additionally, a contract is not voidable because it was caused by a mistake as to any law in force in India, though a mistake as to a law not in force in India has the same effect as a mistake of fact [contract_1872 §21].","[contract_1872 §22]
+Contract caused by mistake of one party as to matter of fact.—A contract is not voidable
+merely because it was caused by one of the parties to it being under a mistake as to a matter of fact.
+
+---
+
+[contract_1872 §21]
+Effect of mistakes as to law.—A contract is not voidable because it was caused by a mistake as
+to any law in force in India; but a mistake as to a law not in force in India has the same effect as a
+mistake of fact.
+A and B make a contract grounded on the erroneous belief that a particular debt is barred by the Indian Law of Limitation:
+the contract is not voidable.",,
+dev_017,What is the punishment for pretending to be someone else in a court case?,"Falsely personating another and, in that assumed character, making an admission or statement, confessing judgment, causing process to be issued, becoming bail or security, or doing any other act in a suit or criminal prosecution is punishable with imprisonment of either description for up to three years, or fine, or both.","Whoever falsely personates another, and in such assumed character makes any admission or statement, or confesses judgment, or causes any process to be issued or becomes bail or security, or does any other act in any suit or criminal prosecution, shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both [bns_2023 §242].","[bns_2023 §242]
+False personation for purpose of act or proceeding in suit or prosecution.—Whoever falsely
+personates another, and in such assumed character makes any admission or statement, or confesses
+judgment, or causes any process to be issued or becomes bail or security, or does any other act in any suit
+or criminal prosecution, shall be punished with imprisonment of either description for a term which may
+extend to three years, or with fine, or with both.",,
+dev_031,After how many years must old government information be disclosed under the RTI Act despite the usual exemptions?,"Twenty years. Information relating to any occurrence, event or matter that took place twenty years before the date of the request must be provided, subject to clauses (a), (c) and (i) of sub-section (1) (sovereignty and security interests, breach of legislative privilege, and cabinet papers).","Subject to the provisions of clauses (a), (c), and (i) of sub-section (1), any information relating to any occurrence, event, or matter which has taken place, occurred, or happened twenty years before the date on which any request is made under section 6 must be provided to any person making a request under that section [rti_2005 §8].","[rti_2005 §8]
+Exemption from disclosure of information.—(1) Notwithstanding anything contained in this Act,
+there shall be no obligation to give any citizen,—
+(a) information, disclosure of which would prejudicially affect the sovereignty and integrity of
+India, the security, strategic, scientific or economic interests of the State, relation with foreign State or
+lead to incitement of an offence;
+(b) information which has been expressly forbidden to be published by any court of law or
+tribunal or the disclosure of which may constitute contempt of court;
+(c) information, the disclosure of which would cause a breach of privilege of Parliament or the
+State Legislature;
+(d) information including commercial confidence, trade secrets or intellectual property, the
+disclosure of which would harm the competitive position of a third party, unless the competent
+authority is satisfied that larger public interest warrants the disclosure of such information;
+(e) information available to a person in his fiduciary relationship, unless the competent authority
+is satisfied that the larger public interest warrants the disclosure of such information;
+(f) information received in confidence from foreign Government;
+(g) information, the disclosure of which would endanger the life or physical safety of any person
+or identify the source of information or assistance given in confidence for law enforcement or security
+purposes;
+(h) information which would impede the process of investigation or apprehension or prosecution
+of offenders;
+(i) cabinet papers including records of deliberations of the Council of Ministers, Secretaries and
+other officers:
+Provided that the decisions of Council of Ministers, the reasons thereof, and the material on the
+basis of which the decisions were taken shall be made public after the decision has been taken, and
+the matter is complete, or over:
+Provided further that those matters which come under the exemptions specified in this section
+shall not be disclosed;
+(j) information which relates to personal information;
+(2) Notwithstanding anything in the Official Secrets Act, 1923 (19 of 1923) nor any of the
+exemptions permissible in accordance with sub-section (1), a public authority may allow access to
+information, if public interest in disclosure outweighs the harm to the protected interests.
+(3) Subject to the provisions of clauses (a), (c) and (i) of sub-section (1), any information relating to
+any occurrence, event or matter which has taken place, occurred or happened twenty years before the date
+on which any request is made under section 6 shall be provided to any person making a request under that
+section:
+Provided that where any question arises as to the date from which the said period of twenty years has
+to be computed, the decision of the Central Government shall be final, subject to the usual appeals
+provided for in this Act.",,
+dev_044,Can a document signed with an electronic signature be used as evidence in court?,"Yes. An electronic or digital record cannot be refused admission in evidence just because it is electronic, and it has the same legal effect, validity and enforceability as other documents (BSA section 61, subject to section 63). An electronic signature is treated as reliable if the signature data is linked to and under the control of the signatory alone, any alteration to the signature or the signed information is detectable, and it fulfils any other conditions that may be prescribed (IT Act section 3A). Proving that an electronic signature is the signer's is dealt with separately in BSA section 66.","INSUFFICIENT_EVIDENCE: The provided excerpts do not explicitly state whether a document signed with an electronic signature can be used as evidence in court, though they do provide rules for the proof, presumptions, and legal recognition of electronic signatures and agreements [it_2000 §5], [bsa_2023 §66], [bsa_2023 §86], [bsa_2023 §85].","[it_2000 §5]
+Legal recognition of electronic signatures.–Where any law provides that information or any
+other matter shall be authenticated by affixing the signature or any document shall be signed or bear the
+signature of any person, then, notwithstanding anything contained in such law, such requirement shall be
+deemed to have been satisfied, if such information or matter is authenticated by means of electronic
+signature affixed in such manner as may be prescribed by the Central Government.
+Explanation.–For the purposes of this section, “signed”, with its grammatical variations and cognate
+expressions, shall, with reference to a person, mean affixing of his hand written signature or any mark on
+any document and the expression “signature” shall be construed accordingly.
+
+---
+
+[bsa_2023 §66]
+Proof as to electronic signature.—Except in the case of a secure electronic signature, if the
+electronic signature of any subscriber is alleged to have been affixed to an electronic record, the fact that
+such electronic signature is the electronic signature of the subscriber must be proved.
+
+---
+
+[bsa_2023 §86]
+Presumption as to electronic records and electronic signatures.—(1) In any proceeding
+involving a secure electronic record, the Court shall presume unless contrary is proved, that the secure
+electronic record has not been altered since the specific point of time to which the secure status relates.
+(2) In any proceeding, involving secure electronic signature, the Court shall presume unless the
+contrary is proved that—
+(a) the secure electronic signature is affixed by subscriber with the intention of signing or
+approving the electronic record;
+(b) except in the case of a secure electronic record or a secure electronic signature, nothing in this
+section shall create any presumption, relating to authenticity and integrity of the electronic record or
+any electronic signature.
+
+---
+
+[bsa_2023 §85]
+Presumption as to electronic agreements.—The Court shall presume that every electronic
+record purporting to be an agreement containing the electronic or digital signature of the parties was so
+concluded by affixing the electronic or digital signature of the parties.",,
+dev_036,"What powers does the real estate authority have to investigate a promoter or agent, and can it give them binding directions?","The Authority may, on a complaint or on its own motion, by written order with reasons, require any promoter, allottee or real estate agent to furnish information or explanation and appoint persons to inquire into their affairs, with the powers of a civil court (discovery and production of documents, summoning and examining on oath, issuing commissions). It may also issue directions to promoters, allottees or agents as it considers necessary for its functions, and these are binding on all concerned.","Regarding the powers of the real estate authority to investigate a promoter or agent:
+* Where the Authority considers it expedient to do so, on a complaint or suo motu relating to the Act, rules, or regulations, it may, by an order in writing and recording reasons, call upon any promoter or real estate agent at any time to furnish in writing such information or explanation relating to its affairs as the Authority may require [rera_2016 §35].
+* The Authority may appoint one or more persons to make an inquiry in relation to the affairs of any promoter or real estate agent [rera_2016 §35].
+* While exercising these powers, the Authority has the same powers as are vested in a civil court under the Code of Civil Procedure, 1908 (5 of 1908) while trying a suit in respect of:
+  - the discovery and production of books of account and other documents, at such place and at such time as may be specified by the Authority [rera_2016 §35];
+  - summoning and enforcing the attendance of persons and examining them on oath [rera_2016 §35];
+  - issuing commissions for the examination of witnesses or documents [rera_2016 §35]; and
+  - any other matter which may be prescribed [rera_2016 §35].
+
+Regarding whether the authority can give binding directions to them:
+* The Authority may, for the purpose of discharging its functions under the provisions of the Act or rules or regulations made thereunder, issue such directions from time to time to the promoters or real estate agents as it may consider necessary, and such directions shall be binding on all concerned [rera_2016 §37].","[rera_2016 §35]
+Powers of Authority to call for information, conduct investigations.—(1) Where the Authority
+considers it expedient to do so, on a complaint or suo motu, relating to this Act or the rules or regulations
+made thereunder, it may, by order in writing and recording reasons therefor call upon any promoter or
+allottee or real estate agent, as the case may be, at any time to furnish in writing such information or
+explanation relating to its affairs as the Authority may require and appoint one or more persons to make
+an inquiry in relation to the affairs of any promoter or allottee or the real estate agent, as the case may be.
+(2) Notwithstanding anything contained in any other law for the time being in force, while exercising
+the powers under sub-section (1), the Authority shall have the same powers as are vested in a civil court
+under the Code of Civil Procedure, 1908 (5 of 1908) while trying a suit, in respect of the following
+matters, namely:—
+(i) the discovery and production of books of account and other documents, at such place and at
+such time as may be specified by the Authority;
+(ii) summoning and enforcing the attendance of persons and examining them on oath;
+(iii) issuing commissions for the examination of witnesses or documents;
+(iv) any other matter which may be prescribed.
+
+---
+
+[rera_2016 §37]
+Powers of Authority to issue directions.—The Authority may, for the purpose of discharging its
+functions under the provisions of this Act or rules or regulations made thereunder, issue such directions
+from time to time, to the promoters or allottees or real estate agents, as the case may be, as it may
+consider necessary and such directions shall be binding on all concerned.",,
+dev_040,"Can I get a temporary registration for a vehicle, and does a vehicle bought from an authorised dealer have to be shown to the registering authority for first registration?","Yes, the owner may apply to a registering authority (or other authority prescribed by the State Government) for temporary registration, and the State Government may issue a one-month registration for vehicles plying temporarily within the State. A vehicle sold by an authorised dealer need not be produced before the registering authority for first-time registration, subject to the prescribed terms and conditions.","Yes, the owner of a motor vehicle may apply to any registering authority or other prescribed authority to have the motor vehicle temporarily registered [mv_1988 §43]. 
+
+Additionally, subject to terms and conditions prescribed by the Central Government, a motor vehicle sold by an authorised dealer does not require production before a registering authority for the purposes of registration for the first time [mv_1988 §44].","[mv_1988 §43]
+Temporary registration.—Notwithstanding anything contained in section 40, the owner of a
+motor vehicle may apply to any registering authority or other authority as may be prescribed by the State
+Government to have the motor vehicle temporarily registered and such authority shall issue a temporary
+certificate of registration and temporary registration mark in accordance with such rules as may be made
+by the Central Government:
+Provided that the State Government may register a motor vehicle that plies, temporarily, within the
+State and issue a certificate of registration and registration mark for a period of one month in such manner
+as may be prescribed by the State Government.
+
+---
+
+[mv_1988 §44]
+Production of vehicle at the time of registration.—(1) Subject to such terms and conditions as
+may be prescribed by the Central Government in this behalf, a motor vehicle sold by an authorised dealer
+shall not require production before a registering authority for the purposes of registration for the first
+time.
+(2) Subject to such terms and conditions as may be prescribed by the State Government, a person in
+whose name a certificate of registration has been issued shall not be required to produce the vehicle
+registered or transferred before a registering authority.",,
+dev_052,How do I calculate capital gains tax when I sell a house?,INSUFFICIENT_EVIDENCE,INSUFFICIENT_EVIDENCE: The provided excerpts do not contain any information about how to calculate capital gains tax when selling a house.,,,
