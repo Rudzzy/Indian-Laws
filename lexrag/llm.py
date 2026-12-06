@@ -1,7 +1,8 @@
+from collections import defaultdict, deque
 import hashlib
 import json
 import logging
-from pathlib import Path
+import time
 from typing import Any, Optional
 
 from google import genai
@@ -13,6 +14,31 @@ from lexrag.config import CACHE_DIR, GEMINI_API_KEY
 logger = logging.getLogger(__name__)
 
 _client: Optional[genai.Client] = None
+_CALL_TIMESTAMPS: dict[str, deque[float]] = defaultdict(deque)
+
+
+def _rpm_limit_for_model(model: str) -> int:
+    """Conservative free-tier RPM budget (stays under 5 RPM Pro / 10 RPM Flash)."""
+    return 4 if "pro" in model.lower() else 9
+
+
+def _throttle(model: str) -> None:
+    """Sliding-window throttle over a 62-second window on live API calls."""
+    limit = _rpm_limit_for_model(model)
+    window = 62.0
+    q = _CALL_TIMESTAMPS[model]
+    now = time.monotonic()
+    while q and now - q[0] >= window:
+        q.popleft()
+    if len(q) >= limit:
+        sleep_s = window - (now - q[0]) + 0.1
+        if sleep_s > 0:
+            logger.info("Throttling %s for %.1fs to stay under %d RPM free-tier limit", model, sleep_s, limit)
+            time.sleep(sleep_s)
+        now = time.monotonic()
+        while q and now - q[0] >= window:
+            q.popleft()
+    q.append(time.monotonic())
 
 
 def _get_client() -> genai.Client:
@@ -46,6 +72,7 @@ def _call_api(
     temperature: float,
     response_mime_type: Optional[str],
 ) -> dict[str, Any]:
+    _throttle(model)
     client = _get_client()
     cfg = genai_types.GenerateContentConfig(
         temperature=temperature,
@@ -71,7 +98,7 @@ def generate_text(
     temperature: float = 0.2,
     response_mime_type: Optional[str] = None,
 ) -> dict[str, Any]:
-    """Call Gemini with disk caching by SHA256(model, prompt, params), retries, and token logging."""
+    """Call Gemini with disk caching by SHA256(model, prompt, params), RPM throttling, retries, and token logging."""
     params = {"temperature": temperature, "response_mime_type": response_mime_type}
     key = _cache_key(model, prompt, system, params)
     cache_dir = CACHE_DIR / "llm"
