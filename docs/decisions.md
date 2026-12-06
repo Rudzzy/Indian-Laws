@@ -34,3 +34,13 @@
 - **What**: Corrected the interpretation of `(i)->(k)` clause-gap flags reported during T04 parsing verification.
 - **Why**: RTI Act §2(j), DPDP Act §2(j), and IT Act §2(j) (as well as BNSS §2(j)) all exist in the PDFs and parsed `Section.text`; the `(i)->(k)` flags were scanner false positives caused by nested Roman-numeral sub-clauses `(i)` (e.g. inside clause `(f)`/`(h)`) appearing before outer clause `(k)`. No clauses were missing from the PDFs.
 - **Alternatives**: Writing an indentation-aware clause-level parser; unnecessary since section text itself is complete.
+
+## D6: `answer_v2` prompt & `Answer.partial` flag
+- **What**: Added `lexrag/prompts/answer_v2.txt` (preserving `answer_v1.txt`) and `partial: bool = False` on `Answer` in `lexrag/types.py`.
+- **Why**: On multi-part questions like `dev_035` where retrieved excerpts support one part but not another, `answer_v1` mixed a cited answer with `INSUFFICIENT_EVIDENCE:`. `answer_v2` separates partial answers (`Not covered by the excerpts: ...`) from full refusals (`INSUFFICIENT_EVIDENCE` only when nothing is covered).
+- **Alternatives**: Post-processing `answer_v1` outputs; explicit prompt instructions are cleaner and keep `answer_v1` intact for comparison.
+
+## D3: Judge model (`gemini-3.5-flash`)
+- **What**: Selected `gemini-3.5-flash` (version `3.5-flash-05-2026`, non-preview, non-experimental) as `JUDGE_MODEL` in `lexrag/config.py` at temperature `0.0`.
+- **Why**: Distinct from `GENERATOR_MODEL` (`gemini-2.5-flash`), supports strict JSON output at `temperature=0`, and avoids Pro-tier daily limits while being newer than `2.5-flash`.
+- **Limitation (for README)**: Both generator (`gemini-2.5-flash`) and judge (`gemini-3.5-flash`) belong to the Gemini model family, so residual same-family bias cannot be ruled out; mitigated via human agreement calibration (T14 / H5).

@@ -7,7 +7,7 @@ from typing import Any, Optional
 
 from google import genai
 from google.genai import types as genai_types
-from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
+from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
 from lexrag.config import CACHE_DIR, GEMINI_API_KEY
 
@@ -18,8 +18,11 @@ _CALL_TIMESTAMPS: dict[str, deque[float]] = defaultdict(deque)
 
 
 def _rpm_limit_for_model(model: str) -> int:
-    """Conservative free-tier RPM budget (stays under 5 RPM Pro / 10 RPM Flash)."""
-    return 4 if "pro" in model.lower() else 9
+    """Conservative free-tier RPM budget (stays under 5 RPM Pro/3.x Flash, 10 RPM 2.5 Flash)."""
+    ml = model.lower()
+    if "pro" in ml or "3." in ml:
+        return 4
+    return 9
 
 
 def _throttle(model: str) -> None:
@@ -59,13 +62,21 @@ def _cache_key(model: str, prompt: str, system: str, params: dict[str, Any]) -> 
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+def _is_retryable_api_error(exc: BaseException) -> bool:
+    """Retry transient rate limits / 5xx errors, but fail fast on daily quota exhaustion."""
+    msg = str(exc)
+    if "PerDay" in msg or "GenerateRequestsPerDay" in msg:
+        return False
+    return True
+
+
 @retry(
     reraise=True,
     stop=stop_after_attempt(5),
     wait=wait_exponential(multiplier=2, min=2, max=60),
-    retry=retry_if_exception_type(Exception),
+    retry=retry_if_exception(_is_retryable_api_error),
 )
-def _call_api(
+def _call_api_raw(
     model: str,
     prompt: str,
     system: str,
@@ -79,7 +90,12 @@ def _call_api(
         system_instruction=system or None,
         response_mime_type=response_mime_type,
     )
-    resp = client.models.generate_content(model=model, contents=prompt, config=cfg)
+    try:
+        resp = client.models.generate_content(model=model, contents=prompt, config=cfg)
+    except Exception as exc:
+        if not _is_retryable_api_error(exc):
+            raise RuntimeError(f"Non-retryable daily quota exhausted for {model}: {exc}") from exc
+        raise
     text = resp.text or ""
     usage = getattr(resp, "usage_metadata", None)
     prompt_tokens = int(getattr(usage, "prompt_token_count", 0) or 0)
@@ -89,6 +105,16 @@ def _call_api(
         "prompt_tokens": prompt_tokens,
         "completion_tokens": completion_tokens,
     }
+
+
+def _call_api(
+    model: str,
+    prompt: str,
+    system: str,
+    temperature: float,
+    response_mime_type: Optional[str],
+) -> dict[str, Any]:
+    return _call_api_raw(model, prompt, system, temperature, response_mime_type)
 
 
 def generate_text(

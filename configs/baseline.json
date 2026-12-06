@@ -1,0 +1,11 @@
+{
+  "chunk": "recursive",
+  "header": false,
+  "embed": "bge",
+  "retrieval": "dense",
+  "rerank": false,
+  "k": 5,
+  "candidates": 30,
+  "prompt_version": "answer_v1"
+}
+

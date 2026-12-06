@@ -40,6 +40,7 @@ def answer(question: str, cfg: Config | None = None) -> Answer:
         question=question,
         answer=gen["answer"],
         refused=gen["refused"],
+        partial=gen.get("partial", False),
         citations=gen["citations"],
         retrieved=retrieved,
         latency_ms={
@@ -62,8 +63,9 @@ if __name__ == "__main__":
     parser.add_argument("--retrieval", choices=["dense", "bm25", "hybrid"], default="dense")
     parser.add_argument("--rerank", action="store_true")
     parser.add_argument("--k", type=int, default=5)
+    parser.add_argument("--prompt", type=str, default="answer_v1")
     args = parser.parse_args()
 
-    cfg = Config(retrieval=args.retrieval, rerank=args.rerank, k=args.k)
+    cfg = Config(retrieval=args.retrieval, rerank=args.rerank, k=args.k, prompt_version=args.prompt)
     res = answer(args.question, cfg)
     print(json.dumps(res.model_dump(), indent=2, ensure_ascii=False))

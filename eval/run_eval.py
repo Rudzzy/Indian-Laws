@@ -1,0 +1,223 @@
+import argparse
+from collections import defaultdict
+from datetime import datetime, timezone
+import hashlib
+import json
+import logging
+from pathlib import Path
+import time
+from typing import Any, Optional
+
+import numpy as np
+
+from eval.dataset import load_split
+from eval.judge import evaluate_answer
+from eval.metrics import mrr, ndcg_at_10, recall_at_k_all, recall_at_k_any
+from lexrag.config import EVAL_DIR, GENERATOR_MODEL, GENERATOR_TEMPERATURE, JUDGE_MODEL, RESULTS_DIR
+from lexrag.pipeline import answer
+from lexrag.retrieve import bm25_search, dense_search, hybrid_search, rerank
+from lexrag.types import Config
+
+logger = logging.getLogger(__name__)
+
+# Guardrail: --split test is refused unless run_final.py sets _ALLOW_TEST_SPLIT = True
+_ALLOW_TEST_SPLIT = False
+
+
+def _mean(vals: list[float]) -> Optional[float]:
+    return sum(vals) / len(vals) if vals else None
+
+
+def _config_hash(cfg: Config, retrieval_only: bool) -> str:
+    payload = json.dumps({"cfg": cfg.model_dump(), "retrieval_only": retrieval_only}, sort_keys=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:8]
+
+
+def _retrieve_with_timing(question: str, cfg: Config) -> tuple[list, dict[str, float]]:
+    t0 = time.perf_counter()
+    n = cfg.candidates if cfg.rerank else cfg.k
+    if cfg.retrieval == "dense":
+        cands = dense_search(question, cfg, n)
+    elif cfg.retrieval == "bm25":
+        cands = bm25_search(question, cfg, n)
+    elif cfg.retrieval == "hybrid":
+        cands = hybrid_search(question, cfg, n)
+    else:
+        raise ValueError(f"Unknown retrieval mode: {cfg.retrieval}")
+    t_ret = (time.perf_counter() - t0) * 1000.0
+
+    t1 = time.perf_counter()
+    if cfg.rerank:
+        retrieved = rerank(question, cands, top=cfg.k)
+        t_rerank = (time.perf_counter() - t1) * 1000.0
+    else:
+        retrieved = cands[: cfg.k]
+        t_rerank = 0.0
+    t_tot = (time.perf_counter() - t0) * 1000.0
+    return retrieved, {
+        "retrieve": round(t_ret, 2),
+        "rerank": round(t_rerank, 2),
+        "generate": 0.0,
+        "total": round(t_tot, 2),
+    }
+
+
+def run_evaluation(
+    split: str,
+    cfg: Config,
+    retrieval_only: bool = False,
+    output_path: Optional[Path] = None,
+) -> dict[str, Any]:
+    """Run evaluation on dev (or test only when _ALLOW_TEST_SPLIT is True) and save results JSON."""
+    if split == "test" and not _ALLOW_TEST_SPLIT:
+        raise PermissionError("--split test is refused unless called from eval/run_final.py")
+    if split not in {"dev", "test"}:
+        raise ValueError(f"Invalid split: {split}")
+
+    items = load_split(EVAL_DIR / f"{split}.jsonl")
+    per_item: list[dict[str, Any]] = []
+    by_type: dict[str, list[dict[str, float]]] = defaultdict(list)
+
+    for idx, it in enumerate(items, 1):
+        if idx % 10 == 0 or idx == len(items):
+            logger.info("Eval progress [%s/%s/%s]: %d/%d", split, cfg.retrieval, "rerank" if cfg.rerank else "no-rerank", idx, len(items))
+        if retrieval_only:
+            retrieved, lat = _retrieve_with_timing(it.question, cfg)
+            tokens = {"prompt": 0, "completion": 0}
+            ans_dict: dict[str, Any] = {}
+            judge_res: dict[str, Any] = {}
+        else:
+            ans = answer(it.question, cfg)
+            retrieved = ans.retrieved
+            lat = ans.latency_ms
+            tokens = ans.tokens
+            judge_res = evaluate_answer(ans, it)
+            ans_dict = {
+                "answer": ans.answer,
+                "refused": ans.refused,
+                "partial": ans.partial,
+                "citations": ans.citations,
+            }
+
+        ret_metrics: dict[str, float] = {}
+        if it.answerable:
+            ret_metrics = {
+                "recall_at_k_any": recall_at_k_any(retrieved, it.gold_sections, cfg.k),
+                "recall_at_k_all": recall_at_k_all(retrieved, it.gold_sections, cfg.k),
+                "mrr": mrr(retrieved, it.gold_sections),
+                "ndcg_at_10": ndcg_at_10(retrieved, it.gold_sections),
+            }
+            by_type[it.type].append(ret_metrics)
+
+        per_item.append(
+            {
+                "id": it.id,
+                "type": it.type,
+                "answerable": it.answerable,
+                "gold_sections": it.gold_sections,
+                "retrieved_sections": [
+                    {"doc_id": r.doc_id, "section_no": r.section_no, "score": r.score}
+                    for r in retrieved
+                ],
+                "retrieval_metrics": ret_metrics,
+                "answer": ans_dict,
+                "judge_metrics": judge_res,
+                "latency_ms": lat,
+                "tokens": tokens,
+            }
+        )
+
+    ans_rows = [r for r in per_item if r["answerable"]]
+    latencies = [r["latency_ms"]["total"] for r in per_item]
+
+    aggregate: dict[str, Any] = {
+        "n_total": len(per_item),
+        "n_answerable": len(ans_rows),
+        "n_unanswerable": len(per_item) - len(ans_rows),
+        "recall_at_k_any": _mean([r["retrieval_metrics"]["recall_at_k_any"] for r in ans_rows]),
+        "recall_at_k_all": _mean([r["retrieval_metrics"]["recall_at_k_all"] for r in ans_rows]),
+        "mrr": _mean([r["retrieval_metrics"]["mrr"] for r in ans_rows]),
+        "ndcg_at_10": _mean([r["retrieval_metrics"]["ndcg_at_10"] for r in ans_rows]),
+        "by_type": {
+            t: {
+                "n": len(rows),
+                "recall_at_k_any": _mean([x["recall_at_k_any"] for x in rows]),
+                "recall_at_k_all": _mean([x["recall_at_k_all"] for x in rows]),
+                "mrr": _mean([x["mrr"] for x in rows]),
+                "ndcg_at_10": _mean([x["ndcg_at_10"] for x in rows]),
+            }
+            for t, rows in sorted(by_type.items())
+        },
+        "latency_mean_ms": float(np.mean(latencies)) if latencies else 0.0,
+        "latency_p95_ms": float(np.percentile(latencies, 95)) if latencies else 0.0,
+        "total_prompt_tokens": sum(r["tokens"]["prompt"] for r in per_item),
+        "total_completion_tokens": sum(r["tokens"]["completion"] for r in per_item),
+    }
+
+    if not retrieval_only:
+        aggregate.update(
+            {
+                "correctness": _mean(
+                    [r["judge_metrics"]["correctness"] for r in ans_rows if r["judge_metrics"]["correctness"] is not None]
+                ),
+                "faithfulness": _mean(
+                    [r["judge_metrics"]["faithfulness"] for r in per_item if r["judge_metrics"]["faithfulness"] is not None]
+                ),
+                "citation_validity": _mean(
+                    [r["judge_metrics"]["citation_validity"] for r in per_item if r["judge_metrics"]["citation_validity"] is not None]
+                ),
+                "citation_precision": _mean(
+                    [r["judge_metrics"]["citation_precision"] for r in per_item if r["judge_metrics"]["citation_precision"] is not None]
+                ),
+                "refusal_accuracy": _mean(
+                    [r["judge_metrics"]["refusal_accuracy"] for r in per_item if r["judge_metrics"]["refusal_accuracy"] is not None]
+                ),
+                "false_refusal_rate": _mean(
+                    [r["judge_metrics"]["false_refusal_rate"] for r in ans_rows if r["judge_metrics"]["false_refusal_rate"] is not None]
+                ),
+                "judge_errors": sum(r["judge_metrics"].get("judge_errors", 0) for r in per_item),
+            }
+        )
+
+    payload = {
+        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+        "split": split,
+        "retrieval_only": retrieval_only,
+        "config": cfg.model_dump(),
+        "prompt_versions": {
+            "answer": cfg.prompt_version,
+            "judge_faithfulness": "judge_faithfulness_v1",
+            "judge_correctness": "judge_correctness_v1",
+        },
+        "models": {
+            "generator": GENERATOR_MODEL,
+            "generator_temperature": GENERATOR_TEMPERATURE,
+            "judge": JUDGE_MODEL,
+            "embed": cfg.embed,
+        },
+        "aggregate": aggregate,
+        "per_item": per_item,
+    }
+
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    if output_path is None:
+        chash = _config_hash(cfg, retrieval_only)
+        output_path = RESULTS_DIR / f"{payload['timestamp_utc']}_{chash}.json"
+    output_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    payload["output_path"] = str(output_path)
+    return payload
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+    parser = argparse.ArgumentParser(description="Run LexRAG evaluation")
+    parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--retrieval-only", action="store_true")
+    args = parser.parse_args()
+
+    cfg = Config.model_validate_json(args.config.read_text(encoding="utf-8"))
+    res = run_evaluation(split=args.split, cfg=cfg, retrieval_only=args.retrieval_only)
+    print("Saved:", res["output_path"])
+    print(json.dumps(res["aggregate"], indent=2))
+

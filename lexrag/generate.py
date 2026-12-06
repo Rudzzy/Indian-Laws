@@ -38,6 +38,11 @@ def is_refusal(answer_text: str) -> bool:
     return answer_text.strip().startswith("INSUFFICIENT_EVIDENCE")
 
 
+def is_partial(answer_text: str) -> bool:
+    """Return True if the answer contains a 'Not covered by the excerpts' qualifier."""
+    return "not covered by the excerpts" in answer_text.lower()
+
+
 def format_excerpts(retrieved: list[Retrieved], include_header: bool) -> str:
     """Format numbered excerpts for the LLM prompt."""
     blocks: list[str] = []
@@ -69,6 +74,7 @@ def generate_answer(
     return {
         "answer": ans_text,
         "refused": is_refusal(ans_text),
+        "partial": is_partial(ans_text),
         "citations": citations,
         "prompt_tokens": resp["prompt_tokens"],
         "completion_tokens": resp["completion_tokens"],

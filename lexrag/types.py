@@ -59,6 +59,7 @@ class Answer(BaseModel):
     question: str
     answer: str
     refused: bool
+    partial: bool = False
     citations: list[dict]       # [{"doc_id","section_no","valid": bool}]
     retrieved: list[Retrieved]
     latency_ms: dict            # {"retrieve","rerank","generate","total"}

@@ -1,9 +1,12 @@
 from functools import lru_cache
+import hashlib
+import json
 import logging
 
 from sentence_transformers import CrossEncoder
+import torch
 
-from lexrag.config import RERANKER_MODEL
+from lexrag.config import CACHE_DIR, RERANKER_MODEL
 from lexrag.types import Retrieved
 
 logger = logging.getLogger(__name__)
@@ -15,13 +18,29 @@ def _get_reranker() -> CrossEncoder:
     return CrossEncoder(RERANKER_MODEL)
 
 
+def _rerank_cache_key(q: str, texts: list[str]) -> str:
+    payload = json.dumps({"model": RERANKER_MODEL, "q": q, "texts": texts}, ensure_ascii=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def rerank(q: str, cands: list[Retrieved], top: int) -> list[Retrieved]:
-    """Rerank candidate passages with BAAI/bge-reranker-base and return top items."""
+    """Rerank candidate passages with BAAI/bge-reranker-base (disk-cached) and return top items."""
     if not cands or top <= 0:
         return []
-    model = _get_reranker()
-    pairs = [(q, c.text) for c in cands]
-    scores = model.predict(pairs)
+
+    texts = [c.text for c in cands]
+    key = _rerank_cache_key(q, texts)
+    cpath = CACHE_DIR / "rerank" / f"{key}.json"
+    if cpath.exists():
+        scores = json.loads(cpath.read_text(encoding="utf-8"))
+    else:
+        model = _get_reranker()
+        pairs = [(q, t) for t in texts]
+        with torch.inference_mode():
+            scores = [float(s) for s in model.predict(pairs, batch_size=16, show_progress_bar=False)]
+        cpath.parent.mkdir(parents=True, exist_ok=True)
+        cpath.write_text(json.dumps(scores), encoding="utf-8")
+
     scored = [
         c.model_copy(update={"score": float(sc)})
         for c, sc in zip(cands, scores)

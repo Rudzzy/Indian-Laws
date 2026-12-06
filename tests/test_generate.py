@@ -34,3 +34,9 @@ def test_is_refusal_detection():
     assert is_refusal("  INSUFFICIENT_EVIDENCE. Missing statute.") is True
     assert is_refusal("The statute states [rti_2005 §7]...") is False
     assert is_refusal("Note: INSUFFICIENT_EVIDENCE is not at the start.") is False
+
+
+def test_is_partial_detection():
+    from lexrag.generate import is_partial
+    assert is_partial("The trial may be adjourned [bnss_2023 §324]. Not covered by the excerpts: foreign courts.") is True
+    assert is_partial("INSUFFICIENT_EVIDENCE Missing.") is False

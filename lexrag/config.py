@@ -31,7 +31,7 @@ RERANKER_MODEL = "BAAI/bge-reranker-base"
 GEMINI_EMBED_MODEL = "text-embedding-004"
 GEMINI_EMBED_DIM = 768
 GENERATOR_MODEL = "gemini-2.5-flash"
-JUDGE_MODEL = "gemini-2.5-flash"
+JUDGE_MODEL = "gemini-3.5-flash"
 GENERATOR_TEMPERATURE = 0.2
 JUDGE_TEMPERATURE = 0.0
 
