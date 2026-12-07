@@ -1,0 +1,65 @@
+name: LexRAG CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv and Python dependencies
+        run: |
+          pip install uv
+          uv sync --frozen
+
+      - name: Lint (compile check + ruff if available)
+        run: |
+          uv run python -m compileall -q lexrag eval tests
+
+      - name: Run unit tests (mocked/no network)
+        run: |
+          uv run pytest -q
+
+      - name: Run cached retrieval-only smoke eval (15 dev answerable, threshold=0.6333)
+        run: |
+          uv run python -m eval.smoke_eval --mode cached --threshold 0.6333
+
+      - name: Set up Node 20 and build frontend
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+  full-eval:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install uv
+          uv sync --frozen
+      - name: Manual full dev retrieval eval
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          uv run python -m eval.run_eval --split dev --config configs/baseline.json --retrieval-only

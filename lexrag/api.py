@@ -6,10 +6,11 @@ from pathlib import Path
 from typing import Any, Optional
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 
-from lexrag.config import DATA_DIR, PROCESSED_DIR
+from lexrag.config import DATA_DIR, PROCESSED_DIR, RESULTS_DIR
 from lexrag.db import get_engine
 from lexrag.pipeline import answer
 from lexrag.types import Answer, Config, Section
@@ -100,6 +101,12 @@ app = FastAPI(
     description="Cited-answer RAG over Indian statutes.",
     version="0.1.0",
 )
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/health")
@@ -117,6 +124,16 @@ def health() -> dict[str, Any]:
 def list_acts() -> list[dict[str, Any]]:
     """List available Indian statutes from the corpus manifest."""
     return _load_acts()
+
+
+@app.get("/ablations")
+def get_ablations() -> list[dict[str, Any]]:
+    """Return rows from results/ablations_summary.csv for the Results view."""
+    csv_path = RESULTS_DIR / "ablations_summary.csv"
+    if not csv_path.exists():
+        return []
+    with csv_path.open("r", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
 
 
 @app.get("/sections/{doc_id}/{section_no}", response_model=Section)
