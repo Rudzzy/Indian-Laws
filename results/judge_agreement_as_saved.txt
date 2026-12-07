@@ -1,0 +1,13 @@
+=== Judge Agreement Report [human_as_saved] ===
+correctness_3class    : n=25 agreement=0.8000 kappa=0.6612
+  confusion_matrix (rows=human, cols=judge) labels=['correct', 'partial', 'incorrect']: [[12, 0, 0], [5, 4, 0], [0, 0, 4]]
+correctness_collapsed : n=25 agreement=0.8000 kappa=0.6057
+  confusion_matrix (rows=human, cols=judge) labels=['correct', 'not_correct']: [[12, 0], [5, 8]]
+faithfulness          : n=20 agreement=1.0000 kappa=1.0000 (NO VARIANCE: all human & judge labels identical)
+  confusion_matrix (rows=human, cols=judge) labels=['supported', 'unsupported']: [[20, 0], [0, 0]]
+Disagreements (5):
+  - dev_043 [correctness]: human=partial vs judge=correct | reason=The model accurately identifies the national nodal agency for CII protection and the Indian Computer Emergency Response Team for cyber incident response.
+  - dev_015 [correctness]: human=partial vs judge=correct | reason=The model answer accurately covers the core legal rule regarding refreshing memory with notes in court, aligning with the reference answer.
+  - dev_016 [correctness]: human=partial vs judge=correct | reason=The model answer accurately conveys the same legal rule as the reference gold answer regarding immunity for actions done in good faith under the IT Act.
+  - dev_036 [correctness]: human=partial vs judge=correct | reason=The model answer accurately covers all investigation powers and confirms the binding nature of directions, matching the reference answer.
+  - dev_040 [correctness]: human=partial vs judge=correct | reason=The model answer accurately covers both temporary registration and the exemption of production for vehicles sold by authorised dealers.

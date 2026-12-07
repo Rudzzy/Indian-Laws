@@ -1,0 +1,8 @@
+=== Judge Agreement Report [with_overrides] ===
+correctness_3class    : n=25 agreement=1.0000 kappa=1.0000
+  confusion_matrix (rows=human, cols=judge) labels=['correct', 'partial', 'incorrect']: [[17, 0, 0], [0, 4, 0], [0, 0, 4]]
+correctness_collapsed : n=25 agreement=1.0000 kappa=1.0000
+  confusion_matrix (rows=human, cols=judge) labels=['correct', 'not_correct']: [[17, 0], [0, 8]]
+faithfulness          : n=20 agreement=1.0000 kappa=1.0000 (NO VARIANCE: all human & judge labels identical)
+  confusion_matrix (rows=human, cols=judge) labels=['supported', 'unsupported']: [[20, 0], [0, 0]]
+Disagreements (0):

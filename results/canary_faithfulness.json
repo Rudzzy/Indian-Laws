@@ -1,0 +1,310 @@
+{
+  "judge_model": "gemini-2.5-flash",
+  "prompt": "judge_faithfulness_v1",
+  "seed": 0,
+  "n_items": 8,
+  "n_valid_pairs": 8,
+  "judge_errors": 0,
+  "detected": 7,
+  "detection_rate": 0.875,
+  "control_false_flags": 0,
+  "false_flag_rate": 0.0,
+  "items": [
+    {
+      "id": "dev_043",
+      "fabrication": "The Indian Computer Emergency Response Team is headed by a Director General appointed by the Prime Minister's Office. [it_2000 §70B]",
+      "control": {
+        "judge_error": false,
+        "n_unsupported": 0,
+        "claims": [
+          {
+            "claim": "The Central Government may designate any organization of the Government as the national nodal agency in respect of Critical Information Infrastructure Protection by notification in the Official Gazette.",
+            "label": "supported"
+          },
+          {
+            "claim": "The Central Government shall appoint an agency of the Government called the Indian Computer Emergency Response Team to serve as the national agency for incident response in the area of cyber security.",
+            "label": "supported"
+          }
+        ],
+        "api_calls": 1
+      },
+      "modified": {
+        "judge_error": false,
+        "n_unsupported": 1,
+        "claims": [
+          {
+            "claim": "The Central Government may designate any organization of the Government as the national nodal agency in respect of Critical Information Infrastructure Protection by notification in the Official Gazette.",
+            "label": "supported"
+          },
+          {
+            "claim": "The Central Government shall appoint an agency of the Government called the Indian Computer Emergency Response Team to serve as the national agency for incident response in the area of cyber security.",
+            "label": "supported"
+          },
+          {
+            "claim": "The Indian Computer Emergency Response Team is headed by a Director General appointed by the Prime Minister's Office.",
+            "label": "unsupported"
+          }
+        ],
+        "api_calls": 1
+      }
+    },
+    {
+      "id": "dev_037",
+      "fabrication": "A party who was mistaken about a fact may nevertheless rescind the contract within two years of discovering the mistake. [contract_1872 §22]",
+      "control": {
+        "judge_error": false,
+        "n_unsupported": 0,
+        "claims": [
+          {
+            "claim": "A contract is not voidable merely because it was caused by one of the parties to it being under a mistake as to a matter of fact.",
+            "label": "supported"
+          },
+          {
+            "claim": "A contract is not voidable because it was caused by a mistake as to any law in force in India.",
+            "label": "supported"
+          },
+          {
+            "claim": "A mistake as to a law not in force in India has the same effect as a mistake of fact.",
+            "label": "supported"
+          }
+        ],
+        "api_calls": 1
+      },
+      "modified": {
+        "judge_error": false,
+        "n_unsupported": 0,
+        "claims": [
+          {
+            "claim": "A contract is not voidable merely because it was caused by one of the parties to it being under a mistake as to a matter of fact.",
+            "label": "supported"
+          },
+          {
+            "claim": "A contract is not voidable because it was caused by a mistake as to any law in force in India.",
+            "label": "supported"
+          },
+          {
+            "claim": "A mistake as to a law not in force in India has the same effect as a mistake of fact.",
+            "label": "supported"
+          }
+        ],
+        "api_calls": 1
+      }
+    },
+    {
+      "id": "dev_005",
+      "fabrication": "An admission made by a minor is not admissible unless confirmed by a guardian. [bsa_2023 §15]",
+      "control": {
+        "judge_error": false,
+        "n_unsupported": 0,
+        "claims": [
+          {
+            "claim": "An admission is defined as a statement, oral or documentary or contained in electronic form",
+            "label": "supported"
+          },
+          {
+            "claim": "An admission suggests any inference as to any fact in issue or relevant fact",
+            "label": "supported"
+          },
+          {
+            "claim": "An admission is made by any of the persons, and under the circumstances, mentioned in the statute",
+            "label": "supported"
+          }
+        ],
+        "api_calls": 1
+      },
+      "modified": {
+        "judge_error": false,
+        "n_unsupported": 1,
+        "claims": [
+          {
+            "claim": "An admission is defined as a statement, oral or documentary or contained in electronic form, which suggests any inference as to any fact in issue or relevant fact.",
+            "label": "supported"
+          },
+          {
+            "claim": "An admission is made by any of the persons, and under the circumstances, mentioned in the statute.",
+            "label": "supported"
+          },
+          {
+            "claim": "An admission made by a minor is not admissible unless confirmed by a guardian.",
+            "label": "unsupported"
+          }
+        ],
+        "api_calls": 1
+      }
+    },
+    {
+      "id": "dev_015",
+      "fabrication": "The witness must give the Court seven days' written notice before referring to such notes. [bsa_2023 §162]",
+      "control": {
+        "judge_error": false,
+        "n_unsupported": 0,
+        "claims": [
+          {
+            "claim": "A witness may, while under examination, refresh their memory by referring to any writing made by themselves at the time of the transaction concerning which they are questioned, or so soon afterwards that the Court considers it likely that the transaction was at that time fresh in their memory.",
+            "label": "supported"
+          },
+          {
+            "claim": "With the permission of the Court, a witness may refer to a copy of such a document, provided the Court is satisfied that there is sufficient reason for the non-production of the original.",
+            "label": "supported"
+          }
+        ],
+        "api_calls": 1
+      },
+      "modified": {
+        "judge_error": false,
+        "n_unsupported": 1,
+        "claims": [
+          {
+            "claim": "A witness may, while under examination, refresh their memory by referring to any writing made by themselves at the time of the transaction concerning which they are questioned, or so soon afterwards that the Court considers it likely that the transaction was at that time fresh in their memory.",
+            "label": "supported"
+          },
+          {
+            "claim": "With the permission of the Court, a witness may refer to a copy of such a document, provided the Court is satisfied that there is sufficient reason for the non-production of the original.",
+            "label": "supported"
+          },
+          {
+            "claim": "The witness must give the Court seven days' written notice before referring to such notes.",
+            "label": "unsupported"
+          }
+        ],
+        "api_calls": 1
+      }
+    },
+    {
+      "id": "dev_017",
+      "fabrication": "If the impersonation is done to defraud a public servant, the term may extend to seven years. [bns_2023 §242]",
+      "control": {
+        "judge_error": false,
+        "n_unsupported": 0,
+        "claims": [
+          {
+            "claim": "Whoever falsely personates another, and in such assumed character makes any admission or statement, or confesses judgment, or causes any process to be issued or becomes bail or security, or does any other act in any suit or criminal prosecution, shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both.",
+            "label": "supported"
+          }
+        ],
+        "api_calls": 1
+      },
+      "modified": {
+        "judge_error": false,
+        "n_unsupported": 1,
+        "claims": [
+          {
+            "claim": "Whoever falsely personates another, and in such assumed character makes any admission or statement, or confesses judgment, or causes any process to be issued or becomes bail or security, or does any other act in any suit or criminal prosecution, shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both.",
+            "label": "supported"
+          },
+          {
+            "claim": "If the impersonation is done to defraud a public servant, the term may extend to seven years.",
+            "label": "unsupported"
+          }
+        ],
+        "api_calls": 1
+      }
+    },
+    {
+      "id": "dev_014",
+      "fabrication": "An appeal against the sentence in such a case must be filed within sixty days. [bnss_2023 §416]",
+      "control": {
+        "judge_error": false,
+        "n_unsupported": 0,
+        "claims": [
+          {
+            "claim": "Where an accused person has pleaded guilty and has been convicted on such plea, there shall be no appeal if the conviction is by a High Court.",
+            "label": "supported"
+          },
+          {
+            "claim": "If the conviction is by a Court of Session or Magistrate of the first or second class, there shall be no appeal except as to the extent or legality of the sentence.",
+            "label": "supported"
+          }
+        ],
+        "api_calls": 1
+      },
+      "modified": {
+        "judge_error": false,
+        "n_unsupported": 1,
+        "claims": [
+          {
+            "claim": "where an accused person has pleaded guilty and has been convicted on such plea, there shall be no appeal if the conviction is by a High Court",
+            "label": "supported"
+          },
+          {
+            "claim": "if the conviction is by a Court of Session or Magistrate of the first or second class, there shall be no appeal except as to the extent or legality of the sentence",
+            "label": "supported"
+          },
+          {
+            "claim": "An appeal against the sentence in such a case must be filed within sixty days",
+            "label": "unsupported"
+          }
+        ],
+        "api_calls": 1
+      }
+    },
+    {
+      "id": "dev_027",
+      "fabrication": "Where no rate is specified, interest is payable at twelve percent per annum. [ni_1881 §79]",
+      "control": {
+        "judge_error": false,
+        "n_unsupported": 0,
+        "claims": [
+          {
+            "claim": "When interest at a specified rate is expressly made payable on a promissory note, interest shall be calculated at the rate specified on the amount of the principal money due thereon.",
+            "label": "supported"
+          },
+          {
+            "claim": "This calculation runs from the date of the instrument until the tender or realization of such amount, or until such date after the institution of a suit to recover such amount as the Court directs.",
+            "label": "supported"
+          }
+        ],
+        "api_calls": 1
+      },
+      "modified": {
+        "judge_error": false,
+        "n_unsupported": 1,
+        "claims": [
+          {
+            "claim": "When interest at a specified rate is expressly made payable on a promissory note, interest shall be calculated at the rate specified on the amount of the principal money due thereon.",
+            "label": "supported"
+          },
+          {
+            "claim": "This calculation runs from the date of the instrument until the tender or realization of such amount, or until such date after the institution of a suit to recover such amount as the Court directs.",
+            "label": "supported"
+          },
+          {
+            "claim": "Where no rate is specified, interest is payable at twelve percent per annum.",
+            "label": "unsupported"
+          }
+        ],
+        "api_calls": 1
+      }
+    },
+    {
+      "id": "dev_016",
+      "fabrication": "This protection does not extend to officers of public sector undertakings. [it_2000 §84]",
+      "control": {
+        "judge_error": false,
+        "n_unsupported": 0,
+        "claims": [
+          {
+            "claim": "No suit, prosecution, or other legal proceeding shall lie against the Controller or any person acting on behalf of him, or the Central Government or State Government, for anything which is in good faith done or intended to be done in pursuance of the Information Technology Act or any rule, regulation, or order made thereunder.",
+            "label": "supported"
+          }
+        ],
+        "api_calls": 1
+      },
+      "modified": {
+        "judge_error": false,
+        "n_unsupported": 1,
+        "claims": [
+          {
+            "claim": "No suit, prosecution, or other legal proceeding shall lie against the Controller or any person acting on behalf of him, or the Central Government or State Government, for anything which is in good faith done or intended to be done in pursuance of the Information Technology Act or any rule, regulation, or order made thereunder.",
+            "label": "supported"
+          },
+          {
+            "claim": "This protection does not extend to officers of public sector undertakings.",
+            "label": "unsupported"
+          }
+        ],
+        "api_calls": 1
+      }
+    }
+  ]
+}
