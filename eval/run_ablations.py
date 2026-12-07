@@ -57,8 +57,8 @@ def _hit_ids(payload: dict[str, Any]) -> set[str]:
 def _primary_score(agg: dict[str, Any]) -> tuple[float, float, float]:
     return (
         agg.get("recall_at_k_any") or 0.0,
-        agg.get("recall_at_k_all") or 0.0,
         agg.get("mrr") or 0.0,
+        agg.get("recall_at_k_all") or 0.0,
     )
 
 
@@ -165,8 +165,11 @@ def run_ablations(
                 best_cfg = cfg
                 best_hits = hits
 
-        chain_base = best_cfg
-        chain_base_hits = best_hits
+        if exp.get("pin_chain_base"):
+            print("  (pin_chain_base: variants reported, chain base unchanged)", flush=True)
+        else:
+            chain_base = best_cfg
+            chain_base_hits = best_hits
         print(f"  -> Selected base for next experiment: {chain_base.model_dump()}", flush=True)
 
     out_csv = RESULTS_DIR / "ablations_summary.csv"

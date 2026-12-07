@@ -8,7 +8,8 @@ experiments:
     variants: [false, true]
   - name: C_embed
     field: embed
-    variants: [bge, gemini]
+    pin_chain_base: true  # gain <= 1 question for 6x latency; keep cheap bge default (see decisions.md)
+    variants: [bge, bge_base, gemini]
   - name: D_retrieval
     field: retrieval
     variants: [dense, bm25, hybrid]
@@ -18,3 +19,10 @@ experiments:
       - {rerank: true, candidates: 10}
       - {rerank: true, candidates: 20}
       - {rerank: true, candidates: 30}
+  - name: E2_hybrid_rerank
+    variants:
+      - {retrieval: hybrid, rerank: true, reranker: bge_reranker, candidates: 20}
+      - {retrieval: hybrid, rerank: true, reranker: bge_reranker, candidates: 30}
+  - name: E3_rerank_minilm
+    variants:
+      - {retrieval: hybrid, rerank: true, reranker: minilm, candidates: 30}

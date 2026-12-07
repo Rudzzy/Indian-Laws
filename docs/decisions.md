@@ -61,3 +61,19 @@
 - **Why**: `gemini-embedding-001` hits a 1,000 requests/day Free-Tier cap (`429 RESOURCE_EXHAUSTED`), requiring 3 daily cycles to index 2,455 section chunks. `BAAI/bge-base-en-v1.5` provides a 768-dim local comparison against `BAAI/bge-small-en-v1.5` (384 dims) with zero API cost.
 - **Resume command for Gemini embeddings (when quota/billing allows)**:
   `uv run python -m lexrag.index --strategy section --model gemini --header off`
+
+## D6: Exact dense search (replaces approximate HNSW scan) and re-run of all retrieval results
+- **What**: `lexrag/retrieve/dense.py` now runs `SET LOCAL enable_indexscan = off` so pgvector does an exact cosine scan. All earlier results (baseline, ablations A-E3, generate-only k sweep) were archived in `results/_superseded_hnsw/` and regenerated.
+- **Why**: Found while starting R4: the same section/dense/k=5 config gave recall@5 0.902 in the ablation run but 0.882 in a later run (top-5 differed at ranks 4-5 on ~10 questions, identical scores). The HNSW index spans all chunk strategies and the strategy/header filter is applied after the approximate scan, so results were run-dependent. That violates the "repeat run = identical metrics" rule and means the earlier published ablation numbers (e.g. section/dense 0.902, hybrid+rerank30 0.922) were partly approximate-search noise.
+- **Alternatives**: raise `hnsw.ef_search` (still approximate, post-filter issue remains); per-strategy tables (schema change). Exact scan over a few thousand vectors costs ~ms.
+- **Impact**: numbers in HANDOFF.md section 7 are superseded; the old table is kept at `results/_superseded_hnsw/ablations_summary_hnsw_approx.csv` for transparency. Rerank cache was moved aside before the re-run so latencies are uncached.
+
+## D6: Ablation chain-base ranking changed to (recall@5 any, MRR, recall@5 all)
+- **What**: `_primary_score` in `eval/run_ablations.py` now ranks by recall_any, then MRR, then recall_all (was any, all, MRR).
+- **Why**: With exact search, chunk variants tie on recall_any (0.882) and `fixed` beat `section` on recall_all by 0.006 (less than one question), which would have moved the whole chain onto `fixed` chunks, contradicting the project default. A difference below one question is noise; MRR is the next most informative tie-break.
+- **Alternatives**: hand-pick the chain base (post-hoc, worse); tolerance bands (more complex).
+
+## D6: Embedding experiment (C) does not move the ablation chain
+- **What**: `pin_chain_base: true` on C_embed in `configs/ablations.yaml`; `bge_base` is reported but later experiments (D, E, E2, E3) stay on `bge-small`.
+- **Why**: Under exact search `bge_base` beats `bge-small` on recall@5 by exactly one question (0.902 vs 0.882, MRR 0.773 vs 0.744) at ~6x query latency (0.40 vs 0.06 s) and a 42-minute CPU embed, and a larger image for Docker. One question of 51 is within noise. Decided before seeing any D/E results on the bge_base chain.
+- **Alternatives**: chain on bge_base (slower, larger, no demonstrated gain); statistical tolerance rule.

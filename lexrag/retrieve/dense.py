@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 
 def dense_search(q: str, cfg: Config, n: int) -> list[Retrieved]:
-    """Search pgvector HNSW index using cosine similarity and return top n Retrieved items."""
+    """Exact pgvector cosine search (index scan disabled, see comment) and return top n Retrieved items."""
     if n <= 0:
         return []
     q_vec = embed_texts([q], model=cfg.embed, is_query=True)[0]
@@ -32,6 +32,9 @@ def dense_search(q: str, cfg: Config, n: int) -> list[Retrieved]:
     )
     engine = get_engine()
     with engine.connect() as conn:
+        # Exact search: the HNSW index is approximate and our strategy/header filter is applied
+        # after the index scan, which made results run-dependent. Corpus is small, so scan exactly.
+        conn.execute(text("SET LOCAL enable_indexscan = off"))
         rows = conn.execute(
             sql,
             {

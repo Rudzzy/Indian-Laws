@@ -1,0 +1,5267 @@
+{
+  "timestamp_utc": "20261207T132503Z",
+  "split": "dev",
+  "retrieval_only": false,
+  "generate_only": false,
+  "config": {
+    "chunk": "section",
+    "header": false,
+    "embed": "bge",
+    "retrieval": "dense",
+    "rerank": false,
+    "reranker": "bge_reranker",
+    "k": 5,
+    "candidates": 30,
+    "prompt_version": "answer_v2"
+  },
+  "prompt_versions": {
+    "answer": "answer_v2",
+    "judge_faithfulness": "judge_faithfulness_v1",
+    "judge_correctness": "judge_correctness_v1"
+  },
+  "models": {
+    "generator": "gemini-2.5-flash",
+    "generator_temperature": 0.2,
+    "judge": "gemini-2.5-flash",
+    "embed": "bge"
+  },
+  "aggregate": {
+    "n_total": 60,
+    "n_answerable": 51,
+    "n_unanswerable": 9,
+    "recall_at_k_any": 0.8823529411764706,
+    "recall_at_k_all": 0.8202614379084968,
+    "mrr": 0.7431372549019608,
+    "ndcg_at_10": 0.7409241401291136,
+    "latency_mean_ms": 71.15433333333334,
+    "latency_p95_ms": 76.4135,
+    "api_latency_mean_ms": 71.15433333333334,
+    "api_latency_p95_ms": 76.4135,
+    "total_prompt_tokens": 92319,
+    "total_completion_tokens": 6653,
+    "tokens_per_query": 1649.5333333333333,
+    "citation_validity": 1.0,
+    "citation_precision": 0.794,
+    "refusal_accuracy": 1.0,
+    "false_refusal_rate": 0.0784313725490196,
+    "partial_rate": 0.13333333333333333,
+    "correctness": 0.8235294117647058,
+    "faithfulness": 1.0,
+    "judge_errors": 0,
+    "by_type": {
+      "cross_act": {
+        "n_total": 5,
+        "n_answerable": 5,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 0.8,
+        "recall_at_k_all": 0.36666666666666664,
+        "mrr": 0.54,
+        "ndcg_at_10": 0.3412952877584105,
+        "latency_mean_ms": 62.508,
+        "latency_p95_ms": 68.61,
+        "api_latency_mean_ms": 62.508,
+        "api_latency_p95_ms": 68.61,
+        "total_prompt_tokens": 6856,
+        "total_completion_tokens": 1078,
+        "tokens_per_query": 1586.8,
+        "citation_validity": 1.0,
+        "citation_precision": 0.55,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.2,
+        "partial_rate": 0.4,
+        "correctness": 0.5,
+        "faithfulness": 1.0,
+        "judge_errors": 0
+      },
+      "definition": {
+        "n_total": 8,
+        "n_answerable": 8,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 0.75,
+        "recall_at_k_all": 0.75,
+        "mrr": 0.6875,
+        "ndcg_at_10": 0.7038662191964322,
+        "latency_mean_ms": 123.67375000000001,
+        "latency_p95_ms": 369.4129999999998,
+        "api_latency_mean_ms": 123.67375000000001,
+        "api_latency_p95_ms": 369.4129999999998,
+        "total_prompt_tokens": 12944,
+        "total_completion_tokens": 1053,
+        "tokens_per_query": 1749.625,
+        "citation_validity": 1.0,
+        "citation_precision": 0.75,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.25,
+        "partial_rate": 0.125,
+        "correctness": 0.75,
+        "faithfulness": 1.0,
+        "judge_errors": 0
+      },
+      "lookup": {
+        "n_total": 19,
+        "n_answerable": 19,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.8289473684210527,
+        "ndcg_at_10": 0.8716634900865712,
+        "latency_mean_ms": 65.60578947368421,
+        "latency_p95_ms": 74.24899999999998,
+        "api_latency_mean_ms": 65.60578947368421,
+        "api_latency_p95_ms": 74.24899999999998,
+        "total_prompt_tokens": 27772,
+        "total_completion_tokens": 1698,
+        "tokens_per_query": 1551.0526315789473,
+        "citation_validity": 1.0,
+        "citation_precision": 0.875,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.05263157894736842,
+        "partial_rate": 0.0,
+        "correctness": 0.9473684210526315,
+        "faithfulness": 1.0,
+        "judge_errors": 0
+      },
+      "multi_section": {
+        "n_total": 9,
+        "n_answerable": 9,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 0.8888888888888888,
+        "recall_at_k_all": 0.7777777777777778,
+        "mrr": 0.75,
+        "ndcg_at_10": 0.722362870593543,
+        "latency_mean_ms": 59.32777777777777,
+        "latency_p95_ms": 63.302,
+        "api_latency_mean_ms": 59.32777777777777,
+        "api_latency_p95_ms": 63.302,
+        "total_prompt_tokens": 11601,
+        "total_completion_tokens": 1466,
+        "tokens_per_query": 1451.888888888889,
+        "citation_validity": 1.0,
+        "citation_precision": 0.8611111111111112,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "partial_rate": 0.3333333333333333,
+        "correctness": 0.8333333333333334,
+        "faithfulness": 1.0,
+        "judge_errors": 0
+      },
+      "paraphrased": {
+        "n_total": 3,
+        "n_answerable": 3,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_mean_ms": 55.88333333333333,
+        "latency_p95_ms": 59.283,
+        "api_latency_mean_ms": 55.88333333333333,
+        "api_latency_p95_ms": 59.283,
+        "total_prompt_tokens": 5885,
+        "total_completion_tokens": 241,
+        "tokens_per_query": 2042.0,
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "partial_rate": 0.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0,
+        "judge_errors": 0
+      },
+      "procedural": {
+        "n_total": 7,
+        "n_answerable": 7,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 0.7142857142857143,
+        "recall_at_k_all": 0.7142857142857143,
+        "mrr": 0.6,
+        "ndcg_at_10": 0.6266932581763631,
+        "latency_mean_ms": 70.15142857142857,
+        "latency_p95_ms": 75.877,
+        "api_latency_mean_ms": 70.15142857142857,
+        "api_latency_p95_ms": 75.877,
+        "total_prompt_tokens": 10290,
+        "total_completion_tokens": 801,
+        "tokens_per_query": 1584.4285714285713,
+        "citation_validity": 1.0,
+        "citation_precision": 0.7142857142857143,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "partial_rate": 0.2857142857142857,
+        "correctness": 0.7142857142857143,
+        "faithfulness": 1.0,
+        "judge_errors": 0
+      },
+      "unanswerable": {
+        "n_total": 9,
+        "n_answerable": 0,
+        "n_unanswerable": 9,
+        "recall_at_k_any": null,
+        "recall_at_k_all": null,
+        "mrr": null,
+        "ndcg_at_10": null,
+        "latency_mean_ms": 58.68444444444445,
+        "latency_p95_ms": 71.786,
+        "api_latency_mean_ms": 58.68444444444445,
+        "api_latency_p95_ms": 71.786,
+        "total_prompt_tokens": 16971,
+        "total_completion_tokens": 316,
+        "tokens_per_query": 1920.7777777777778,
+        "citation_validity": 1.0,
+        "citation_precision": 0.0,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": null,
+        "partial_rate": 0.0,
+        "correctness": null,
+        "faithfulness": null,
+        "judge_errors": 0
+      }
+    }
+  },
+  "per_item": [
+    {
+      "id": "dev_001",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "3"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "8",
+          "score": 0.7333933929620208
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "92",
+          "score": 0.7138363335679873
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "64",
+          "score": 0.7040124149326212
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "4",
+          "score": 0.7011807173842408
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "335",
+          "score": 0.690991779893392
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 0.0,
+        "recall_at_k_all": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE\nThe provided excerpts mention a \"banker\" [bns_2023 §335] and a \"drawee bank\" [ni_1881 §64], but they do not contain any definition or description of who counts as a 'banker' under the law.",
+        "refused": true,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "bns_2023",
+            "section_no": "335",
+            "valid": true
+          },
+          {
+            "doc_id": "ni_1881",
+            "section_no": "64",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": 0.0,
+        "correctness_label": "incorrect",
+        "correctness_reason": "Model refused an answerable question.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 1.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 525.17,
+        "rerank": 0.0,
+        "generate": 2.02,
+        "throttle": 0.0,
+        "api_generate": 2.02,
+        "total": 527.2,
+        "total_no_throttle": 527.2
+      },
+      "tokens": {
+        "prompt": 1504,
+        "completion": 70
+      }
+    },
+    {
+      "id": "dev_002",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "2"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "13",
+          "score": 0.7973950150734225
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "2",
+          "score": 0.7580592920709555
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "12",
+          "score": 0.67736577796356
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "15",
+          "score": 0.6704263680410931
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "8",
+          "score": 0.6641912860642378
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309297535714575
+      },
+      "answer": {
+        "answer": "A \"capitation fee\" is defined as any kind of donation or contribution or payment other than the fee notified by the school [rte_2009 §2].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "rte_2009",
+            "section_no": "2",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately states the same core definition as the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 1
+      },
+      "latency_ms": {
+        "retrieve": 75.11,
+        "rerank": 0.0,
+        "generate": 1.26,
+        "throttle": 0.0,
+        "api_generate": 1.26,
+        "total": 76.38,
+        "total_no_throttle": 76.38
+      },
+      "tokens": {
+        "prompt": 1870,
+        "completion": 35
+      }
+    },
+    {
+      "id": "dev_003",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "2"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "2",
+          "score": 0.7440835542579282
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "2",
+          "score": 0.687828540802002
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "43",
+          "score": 0.6738678216934204
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "43",
+          "score": 0.6653837761054184
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "2",
+          "score": 0.6589192152023315
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "According to the IT Act, \"computer network\" means the inter-connection of one or more computers or computer systems or communication device through:\n(i) the use of satellite, microwave, terrestrial line, wire, wireless or other communication media; and\n(ii) terminals or a complex consisting of two or more interconnected computers or communication device whether or not the inter-connection is continuously maintained [it_2000 §2].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "it_2000",
+            "section_no": "2",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately defines 'computer network' as provided in the IT Act, matching the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 70.72,
+        "rerank": 0.0,
+        "generate": 1.64,
+        "throttle": 0.0,
+        "api_generate": 1.64,
+        "total": 72.36,
+        "total_no_throttle": 72.36
+      },
+      "tokens": {
+        "prompt": 2503,
+        "completion": 89
+      }
+    },
+    {
+      "id": "dev_004",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2",
+          "score": 0.7143664360046387
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2",
+          "score": 0.6577678526778321
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2",
+          "score": 0.5729861855506897
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2",
+          "score": 0.5719170570373535
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "17",
+          "score": 0.5617325232347858
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "According to the statute, “carpet area” means the net usable floor area of an apartment, excluding the area covered by the external walls, areas under services shafts, exclusive balcony or verandah area, and exclusive open terrace area, but it includes the area covered by the internal partition walls of the apartment [1] [rera_2016 §2]. \n\nFor the purposes of this definition:\n* “exclusive balcony or verandah area” means the area of the balcony or verandah that is appurtenant to the net usable floor area of an apartment and meant for the exclusive use of the allottee [1] [rera_2016 §2].\n* “exclusive open terrace area” means the area of the open terrace that is appurtenant to the net usable floor area of an apartment and meant for the exclusive use of the allottee [1] [rera_2016 §2].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "rera_2016",
+            "section_no": "2",
+            "valid": true
+          },
+          {
+            "doc_id": "rera_2016",
+            "section_no": "2",
+            "valid": true
+          },
+          {
+            "doc_id": "rera_2016",
+            "section_no": "2",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately defines the carpet area containing all the correct inclusions and exclusions matching the gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 58.75,
+        "rerank": 0.0,
+        "generate": 1.51,
+        "throttle": 0.0,
+        "api_generate": 1.51,
+        "total": 60.26,
+        "total_no_throttle": 60.26
+      },
+      "tokens": {
+        "prompt": 2334,
+        "completion": 192
+      }
+    },
+    {
+      "id": "dev_005",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "15"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "15",
+          "score": 0.7852907904809256
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "21",
+          "score": 0.7494992763102499
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "169",
+          "score": 0.7432369215261022
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "19",
+          "score": 0.7333559393882751
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "17",
+          "score": 0.7280994653701782
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "An admission is defined as a statement, whether oral, documentary, or contained in electronic form, which suggests any inference as to any fact in issue or relevant fact, and which is made by any of the persons and under the circumstances mentioned in the statute [bsa_2023 §15].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "bsa_2023",
+            "section_no": "15",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately defines an admission and includes all key elements matching the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 62.11,
+        "rerank": 0.0,
+        "generate": 1.1,
+        "throttle": 0.0,
+        "api_generate": 1.1,
+        "total": 63.22,
+        "total_no_throttle": 63.22
+      },
+      "tokens": {
+        "prompt": 1183,
+        "completion": 62
+      }
+    },
+    {
+      "id": "dev_006",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "172"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "172",
+          "score": 0.7178842257192282
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "179",
+          "score": 0.6802137684694776
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "178",
+          "score": 0.6715584797596037
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "173",
+          "score": 0.6656610766447244
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "2",
+          "score": 0.6315851588001953
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "A \"pledge\" is defined as the bailment of goods as security for payment of a debt or performance of a promise [contract_1872 §172]. \n\nThe two parties are called the \"pawnor\" (the bailor in this case) and the \"pawnee\" (the bailee) [contract_1872 §172].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "contract_1872",
+            "section_no": "172",
+            "valid": true
+          },
+          {
+            "doc_id": "contract_1872",
+            "section_no": "172",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately defines a pledge and correctly identifies both parties as the pawnor and pawnee.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 1
+      },
+      "latency_ms": {
+        "retrieve": 61.32,
+        "rerank": 0.0,
+        "generate": 1.38,
+        "throttle": 0.0,
+        "api_generate": 1.38,
+        "total": 62.7,
+        "total_no_throttle": 62.7
+      },
+      "tokens": {
+        "prompt": 1052,
+        "completion": 81
+      }
+    },
+    {
+      "id": "dev_007",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "3"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "3",
+          "score": 0.7619364488701957
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "1",
+          "score": 0.7341414471226528
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "18",
+          "score": 0.7108071062209343
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "4",
+          "score": 0.6963628919016481
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "2",
+          "score": 0.6948634775023644
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Under the law protecting women from domestic violence, any act, omission, commission, or conduct of the respondent constitutes domestic violence if it:\n* Harms, injures, or endangers the health, safety, life, limb, or well-being (mental or physical) of the aggrieved person, or tends to do so, which includes causing physical abuse, sexual abuse, verbal and emotional abuse, and economic abuse [pwdva_2005 §3].\n* Harasses, harms, injures, or endangers the aggrieved person to coerce her or any related person to meet any unlawful demand for dowry, property, or valuable security [pwdva_2005 §3].\n* Threatens the aggrieved person or any related person by any conduct mentioned in clause (a) or clause (b) [pwdva_2005 §3].\n* Otherwise injures or causes harm, whether physical or mental, to the aggrieved person [pwdva_2005 §3].\n\nAdditionally, the statute defines the specific types of abuse as follows:\n* **\"Physical abuse\"** means any act or conduct of such a nature as to cause bodily pain, harm, or danger to life, limb, or health, or to impair the health or development of the aggrieved person, and includes assault, criminal intimidation, and criminal force [pwdva_2005 §3].\n* **\"Sexual abuse\"** includes any conduct of a sexual nature that abuses, humiliates, degrades, or otherwise violates the dignity of a woman [pwdva_2005 §3].\n* **\"Verbal and emotional abuse\"** includes insults, ridicule, humiliation, name-calling, and insults or ridicule specifically regarding not having a child or a male child, as well as repeated threats to cause physical pain to any person in whom the aggrieved person is interested [pwdva_2005 §3].\n\nNot covered by the excerpts: The complete statutory definition of \"economic abuse\" is cut off in the provided text.",
+        "refused": false,
+        "partial": true,
+        "citations": [
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "3",
+            "valid": true
+          },
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "3",
+            "valid": true
+          },
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "3",
+            "valid": true
+          },
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "3",
+            "valid": true
+          },
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "3",
+            "valid": true
+          },
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "3",
+            "valid": true
+          },
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "3",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately covers all the core aspects of domestic violence specified in the gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 62.31,
+        "rerank": 0.0,
+        "generate": 1.49,
+        "throttle": 0.0,
+        "api_generate": 1.49,
+        "total": 63.8,
+        "total_no_throttle": 63.8
+      },
+      "tokens": {
+        "prompt": 1648,
+        "completion": 423
+      }
+    },
+    {
+      "id": "dev_008",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "2"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "321",
+          "score": 0.7872579224551977
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "66",
+          "score": 0.7868285179138184
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "246",
+          "score": 0.7852655053138733
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "323",
+          "score": 0.7638887166976929
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "320",
+          "score": 0.7560799863290808
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 0.0,
+        "recall_at_k_all": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE: The provided excerpts do not define the meaning of the word \"dishonestly\", though they refer to offenses committed \"dishonestly\" and mention that for the purposes of section 66 of the Information Technology Act, 2000, \"dishonestly\" shall have the meaning assigned to it in section 24 of the Indian Penal Code (45 of 1860) [it_2000 §66].",
+        "refused": true,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "it_2000",
+            "section_no": "66",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": 0.0,
+        "correctness_label": "incorrect",
+        "correctness_reason": "Model refused an answerable question.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 1.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 62.24,
+        "rerank": 0.0,
+        "generate": 1.22,
+        "throttle": 0.0,
+        "api_generate": 1.22,
+        "total": 63.47,
+        "total_no_throttle": 63.47
+      },
+      "tokens": {
+        "prompt": 850,
+        "completion": 101
+      }
+    },
+    {
+      "id": "dev_009",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "36"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "9",
+          "score": 0.6963834113389127
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "33",
+          "score": 0.6745634071919331
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "3",
+          "score": 0.6711615912029294
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "160",
+          "score": 0.6667433381012152
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "36",
+          "score": 0.6659548680836167
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.2,
+        "ndcg_at_10": 0.38685280723454163
+      },
+      "answer": {
+        "answer": "Yes, where the Authority is satisfied during an inquiry that an act in contravention of the Act, or the rules and regulations made thereunder, has been committed and continues to be committed or that such act is about to be committed, the Authority may, by order, restrain any promoter, allottee or real estate agent from carrying on such act until the conclusion of such inquiry or until further orders, without giving notice to such party, where the Authority deems it necessary [rera_2016 §36].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "rera_2016",
+            "section_no": "36",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately captures the legal rule and conditions under which the authority can issue an interim order without notice, matching the gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 58.32,
+        "rerank": 0.0,
+        "generate": 1.59,
+        "throttle": 0.0,
+        "api_generate": 1.59,
+        "total": 59.91,
+        "total_no_throttle": 59.91
+      },
+      "tokens": {
+        "prompt": 1468,
+        "completion": 104
+      }
+    },
+    {
+      "id": "dev_010",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "70"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "70",
+          "score": 0.8078165168871586
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "72",
+          "score": 0.7677466869354248
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "73",
+          "score": 0.7544779327822977
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "103",
+          "score": 0.7498680949211121
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "71",
+          "score": 0.7481379731934662
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "When applying for a stage carriage permit, the application must, as far as may be, contain the following particulars:\n\n* The route or routes or the area or areas to which the application relates [mv_1988 §70].\n* The type and seating capacity of each such vehicle [mv_1988 §70].\n* The minimum and maximum number of daily trips proposed to be provided and the time-table of the normal trips [mv_1988 §70].\n* The number of vehicles intended to be kept in reserve to maintain the service and to provide for special occasions [mv_1988 §70].\n* The arrangements intended to be made for the housing, maintenance and repair of the vehicles, for the comfort and convenience of passengers, and for the storage and safe custody of luggage [mv_1988 §70].\n* Such other matters as may be prescribed [mv_1988 §70].\n\nAdditionally, the application must be accompanied by such documents as may be prescribed [mv_1988 §70].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "mv_1988",
+            "section_no": "70",
+            "valid": true
+          },
+          {
+            "doc_id": "mv_1988",
+            "section_no": "70",
+            "valid": true
+          },
+          {
+            "doc_id": "mv_1988",
+            "section_no": "70",
+            "valid": true
+          },
+          {
+            "doc_id": "mv_1988",
+            "section_no": "70",
+            "valid": true
+          },
+          {
+            "doc_id": "mv_1988",
+            "section_no": "70",
+            "valid": true
+          },
+          {
+            "doc_id": "mv_1988",
+            "section_no": "70",
+            "valid": true
+          },
+          {
+            "doc_id": "mv_1988",
+            "section_no": "70",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately and comprehensively covers all the required details for a stage carriage permit application as stated in the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 66.06,
+        "rerank": 0.0,
+        "generate": 1.37,
+        "throttle": 0.0,
+        "api_generate": 1.37,
+        "total": 67.45,
+        "total_no_throttle": 67.45
+      },
+      "tokens": {
+        "prompt": 1982,
+        "completion": 232
+      }
+    },
+    {
+      "id": "dev_011",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "61"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "81",
+          "score": 0.6915536706713646
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "21",
+          "score": 0.6561441626462851
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "72",
+          "score": 0.6505118608474731
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "19",
+          "score": 0.649094820022583
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "60",
+          "score": 0.6447405219078064
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 0.0,
+        "recall_at_k_all": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "answer": {
+        "answer": "The National Commission has the power to review any order passed by it if there is an error apparent on the face of the record, either on its own motion or upon an application made by any of the parties within thirty days of the order [consumer_2019 §60]. \n\nNot covered by the excerpts: What remedies or procedures are available specifically when an order is passed against a party in their absence, other than a review for an error apparent on the face of the record.",
+        "refused": false,
+        "partial": true,
+        "citations": [
+          {
+            "doc_id": "consumer_2019",
+            "section_no": "60",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 0.0,
+        "correctness_label": "incorrect",
+        "correctness_reason": "The model answer discusses review for an error apparent on the record rather than addressing the specific remedy for an ex parte order.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 68.51,
+        "rerank": 0.0,
+        "generate": 1.38,
+        "throttle": 0.0,
+        "api_generate": 1.38,
+        "total": 69.9,
+        "total_no_throttle": 69.9
+      },
+      "tokens": {
+        "prompt": 1470,
+        "completion": 100
+      }
+    },
+    {
+      "id": "dev_012",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "29"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "29",
+          "score": 0.8053763376769214
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "62",
+          "score": 0.7628195568538294
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "12",
+          "score": 0.7531024806255149
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "57",
+          "score": 0.7455467885080881
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "41",
+          "score": 0.7433714133432974
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "An appeal against an order made by the Magistrate in a domestic violence case shall lie to the Court of Session within thirty days from the date on which the order is served on the aggrieved person or the respondent, as the case may be, whichever is later [pwdva_2005 §29].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "29",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately states the same limitation period and forum for appeal as the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 72.05,
+        "rerank": 0.0,
+        "generate": 1.12,
+        "throttle": 0.0,
+        "api_generate": 1.12,
+        "total": 73.17,
+        "total_no_throttle": 73.17
+      },
+      "tokens": {
+        "prompt": 1410,
+        "completion": 62
+      }
+    },
+    {
+      "id": "dev_013",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "13"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "27",
+          "score": 0.6814064573403337
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "43A",
+          "score": 0.6564194764840927
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "5",
+          "score": 0.6553609576606191
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "6",
+          "score": 0.6402564859237393
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "2",
+          "score": 0.6394087291116292
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 0.0,
+        "recall_at_k_all": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "answer": {
+        "answer": "The Data Protection Board may exercise its powers and functions on a complaint made by a Data Principal in respect of a personal data breach or a breach in observance by a Data Fiduciary of its obligations in relation to her personal data or the exercise of her rights under the provisions of the Act [dpdp_2023 §27].\n\nNot covered by the excerpts: Whether an individual must first exhaust other remedies or approach the Data Fiduciary before going straight to the Data Protection Board.",
+        "refused": false,
+        "partial": true,
+        "citations": [
+          {
+            "doc_id": "dpdp_2023",
+            "section_no": "27",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 0.0,
+        "correctness_label": "incorrect",
+        "correctness_reason": "The model answer fails to state that the Data Principal must first exhaust grievance redressal means with the Data Fiduciary before approaching the Board.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 74.83,
+        "rerank": 0.0,
+        "generate": 1.53,
+        "throttle": 0.0,
+        "api_generate": 1.53,
+        "total": 76.36,
+        "total_no_throttle": 76.36
+      },
+      "tokens": {
+        "prompt": 2162,
+        "completion": 98
+      }
+    },
+    {
+      "id": "dev_014",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "416"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "416",
+          "score": 0.8269591331481934
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "264",
+          "score": 0.7505198865819058
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "275",
+          "score": 0.7491129636764526
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "252",
+          "score": 0.7441111359530024
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "415",
+          "score": 0.7435088157653809
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Where an accused person has pleaded guilty and has been convicted on such plea, there shall be no appeal if the conviction is by a High Court [bnss_2023 §416]. If the conviction is by a Court of Session or Magistrate of the first or second class, there shall be no appeal except as to the extent or legality of the sentence [bnss_2023 §416].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "bnss_2023",
+            "section_no": "416",
+            "valid": true
+          },
+          {
+            "doc_id": "bnss_2023",
+            "section_no": "416",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately captures the nuances of when an appeal is permitted after a guilty plea, matching the reference answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 73.61,
+        "rerank": 0.0,
+        "generate": 1.14,
+        "throttle": 0.0,
+        "api_generate": 1.14,
+        "total": 74.75,
+        "total_no_throttle": 74.75
+      },
+      "tokens": {
+        "prompt": 815,
+        "completion": 87
+      }
+    },
+    {
+      "id": "dev_015",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "162"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "162",
+          "score": 0.7338605523109436
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "240",
+          "score": 0.7015324590763549
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "348",
+          "score": 0.695380449295044
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "283",
+          "score": 0.6934879787578657
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "309",
+          "score": 0.6933791637420654
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Yes, a witness may, while under examination, refresh their memory by referring to any writing made by themselves at the time of the transaction concerning which they are questioned, or so soon afterwards that the Court considers it likely that the transaction was at that time fresh in their memory [bsa_2023 §162]. Additionally, with the permission of the Court, the witness may refer to a copy of such document, provided the Court is satisfied that there is sufficient reason for the non-production of the original [bsa_2023 §162].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "bsa_2023",
+            "section_no": "162",
+            "valid": true
+          },
+          {
+            "doc_id": "bsa_2023",
+            "section_no": "162",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately covers the core legal rule regarding refreshing memory with a writing.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 68.01,
+        "rerank": 0.0,
+        "generate": 1.51,
+        "throttle": 0.0,
+        "api_generate": 1.51,
+        "total": 69.52,
+        "total_no_throttle": 69.52
+      },
+      "tokens": {
+        "prompt": 983,
+        "completion": 118
+      }
+    },
+    {
+      "id": "dev_016",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "84"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "84",
+          "score": 0.7318270366294971
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "35",
+          "score": 0.6956182666507494
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "98",
+          "score": 0.6851238199994684
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "90",
+          "score": 0.6835497806340599
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "37",
+          "score": 0.6789111686401875
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "No suit, prosecution, or other legal proceeding shall lie against the Controller or any person acting on behalf of him, or the Central Government or State Government, for anything which is in good faith done or intended to be done in pursuance of the Information Technology Act or any rule, regulation, or order made thereunder [it_2000 §84].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "it_2000",
+            "section_no": "84",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately conveys the same legal rule as the reference gold answer regarding immunity for actions done in good faith under the IT Act.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 76.67,
+        "rerank": 0.0,
+        "generate": 1.17,
+        "throttle": 0.0,
+        "api_generate": 1.17,
+        "total": 77.84,
+        "total_no_throttle": 77.84
+      },
+      "tokens": {
+        "prompt": 728,
+        "completion": 72
+      }
+    },
+    {
+      "id": "dev_017",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "242"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "242",
+          "score": 0.7831978331090326
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "246",
+          "score": 0.7758784294128418
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "232",
+          "score": 0.7312210362421862
+        },
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "22",
+          "score": 0.7225240038321029
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "319",
+          "score": 0.719774067401886
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Whoever falsely personates another, and in such assumed character makes any admission or statement, or confesses judgment, or causes any process to be issued or becomes bail or security, or does any other act in any suit or criminal prosecution, shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both [bns_2023 §242].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "bns_2023",
+            "section_no": "242",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately states the punishment and the acts constituting false personation in a legal proceeding, matching the gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 59.51,
+        "rerank": 0.0,
+        "generate": 1.06,
+        "throttle": 0.0,
+        "api_generate": 1.06,
+        "total": 60.57,
+        "total_no_throttle": 60.57
+      },
+      "tokens": {
+        "prompt": 1011,
+        "completion": 84
+      }
+    },
+    {
+      "id": "dev_018",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "20"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "19",
+          "score": 0.6944075226783752
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "20",
+          "score": 0.6896598524057965
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "8",
+          "score": 0.6768953800201416
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "9",
+          "score": 0.6766914129257202
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "3",
+          "score": 0.6761977076530457
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309297535714575
+      },
+      "answer": {
+        "answer": "The Central Government may, by notification, amend the Schedule by adding to, or omitting therefrom, any norms and standards [rte_2009 §20].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "rte_2009",
+            "section_no": "20",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately states that the Central Government can amend the Schedule by notification, matching the reference answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 56.8,
+        "rerank": 0.0,
+        "generate": 1.15,
+        "throttle": 0.0,
+        "api_generate": 1.15,
+        "total": 57.95,
+        "total_no_throttle": 57.95
+      },
+      "tokens": {
+        "prompt": 1640,
+        "completion": 34
+      }
+    },
+    {
+      "id": "dev_019",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "83"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "83",
+          "score": 0.7717781662940979
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "76",
+          "score": 0.705470344587277
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "52",
+          "score": 0.7050599631631409
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "66",
+          "score": 0.6952191591262817
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "139",
+          "score": 0.694359302520752
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Yes, the holder of a permit may replace any vehicle covered by the permit with any other vehicle of the same nature, provided they have the permission of the authority by which the permit was granted [mv_1988 §83].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "mv_1988",
+            "section_no": "83",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately conveys the same legal rule as the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 68.34,
+        "rerank": 0.0,
+        "generate": 1.11,
+        "throttle": 0.0,
+        "api_generate": 1.11,
+        "total": 69.45,
+        "total_no_throttle": 69.45
+      },
+      "tokens": {
+        "prompt": 2060,
+        "completion": 49
+      }
+    },
+    {
+      "id": "dev_020",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "18"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "14",
+          "score": 0.76857097336227
+        },
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "4",
+          "score": 0.7453465461730957
+        },
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "18",
+          "score": 0.7432763576507568
+        },
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "9",
+          "score": 0.7397497892379761
+        },
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "15",
+          "score": 0.7378714836912476
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_10": 0.5
+      },
+      "answer": {
+        "answer": "Whoever attempts to commit any offence punishable under the Act or to cause such an offence to be committed, and in such attempt does any act towards the commission of the offence, shall be punished with imprisonment of any description provided for the offence, for a term which may extend to one-half of the imprisonment for life or, as the case may be, one-half of the longest term of imprisonment provided for that offence, or with fine, or with both [pocso_2012 §18].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "pocso_2012",
+            "section_no": "18",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately states the punishment for attempting an offence under the child sexual offences law, matching the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 66.74,
+        "rerank": 0.0,
+        "generate": 1.46,
+        "throttle": 0.0,
+        "api_generate": 1.46,
+        "total": 68.2,
+        "total_no_throttle": 68.2
+      },
+      "tokens": {
+        "prompt": 1522,
+        "completion": 103
+      }
+    },
+    {
+      "id": "dev_021",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "44"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "44",
+          "score": 0.7520062923431396
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "30",
+          "score": 0.7337846755981445
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "42",
+          "score": 0.7033047676086426
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "46",
+          "score": 0.6864822693775744
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "55",
+          "score": 0.6677909691458375
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "The State Government may, by notification, make rules to provide for the salaries, allowances, and other terms and conditions of service of the President and members of a State Commission [consumer_2019 §44].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "consumer_2019",
+            "section_no": "44",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately states that the State Government decides these matters by notification and rules, matching the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 65.85,
+        "rerank": 0.0,
+        "generate": 1.4,
+        "throttle": 0.0,
+        "api_generate": 1.4,
+        "total": 67.25,
+        "total_no_throttle": 67.25
+      },
+      "tokens": {
+        "prompt": 1034,
+        "completion": 45
+      }
+    },
+    {
+      "id": "dev_022",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "134"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "128",
+          "score": 0.7771590154482708
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "207",
+          "score": 0.7515963760144051
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "132",
+          "score": 0.7498499006301356
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "134",
+          "score": 0.7497287690962882
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "126",
+          "score": 0.7320341787297565
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.25,
+        "ndcg_at_10": 0.43067655807339306
+      },
+      "answer": {
+        "answer": "You do not necessarily have to appear in person. The Magistrate may, if the Magistrate sees sufficient cause, dispense with your personal attendance when you are called upon to show cause why you should not be ordered to execute a bond for good behaviour, and may permit you to appear by an advocate [bnss_2023 §134].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "bnss_2023",
+            "section_no": "134",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately conveys that personal appearance is not strictly required and can be dispensed with by the Magistrate, matching the gold standard.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 69.24,
+        "rerank": 0.0,
+        "generate": 1.96,
+        "throttle": 0.0,
+        "api_generate": 1.96,
+        "total": 71.2,
+        "total_no_throttle": 71.2
+      },
+      "tokens": {
+        "prompt": 1144,
+        "completion": 70
+      }
+    },
+    {
+      "id": "dev_023",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rti_2005",
+          "section_no": "22"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rti_2005",
+          "section_no": "22",
+          "score": 0.7257818147074108
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "3",
+          "score": 0.704437157643949
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "31",
+          "score": 0.698540210723877
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "8",
+          "score": 0.6804599761962891
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "2",
+          "score": 0.6796793937683105
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Yes, the provisions of the Right to Information Act shall have effect notwithstanding anything inconsistent therewith contained in the Official Secrets Act, 1923, and any other law for the time being in force [rti_2005 §22]. Furthermore, notwithstanding anything in the Official Secrets Act, 1923, a public authority may allow access to information if the public interest in disclosure outweighs the harm to the protected interests [rti_2005 §8].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "rti_2005",
+            "section_no": "22",
+            "valid": true
+          },
+          {
+            "doc_id": "rti_2005",
+            "section_no": "8",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer correctly states that the Right to Information law overrides the Official Secrets Act and cites the relevant provisions.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.5,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 66.78,
+        "rerank": 0.0,
+        "generate": 1.4,
+        "throttle": 0.0,
+        "api_generate": 1.4,
+        "total": 68.18,
+        "total_no_throttle": 68.18
+      },
+      "tokens": {
+        "prompt": 1296,
+        "completion": 98
+      }
+    },
+    {
+      "id": "dev_024",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "42"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "45",
+          "score": 0.7404883283231191
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "40",
+          "score": 0.6974456102417256
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "42",
+          "score": 0.6958574860053508
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "43",
+          "score": 0.6623525422110422
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "37",
+          "score": 0.6383355234565312
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_10": 0.5
+      },
+      "answer": {
+        "answer": "When two or more persons have made a joint promise, then, unless a contrary intention appears by the contract, all such persons during their joint lives, and after the death of any of them, his representative jointly with the survivor or survivors, and after the death of the last survivor, the representatives of all jointly, must fulfil the promise [contract_1872 §42]. Additionally, the promisee may, in the absence of express agreement to the contrary, compel any one or more of such joint promisors to perform the whole of the promise [contract_1872 §43].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "contract_1872",
+            "section_no": "42",
+            "valid": true
+          },
+          {
+            "doc_id": "contract_1872",
+            "section_no": "43",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately states the rule regarding joint promises after the death of a promisor, matching the reference answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.5,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 65.35,
+        "rerank": 0.0,
+        "generate": 1.48,
+        "throttle": 0.0,
+        "api_generate": 1.48,
+        "total": 66.84,
+        "total_no_throttle": 66.84
+      },
+      "tokens": {
+        "prompt": 1387,
+        "completion": 123
+      }
+    },
+    {
+      "id": "dev_025",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "22"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "22",
+          "score": 0.8214167356491089
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "12",
+          "score": 0.7160000543594346
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "369",
+          "score": 0.7011241673083156
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "20",
+          "score": 0.695947367194453
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "19",
+          "score": 0.6947688046235571
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Yes, the Magistrate may, upon an application being made by the aggrieved person, pass an order directing the respondent to pay compensation and damages for injuries, including mental torture and emotional distress, caused by acts of domestic violence committed by that respondent [pwdva_2005 §22]. An aggrieved person may present an application to the Magistrate seeking this relief [pwdva_2005 §12].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "22",
+            "valid": true
+          },
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "12",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately states that the Magistrate can order compensation for mental torture and emotional distress, matching the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.5,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 63.41,
+        "rerank": 0.0,
+        "generate": 1.92,
+        "throttle": 0.0,
+        "api_generate": 1.92,
+        "total": 65.33,
+        "total_no_throttle": 65.33
+      },
+      "tokens": {
+        "prompt": 1411,
+        "completion": 84
+      }
+    },
+    {
+      "id": "dev_026",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "69"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "69",
+          "score": 0.8293874859809875
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "81",
+          "score": 0.7096172571182251
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "231",
+          "score": 0.6958764376713981
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "83",
+          "score": 0.6909387891925115
+        },
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "22",
+          "score": 0.6852087566132107
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Whoever, by deceitful means or by making a promise to marry to a woman without any intention of fulfilling the same, has sexual intercourse with her, when such sexual intercourse does not amount to the offence of rape, shall be punished with imprisonment of either description for a term which may extend to ten years and shall also be liable to fine [bns_2023 §69].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "bns_2023",
+            "section_no": "69",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately states the punishment of imprisonment for up to ten years and fine for sexual intercourse via false promise of marriage or deceit.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 64.93,
+        "rerank": 0.0,
+        "generate": 1.12,
+        "throttle": 0.0,
+        "api_generate": 1.12,
+        "total": 66.05,
+        "total_no_throttle": 66.05
+      },
+      "tokens": {
+        "prompt": 989,
+        "completion": 79
+      }
+    },
+    {
+      "id": "dev_027",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "79"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "79",
+          "score": 0.8416904901450595
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "4",
+          "score": 0.752123236656189
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "24",
+          "score": 0.7335489014848743
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "80",
+          "score": 0.729860246181488
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "22",
+          "score": 0.7253045603451408
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "When interest at a specified rate is expressly made payable on a promissory note, interest shall be calculated at the rate specified on the amount of the principal money due thereon [ni_1881 §79]. This calculation runs from the date of the instrument until the tender or realization of such amount, or until such date after the institution of a suit to recover such amount as the Court directs [ni_1881 §79].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "ni_1881",
+            "section_no": "79",
+            "valid": true
+          },
+          {
+            "doc_id": "ni_1881",
+            "section_no": "79",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately covers all the elements of the reference gold answer regarding the calculation of interest on a promissory note.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 66.0,
+        "rerank": 0.0,
+        "generate": 1.96,
+        "throttle": 0.0,
+        "api_generate": 1.96,
+        "total": 67.97,
+        "total_no_throttle": 67.97
+      },
+      "tokens": {
+        "prompt": 1060,
+        "completion": 90
+      }
+    },
+    {
+      "id": "dev_028",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "347"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "347",
+          "score": 0.7251345351418589
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "406",
+          "score": 0.7227914764160811
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "404",
+          "score": 0.7062895718985553
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "438",
+          "score": 0.6907559448931196
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "286",
+          "score": 0.6899789571762134
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Yes, any Judge or Magistrate who visits and inspects a place where an offence is alleged to have been committed (or any other place necessary to view for properly appreciating evidence) must record a memorandum of any relevant facts observed without unnecessary delay, and this memorandum forms part of the record of the case [bnss_2023 §347]. If the prosecutor, complainant, accused, or any other party to the case so desires, a copy of this memorandum shall be furnished to them free of cost [bnss_2023 §347].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "bnss_2023",
+            "section_no": "347",
+            "valid": true
+          },
+          {
+            "doc_id": "bnss_2023",
+            "section_no": "347",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately states that a copy of the judge's inspection memorandum must be furnished free of cost to the parties upon request, matching the gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 60.85,
+        "rerank": 0.0,
+        "generate": 1.28,
+        "throttle": 0.0,
+        "api_generate": 1.28,
+        "total": 62.13,
+        "total_no_throttle": 62.13
+      },
+      "tokens": {
+        "prompt": 1514,
+        "completion": 116
+      }
+    },
+    {
+      "id": "dev_029",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "13"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "13",
+          "score": 0.7649109783927851
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "95",
+          "score": 0.675357420721209
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "3",
+          "score": 0.6669099131929977
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "73",
+          "score": 0.6607814633380507
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "18",
+          "score": 0.6561612095736747
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "A promoter shall not accept a sum of more than ten per cent of the cost of the apartment, plot, or building as an advance payment or an application fee from a person without first entering into a written agreement for sale with that person and registering the said agreement for sale under any law for the time being in force [rera_2016 §13].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "rera_2016",
+            "section_no": "13",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately states the same legal limit of ten percent and the requirement for a registered sale agreement as the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 67.22,
+        "rerank": 0.0,
+        "generate": 1.11,
+        "throttle": 0.0,
+        "api_generate": 1.11,
+        "total": 68.33,
+        "total_no_throttle": 68.33
+      },
+      "tokens": {
+        "prompt": 2401,
+        "completion": 74
+      }
+    },
+    {
+      "id": "dev_030",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "28"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "28",
+          "score": 0.6777392221844672
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "38",
+          "score": 0.6748319268226624
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "27",
+          "score": 0.6684218645095825
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "35",
+          "score": 0.6561679635148038
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "17",
+          "score": 0.654918214385617
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "At any stage after receipt of a complaint, if the Data Protection Board is of the opinion that the complaint is false or frivolous, it may issue a warning or impose costs on the complainant [dpdp_2023 §28].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "dpdp_2023",
+            "section_no": "28",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately states the exact provisions from the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 55.41,
+        "rerank": 0.0,
+        "generate": 1.69,
+        "throttle": 0.0,
+        "api_generate": 1.69,
+        "total": 57.1,
+        "total_no_throttle": 57.1
+      },
+      "tokens": {
+        "prompt": 1814,
+        "completion": 49
+      }
+    },
+    {
+      "id": "dev_031",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rti_2005",
+          "section_no": "8"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rti_2005",
+          "section_no": "8",
+          "score": 0.7213737534657877
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "24",
+          "score": 0.6950194784964076
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "31",
+          "score": 0.6838126967064931
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "67C",
+          "score": 0.6825940987355591
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "25",
+          "score": 0.6655419668232234
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE\nThe provided excerpts do not mention any specific number of years after which old government information must be disclosed despite the usual exemptions.",
+        "refused": true,
+        "partial": false,
+        "citations": []
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": 0.0,
+        "correctness_label": "incorrect",
+        "correctness_reason": "Model refused an answerable question.",
+        "citation_validity": null,
+        "citation_precision": null,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 1.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 59.04,
+        "rerank": 0.0,
+        "generate": 1.32,
+        "throttle": 0.0,
+        "api_generate": 1.32,
+        "total": 60.36,
+        "total_no_throttle": 60.36
+      },
+      "tokens": {
+        "prompt": 1801,
+        "completion": 32
+      }
+    },
+    {
+      "id": "dev_032",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "78"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "78",
+          "score": 0.7089060295932308
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "176",
+          "score": 0.689005966960318
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "193",
+          "score": 0.681974367624672
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "15",
+          "score": 0.6755326777061657
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "4",
+          "score": 0.6727759036092921
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Offences under the IT Act shall be investigated by a police officer not below the rank of Inspector, notwithstanding anything contained in the Code of Criminal Procedure, 1973 [it_2000 §78].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "it_2000",
+            "section_no": "78",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately identifies that the investigation must be conducted by a police officer not below the rank of Inspector.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 1
+      },
+      "latency_ms": {
+        "retrieve": 72.74,
+        "rerank": 0.0,
+        "generate": 1.1,
+        "throttle": 0.0,
+        "api_generate": 1.1,
+        "total": 73.85,
+        "total_no_throttle": 73.85
+      },
+      "tokens": {
+        "prompt": 1684,
+        "completion": 46
+      }
+    },
+    {
+      "id": "dev_033",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "26"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "26",
+          "score": 0.6531180350114097
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "25",
+          "score": 0.6229997873306274
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "23",
+          "score": 0.6225696431058869
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "16",
+          "score": 0.6107833385467529
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "8",
+          "score": 0.6077010631561279
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "The appointing authority in relation to a school established, owned, controlled, or substantially financed by funds provided directly or indirectly by the appropriate Government or by a local authority shall ensure that the vacancy of teachers in a school under its control shall not exceed ten per cent of the total sanctioned strength [rte_2009 §26].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "rte_2009",
+            "section_no": "26",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately states the rule that teacher vacancies cannot exceed ten percent of the total sanctioned strength, matching the gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 53.98,
+        "rerank": 0.0,
+        "generate": 1.69,
+        "throttle": 0.0,
+        "api_generate": 1.69,
+        "total": 55.68,
+        "total_no_throttle": 55.68
+      },
+      "tokens": {
+        "prompt": 1344,
+        "completion": 67
+      }
+    },
+    {
+      "id": "dev_034",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "205"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "203",
+          "score": 0.7544453886481901
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "204",
+          "score": 0.7458988428115845
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "203",
+          "score": 0.7361121492252224
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "205",
+          "score": 0.7082112605445838
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "185",
+          "score": 0.6714342832565308
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_10": 0.5
+      },
+      "answer": {
+        "answer": "Based on the provided excerpts, the following happens if a person refuses or fails to provide a breath or blood sample when requested by a police officer:\n\n* **Arrest without warrant:** If a person required by a police officer to provide a specimen of breath for a breath test refuses or fails to do so, and the police officer has reasonable cause to suspect them of having alcohol in their blood, the police officer may arrest them without a warrant (except while the person is at a hospital as an indoor patient) [mv_1988 §203].\n* **Requirement for a laboratory (blood) test:** A person may be required by a police officer to provide a specimen of blood for a laboratory test at a police station if that person has refused, omitted, or failed to submit to a breath test when given the opportunity [mv_1988 §204]. Similarly, a person at a hospital as an indoor patient may be required to provide a blood specimen if they refused, omitted, or failed to provide a specimen of breath when required, provided the police officer has reasonable cause to suspect them of having alcohol in their blood and the medical practitioner in charge is notified and does not object [mv_1988 §204].\n* **Presumption of unfitness to drive:** In any proceeding for an offence punishable under section 185, if it is proved that the accused refused, omitted, or failed to consent to taking or providing a specimen of breath for a breath test or a specimen of blood for a laboratory test when requested by a police officer, that refusal, omission, or failure may—unless reasonable cause is shown—be presumed to be a circumstance supporting evidence given for the prosecution, or rebutting evidence given for the defence, regarding the accused's condition at that time [mv_1988 §205].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "mv_1988",
+            "section_no": "203",
+            "valid": true
+          },
+          {
+            "doc_id": "mv_1988",
+            "section_no": "204",
+            "valid": true
+          },
+          {
+            "doc_id": "mv_1988",
+            "section_no": "204",
+            "valid": true
+          },
+          {
+            "doc_id": "mv_1988",
+            "section_no": "205",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer correctly and comprehensively states the legal consequences of refusing a breath or blood sample, including the evidentiary presumption provided in the gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.25,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 60.22,
+        "rerank": 0.0,
+        "generate": 1.99,
+        "throttle": 0.0,
+        "api_generate": 1.99,
+        "total": 62.23,
+        "total_no_throttle": 62.23
+      },
+      "tokens": {
+        "prompt": 1932,
+        "completion": 383
+      }
+    },
+    {
+      "id": "dev_035",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "324"
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "325"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "346",
+          "score": 0.7226670980453491
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "324",
+          "score": 0.721894383430481
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "370",
+          "score": 0.7152075171470642
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "319",
+          "score": 0.7016378045082092
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "356",
+          "score": 0.6955108642578125
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.5,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.38685280723454163
+      },
+      "answer": {
+        "answer": "In every case in which a commission is issued under section 319, the inquiry, trial, or other proceeding may be adjourned for a specified time reasonably sufficient for the execution and return of the commission [bnss_2023 §324].\n\nNot covered by the excerpts: Whether the same rules apply to commissions from foreign courts.",
+        "refused": false,
+        "partial": true,
+        "citations": [
+          {
+            "doc_id": "bnss_2023",
+            "section_no": "324",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 0.5,
+        "correctness_label": "partial",
+        "correctness_reason": "The model answer addresses the adjournment of the trial for a commission, but fails to answer whether the same rules apply to commissions from foreign courts.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 58.6,
+        "rerank": 0.0,
+        "generate": 1.37,
+        "throttle": 0.0,
+        "api_generate": 1.37,
+        "total": 59.97,
+        "total_no_throttle": 59.97
+      },
+      "tokens": {
+        "prompt": 1438,
+        "completion": 72
+      }
+    },
+    {
+      "id": "dev_036",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "35"
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "37"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "35",
+          "score": 0.7394046783447266
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "37",
+          "score": 0.7344851493835449
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "38",
+          "score": 0.7271898984909058
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "20",
+          "score": 0.7141305804252625
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "34",
+          "score": 0.7106406092643738
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Regarding the powers of the real estate authority to investigate a promoter or agent:\n* Where the Authority considers it expedient to do so, on a complaint or suo motu relating to the Act, rules, or regulations, it may, by an order in writing and recording reasons, call upon any promoter or real estate agent at any time to furnish in writing such information or explanation relating to its affairs as the Authority may require [rera_2016 §35].\n* The Authority may appoint one or more persons to make an inquiry in relation to the affairs of any promoter or real estate agent [rera_2016 §35].\n* While exercising these powers, the Authority has the same powers as are vested in a civil court under the Code of Civil Procedure, 1908 (5 of 1908) while trying a suit in respect of:\n  - the discovery and production of books of account and other documents, at such place and at such time as may be specified by the Authority [rera_2016 §35];\n  - summoning and enforcing the attendance of persons and examining them on oath [rera_2016 §35];\n  - issuing commissions for the examination of witnesses or documents [rera_2016 §35]; and\n  - any other matter which may be prescribed [rera_2016 §35].\n\nRegarding whether the authority can give binding directions to them:\n* The Authority may, for the purpose of discharging its functions under the provisions of the Act or rules or regulations made thereunder, issue such directions from time to time to the promoters or real estate agents as it may consider necessary, and such directions shall be binding on all concerned [rera_2016 §37].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "rera_2016",
+            "section_no": "35",
+            "valid": true
+          },
+          {
+            "doc_id": "rera_2016",
+            "section_no": "35",
+            "valid": true
+          },
+          {
+            "doc_id": "rera_2016",
+            "section_no": "35",
+            "valid": true
+          },
+          {
+            "doc_id": "rera_2016",
+            "section_no": "35",
+            "valid": true
+          },
+          {
+            "doc_id": "rera_2016",
+            "section_no": "35",
+            "valid": true
+          },
+          {
+            "doc_id": "rera_2016",
+            "section_no": "35",
+            "valid": true
+          },
+          {
+            "doc_id": "rera_2016",
+            "section_no": "37",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately covers all investigation powers and confirms the binding nature of directions, matching the reference answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 54.93,
+        "rerank": 0.0,
+        "generate": 1.64,
+        "throttle": 0.0,
+        "api_generate": 1.64,
+        "total": 56.58,
+        "total_no_throttle": 56.58
+      },
+      "tokens": {
+        "prompt": 1558,
+        "completion": 370
+      }
+    },
+    {
+      "id": "dev_037",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "21"
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "22"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "22",
+          "score": 0.7190255690201791
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "21",
+          "score": 0.7102067643280778
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "9",
+          "score": 0.6816993139148576
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "153",
+          "score": 0.6667547821841046
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "20",
+          "score": 0.6659224431607195
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "A contract is not voidable merely because it was caused by one of the parties to it being under a mistake as to a matter of fact [contract_1872 §22]. Additionally, a contract is not voidable because it was caused by a mistake as to any law in force in India, though a mistake as to a law not in force in India has the same effect as a mistake of fact [contract_1872 §21].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "contract_1872",
+            "section_no": "22",
+            "valid": true
+          },
+          {
+            "doc_id": "contract_1872",
+            "section_no": "21",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately addresses both unilateral mistake of fact and mistake of law according to the statute.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 61.22,
+        "rerank": 0.0,
+        "generate": 1.19,
+        "throttle": 0.0,
+        "api_generate": 1.19,
+        "total": 62.42,
+        "total_no_throttle": 62.42
+      },
+      "tokens": {
+        "prompt": 945,
+        "completion": 95
+      }
+    },
+    {
+      "id": "dev_038",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "47"
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "48"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "47",
+          "score": 0.7905630718990478
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "48",
+          "score": 0.7821173201729479
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "46",
+          "score": 0.7420290266258118
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "46",
+          "score": 0.7380596555435875
+        },
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "16",
+          "score": 0.7317851345667176
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Yes, a person is guilty of abetment in the following cross-border scenarios:\n\n* A person in India who abets the commission of any act without and beyond India, which would constitute an offence if committed in India, is guilty of abetment [bns_2023 §47]. For example, if A in India instigates B (a foreigner in country X) to commit a murder in that country, A is guilty of abetting murder [bns_2023 §47].\n* A person who, without and beyond India, abets the commission of any act in India which would constitute an offence if committed in India, is guilty of abetment [bns_2023 §48]. For example, if A in country X instigates B to commit a murder in India, A is guilty of abetting murder [bns_2023 §48].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "bns_2023",
+            "section_no": "47",
+            "valid": true
+          },
+          {
+            "doc_id": "bns_2023",
+            "section_no": "47",
+            "valid": true
+          },
+          {
+            "doc_id": "bns_2023",
+            "section_no": "48",
+            "valid": true
+          },
+          {
+            "doc_id": "bns_2023",
+            "section_no": "48",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately states that a person is guilty of abetment in both cross-border scenarios, matching the reference answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 54.51,
+        "rerank": 0.0,
+        "generate": 1.33,
+        "throttle": 0.0,
+        "api_generate": 1.33,
+        "total": 55.85,
+        "total_no_throttle": 55.85
+      },
+      "tokens": {
+        "prompt": 1718,
+        "completion": 196
+      }
+    },
+    {
+      "id": "dev_039",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "37"
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "38"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "128",
+          "score": 0.7792214155197199
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "134",
+          "score": 0.7229263782501272
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "29",
+          "score": 0.7038261890411427
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "30",
+          "score": 0.6996872246078996
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "77",
+          "score": 0.693844836583427
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 0.0,
+        "recall_at_k_all": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "answer": {
+        "answer": "The acceptor of a bill of exchange is the principal debtor, and a surety guaranteeing the payment of a bill of exchange by the acceptor is liable as a surety (with a liability co-extensive with that of the principal debtor, unless otherwise provided by the contract) [contract_1872 §128]. \n\nNot covered by the excerpts: The complete statutory provisions detailing every category of person primarily liable versus those liable only as a surety across all contexts of a bill of exchange or cheque.",
+        "refused": false,
+        "partial": true,
+        "citations": [
+          {
+            "doc_id": "contract_1872",
+            "section_no": "128",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 0.5,
+        "correctness_label": "partial",
+        "correctness_reason": "The model accurately identifies the acceptor as primarily liable and a surety, but misses the maker, drawer, and subsequent party relationships detailed in the gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 58.78,
+        "rerank": 0.0,
+        "generate": 1.66,
+        "throttle": 0.0,
+        "api_generate": 1.66,
+        "total": 60.44,
+        "total_no_throttle": 60.44
+      },
+      "tokens": {
+        "prompt": 815,
+        "completion": 101
+      }
+    },
+    {
+      "id": "dev_040",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "43"
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "44"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "43",
+          "score": 0.7977981091858097
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "44",
+          "score": 0.7853966355323792
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "51",
+          "score": 0.7306787096645038
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "39",
+          "score": 0.726818041395067
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "60",
+          "score": 0.7105879995402101
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "Yes, the owner of a motor vehicle may apply to any registering authority or other prescribed authority to have the motor vehicle temporarily registered, and such authority will issue a temporary certificate of registration and a temporary registration mark [mv_1988 §43]. \n\nFurthermore, subject to prescribed terms and conditions by the Central Government, a motor vehicle sold by an authorised dealer does not require production before a registering authority for the purposes of registration for the first time [mv_1988 §44].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "mv_1988",
+            "section_no": "43",
+            "valid": true
+          },
+          {
+            "doc_id": "mv_1988",
+            "section_no": "44",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer correctly addresses both parts of the question, matching the gold answer accurately.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 62.35,
+        "rerank": 0.0,
+        "generate": 1.54,
+        "throttle": 0.0,
+        "api_generate": 1.54,
+        "total": 63.89,
+        "total_no_throttle": 63.89
+      },
+      "tokens": {
+        "prompt": 1140,
+        "completion": 103
+      }
+    },
+    {
+      "id": "dev_041",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "229"
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "230"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "231",
+          "score": 0.7748504415243614
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "246",
+          "score": 0.7691126465797424
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "232",
+          "score": 0.755878761060313
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "229",
+          "score": 0.7422374640561675
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "230",
+          "score": 0.7362474360318533
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.25,
+        "ndcg_at_10": 0.5012658353418871
+      },
+      "answer": {
+        "answer": "Whoever intentionally gives false evidence in any stage of a judicial proceeding, or fabricates false evidence for the purpose of being used in any stage of a judicial proceeding, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine which may extend to ten thousand rupees [bns_2023 §229]. \n\nFurthermore, whoever gives or fabricates false evidence, intending thereby to cause, or knowing it to be likely that they will thereby cause, any person to be convicted of an offence which is capital by the law for the time being in force in India shall be punished with imprisonment for life, or with rigorous imprisonment for a term which may extend to ten years, and shall also be liable to fine which may extend to fifty thousand rupees [bns_2023 §230]. If an innocent person is convicted and executed in consequence of such false evidence, the person who gives the false evidence shall be punished either with death or the punishment specified in sub-section (1) of that section [bns_2023 §230].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "bns_2023",
+            "section_no": "229",
+            "valid": true
+          },
+          {
+            "doc_id": "bns_2023",
+            "section_no": "230",
+            "valid": true
+          },
+          {
+            "doc_id": "bns_2023",
+            "section_no": "230",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately covers both parts of the question, matching the penalties stated in the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 58.56,
+        "rerank": 0.0,
+        "generate": 1.6,
+        "throttle": 0.0,
+        "api_generate": 1.6,
+        "total": 60.16,
+        "total_no_throttle": 60.16
+      },
+      "tokens": {
+        "prompt": 1283,
+        "completion": 232
+      }
+    },
+    {
+      "id": "dev_042",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "9"
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "10"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "10",
+          "score": 0.6549627986572516
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "15",
+          "score": 0.6296622002527476
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "397",
+          "score": 0.617599725723271
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "6",
+          "score": 0.6037682407316742
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "4",
+          "score": 0.5946150905352723
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.6131471927654584
+      },
+      "answer": {
+        "answer": "Yes, registered organisations can help a domestic violence victim get medical care and a safe shelter [pwdva_2005 §10]. \n\nSpecifically, a voluntary association or company registered under specified laws with the objective of protecting women's rights and interests (and registered as a service provider with the State Government) has the power to:\n- Get the aggrieved person medically examined and forward a copy of the medical report to the Protection Officer and the local police station [pwdva_2005 §10].\n- Ensure that the aggrieved person is provided shelter in a shelter home if she requires it, and forward a report of her lodging to the local police station [pwdva_2005 §10]. \n- Request the person in charge of a shelter home to provide shelter to the aggrieved person, which the shelter home must then provide [pwdva_2005 §6].\n\nNot covered by the excerpts: Other specific individuals or entities outside of registered service providers, shelter homes, and magistrates that may also be responsible for helping a victim get medical care or safe shelter.",
+        "refused": false,
+        "partial": true,
+        "citations": [
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "10",
+            "valid": true
+          },
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "10",
+            "valid": true
+          },
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "10",
+            "valid": true
+          },
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "6",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 0.5,
+        "correctness_label": "partial",
+        "correctness_reason": "The model answers the question about registered organisations but fails to mention that Protection Officers are also responsible for these duties.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.75,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 54.99,
+        "rerank": 0.0,
+        "generate": 1.53,
+        "throttle": 0.0,
+        "api_generate": 1.53,
+        "total": 56.52,
+        "total_no_throttle": 56.52
+      },
+      "tokens": {
+        "prompt": 1104,
+        "completion": 227
+      }
+    },
+    {
+      "id": "dev_043",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "70A"
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "70B"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "70A",
+          "score": 0.7856693991619721
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "70B",
+          "score": 0.6829393098986573
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "70",
+          "score": 0.61354776540114
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "69B",
+          "score": 0.602931582752969
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "88",
+          "score": 0.576659227808761
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "The Central Government may, by notification in the Official Gazette, designate any organisation of the Government as the national nodal agency in respect of Critical Information Infrastructure Protection [it_2000 §70A]. \n\nThe Indian Computer Emergency Response Team serves as the national agency for incident response [it_2000 §70B].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "it_2000",
+            "section_no": "70A",
+            "valid": true
+          },
+          {
+            "doc_id": "it_2000",
+            "section_no": "70B",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately identifies both the national nodal agency for CII protection and the Indian Computer Emergency Response Team for cyber incident response.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 56.94,
+        "rerank": 0.0,
+        "generate": 1.17,
+        "throttle": 0.0,
+        "api_generate": 1.17,
+        "total": 58.12,
+        "total_no_throttle": 58.12
+      },
+      "tokens": {
+        "prompt": 1600,
+        "completion": 70
+      }
+    },
+    {
+      "id": "dev_044",
+      "type": "cross_act",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "3A"
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "61"
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "66"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "5",
+          "score": 0.7769006027638566
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "66",
+          "score": 0.7613102482187452
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "86",
+          "score": 0.7513663320919091
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "85",
+          "score": 0.7464669497926875
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "87",
+          "score": 0.7336631138726337
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.3333333333333333,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.2960819109658652
+      },
+      "answer": {
+        "answer": "Yes, electronic signatures are legally recognized to satisfy legal signature requirements if authenticated by means of an electronic signature affixed in the prescribed manner [it_2000 §5]. \n\nFurthermore, electronic signatures are addressed in court proceedings through the following provisions:\n- If an electronic signature of a subscriber is alleged to be affixed to an electronic record, that signature must be proved (except in the case of a secure electronic signature) [bsa_2023 §66].\n- In proceedings involving a secure electronic signature, the Court shall presume, unless the contrary is proved, that the secure electronic signature was affixed by the subscriber with the intention of signing or approving the electronic record [bsa_2023 §86].\n- The Court shall presume that every electronic record purporting to be an agreement containing the electronic or digital signature of the parties was so concluded by affixing their electronic or digital signature [bsa_2023 §85].\n- The Court shall presume, unless the contrary is proved, that the information listed in an accepted Electronic Signature Certificate is correct (except for unverified subscriber information) [bsa_2023 §87].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "it_2000",
+            "section_no": "5",
+            "valid": true
+          },
+          {
+            "doc_id": "bsa_2023",
+            "section_no": "66",
+            "valid": true
+          },
+          {
+            "doc_id": "bsa_2023",
+            "section_no": "86",
+            "valid": true
+          },
+          {
+            "doc_id": "bsa_2023",
+            "section_no": "85",
+            "valid": true
+          },
+          {
+            "doc_id": "bsa_2023",
+            "section_no": "87",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately states that electronic signatures can be used as evidence and cites relevant legal provisions regarding their admissibility and proof.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.2,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 58.63,
+        "rerank": 0.0,
+        "generate": 1.36,
+        "throttle": 0.0,
+        "api_generate": 1.36,
+        "total": 59.99,
+        "total_no_throttle": 59.99
+      },
+      "tokens": {
+        "prompt": 789,
+        "completion": 243
+      }
+    },
+    {
+      "id": "dev_045",
+      "type": "cross_act",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "74"
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "2"
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "49"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "74",
+          "score": 0.6652393540597359
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "74",
+          "score": 0.6629587016726326
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "73",
+          "score": 0.6615194880056698
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "2",
+          "score": 0.6599100828170776
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "63",
+          "score": 0.6557976212622164
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7039180890341347
+      },
+      "answer": {
+        "answer": "When a contract has been broken and a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains a stipulation by way of penalty, the party complaining of the breach is entitled to receive reasonable compensation not exceeding the amount named or the penalty stipulated, whether or not actual damage or loss is proved to have been caused [contract_1872 §74]. \n\nFurthermore, imposing any penalty on a consumer for the breach of a contract that is wholly disproportionate to the loss incurred due to such breach to the other party to the contract is included under the definition of an \"unfair trade practice\" [consumer_2019 §2].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "contract_1872",
+            "section_no": "74",
+            "valid": true
+          },
+          {
+            "doc_id": "consumer_2019",
+            "section_no": "2",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 0.5,
+        "correctness_label": "partial",
+        "correctness_reason": "The model correctly states the law regarding penalties and reasonable compensation under contract law, but incorrectly classifies disproportionate consumer penalties as an unfair trade practice instead of an unfair contract.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 57.88,
+        "rerank": 0.0,
+        "generate": 1.37,
+        "throttle": 0.0,
+        "api_generate": 1.37,
+        "total": 59.25,
+        "total_no_throttle": 59.25
+      },
+      "tokens": {
+        "prompt": 1942,
+        "completion": 142
+      }
+    },
+    {
+      "id": "dev_046",
+      "type": "cross_act",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "30"
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "57"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "2",
+          "score": 0.7300537824630737
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "43",
+          "score": 0.7290370029785048
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "66",
+          "score": 0.7197160291841026
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "58",
+          "score": 0.697715163230896
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "57",
+          "score": 0.6842025706647307
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.5,
+        "mrr": 0.2,
+        "ndcg_at_10": 0.23719771276929622
+      },
+      "answer": {
+        "answer": "Under the real estate law, every order made by the Appellate Tribunal is executable by the Appellate Tribunal as a decree of a civil court, and for this purpose, the Appellate Tribunal possesses all the powers of a civil court [rera_2016 §57]. Alternatively, the Appellate Tribunal may transmit any order made by it to a civil court having local jurisdiction, and that civil court shall execute the order as if it were a decree made by that court [rera_2016 §57]. Furthermore, if a real estate agent fails to comply with or contravenes any orders, decisions, or directions of the Appellate Tribunal, they are punishable with imprisonment for a term of up to one year, a fine for every day during which the default continues (which may cumulatively extend up to ten per cent. of the estimated cost of the plot, apartment, or building for which the sale or purchase was facilitated), or both [rera_2016 §66].\n\nNot covered by the excerpts: How orders of an Appellate Tribunal are enforced under the data protection law.",
+        "refused": false,
+        "partial": true,
+        "citations": [
+          {
+            "doc_id": "rera_2016",
+            "section_no": "57",
+            "valid": true
+          },
+          {
+            "doc_id": "rera_2016",
+            "section_no": "57",
+            "valid": true
+          },
+          {
+            "doc_id": "rera_2016",
+            "section_no": "66",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 0.5,
+        "correctness_label": "partial",
+        "correctness_reason": "The model answer addresses the real estate law correctly but completely fails to address how orders are enforced under the data protection law.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.6666666666666666,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 68.5,
+        "rerank": 0.0,
+        "generate": 1.39,
+        "throttle": 0.0,
+        "api_generate": 1.39,
+        "total": 69.9,
+        "total_no_throttle": 69.9
+      },
+      "tokens": {
+        "prompt": 1724,
+        "completion": 220
+      }
+    },
+    {
+      "id": "dev_047",
+      "type": "cross_act",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "3"
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "12"
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "85"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "85",
+          "score": 0.7166797687602193
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "80",
+          "score": 0.6940501100957263
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "117",
+          "score": 0.6889420707925443
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "118",
+          "score": 0.6827592035819049
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "219",
+          "score": 0.6708078180780628
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.46927872602275644
+      },
+      "answer": {
+        "answer": "Based on the provided excerpts, the following provisions apply in criminal law when a husband or his relative subjects a woman to cruelty or harassment for dowry:\n\n* **Cruelty by husband or relative:** Whoever, being the husband or relative of the husband, subjects a woman to cruelty shall be punished with imprisonment for a term that may extend to three years and shall also be liable to fine [bns_2023 §85].\n* **Dowry death:** If a woman's death is caused by burns or bodily injury or occurs otherwise than under normal circumstances within seven years of her marriage, and it is shown that soon before her death she was subjected to cruelty or harassment by her husband or his relative for or in connection with any demand for dowry, it is called a \"dowry death\" [bns_2023 §80 (1)]. The husband or relative shall be deemed to have caused her death and shall be punished with imprisonment for a term not less than seven years, which may extend to imprisonment for life [bns_2023 §80 (1), §80 (2)].\n* **Presumption of dowry death:** When the question is whether a person has committed a dowry death and it is shown that soon before her death the woman was subjected by such person to cruelty or harassment for or in connection with a dowry demand, the Court shall presume that the person caused the dowry death [bsa_2023 §118].\n* **Presumption of abetment of suicide:** If a married woman commits suicide within seven years of her marriage, and it is shown that her husband or his relative subjected her to cruelty, the Court may presume, having regard to all other circumstances, that the suicide had been abetted by the husband or relative [bsa_2023 §117].\n\nNot covered by the excerpts: Civil law consequences or remedies regarding dowry harassment and cruelty are not covered.",
+        "refused": false,
+        "partial": true,
+        "citations": [
+          {
+            "doc_id": "bns_2023",
+            "section_no": "85",
+            "valid": true
+          },
+          {
+            "doc_id": "bsa_2023",
+            "section_no": "118",
+            "valid": true
+          },
+          {
+            "doc_id": "bsa_2023",
+            "section_no": "117",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 0.5,
+        "correctness_label": "partial",
+        "correctness_reason": "The model covers criminal law provisions like cruelty and dowry death, but fails to cover the civil law remedies for domestic violence mentioned in the reference answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 0.3333333333333333,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 61.61,
+        "rerank": 0.0,
+        "generate": 1.84,
+        "throttle": 0.0,
+        "api_generate": 1.84,
+        "total": 63.45,
+        "total_no_throttle": 63.45
+      },
+      "tokens": {
+        "prompt": 1257,
+        "completion": 410
+      }
+    },
+    {
+      "id": "dev_048",
+      "type": "cross_act",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "2"
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "2"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "340",
+          "score": 0.7218900918960571
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "4",
+          "score": 0.7212594151496887
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "6",
+          "score": 0.7168922593061782
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "337",
+          "score": 0.7093470096588135
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "81",
+          "score": 0.7073844845661841
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 0.0,
+        "recall_at_k_all": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE: The provided excerpts do not define whether an email or electronic record is treated as a 'document' under the criminal code and the evidence law, though they reference electronic records and electronic or digital records in relation to forgery, legal recognition of information in electronic form, and presumptions.",
+        "refused": true,
+        "partial": false,
+        "citations": []
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": 0.0,
+        "correctness_label": "incorrect",
+        "correctness_reason": "Model refused an answerable question.",
+        "citation_validity": null,
+        "citation_precision": null,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 1.0,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 57.86,
+        "rerank": 0.0,
+        "generate": 2.09,
+        "throttle": 0.0,
+        "api_generate": 2.09,
+        "total": 59.95,
+        "total_no_throttle": 59.95
+      },
+      "tokens": {
+        "prompt": 1144,
+        "completion": 63
+      }
+    },
+    {
+      "id": "dev_049",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "219",
+          "score": 0.7099624449037061
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "219",
+          "score": 0.6694273948669434
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "221",
+          "score": 0.6676558654103211
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "44",
+          "score": 0.6645027002988648
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "220",
+          "score": 0.6570072770118713
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE\nNothing in the provided excerpts discusses the legal grounds for getting a divorce under Hindu marriage law.",
+        "refused": true,
+        "partial": false,
+        "citations": []
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": null,
+        "correctness_label": null,
+        "correctness_reason": "",
+        "citation_validity": null,
+        "citation_precision": null,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": null,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 75.21,
+        "rerank": 0.0,
+        "generate": 1.84,
+        "throttle": 0.0,
+        "api_generate": 1.84,
+        "total": 77.05,
+        "total_no_throttle": 77.05
+      },
+      "tokens": {
+        "prompt": 1502,
+        "completion": 26
+      }
+    },
+    {
+      "id": "dev_050",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "19",
+          "score": 0.73351682820816
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "23",
+          "score": 0.7012970447540283
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "3",
+          "score": 0.6644585728645325
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "166",
+          "score": 0.6637932658195496
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "118",
+          "score": 0.663016676902771
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE: The provided excerpts do not contain any information about how a person's property is divided among legal heirs if they die without a will.",
+        "refused": true,
+        "partial": false,
+        "citations": []
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": null,
+        "correctness_label": null,
+        "correctness_reason": "",
+        "citation_validity": null,
+        "citation_precision": null,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": null,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 62.66,
+        "rerank": 0.0,
+        "generate": 1.22,
+        "throttle": 0.0,
+        "api_generate": 1.22,
+        "total": 63.89,
+        "total_no_throttle": 63.89
+      },
+      "tokens": {
+        "prompt": 1215,
+        "completion": 35
+      }
+    },
+    {
+      "id": "dev_051",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "4",
+          "score": 0.6956993341445923
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "41",
+          "score": 0.6890397071838379
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "47",
+          "score": 0.6771784021152031
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "4",
+          "score": 0.6755268573760986
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "50",
+          "score": 0.6701652008196604
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE: The provided excerpts contain statutes regarding real estate project registration [rera_2016 §4] and motor vehicle registration [mv_1988 §41], but do not contain any provisions or information about the procedure for registering a private limited company in India.",
+        "refused": true,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "rera_2016",
+            "section_no": "4",
+            "valid": true
+          },
+          {
+            "doc_id": "mv_1988",
+            "section_no": "41",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": null,
+        "correctness_label": null,
+        "correctness_reason": "",
+        "citation_validity": 1.0,
+        "citation_precision": 0.0,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": null,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 48.97,
+        "rerank": 0.0,
+        "generate": 1.16,
+        "throttle": 0.0,
+        "api_generate": 1.16,
+        "total": 50.13,
+        "total_no_throttle": 50.13
+      },
+      "tokens": {
+        "prompt": 2511,
+        "completion": 63
+      }
+    },
+    {
+      "id": "dev_052",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2",
+          "score": 0.6675342917442322
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "17",
+          "score": 0.6581020951271057
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "4",
+          "score": 0.6505072712898254
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "11",
+          "score": 0.6350520849227905
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "88",
+          "score": 0.620894573873606
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE\nNothing in the provided excerpts contains information about how to calculate capital gains tax when selling a house.",
+        "refused": true,
+        "partial": false,
+        "citations": []
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": null,
+        "correctness_label": null,
+        "correctness_reason": "",
+        "citation_validity": null,
+        "citation_precision": null,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": null,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 53.39,
+        "rerank": 0.0,
+        "generate": 1.49,
+        "throttle": 0.0,
+        "api_generate": 1.49,
+        "total": 54.88,
+        "total_no_throttle": 54.88
+      },
+      "tokens": {
+        "prompt": 2383,
+        "completion": 27
+      }
+    },
+    {
+      "id": "dev_053",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "1",
+          "score": 0.6699521541595459
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "5",
+          "score": 0.6178187131881714
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "8",
+          "score": 0.6169398427009583
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "8",
+          "score": 0.6165369977630986
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "40",
+          "score": 0.6120318174362183
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE\nThe provided excerpts do not contain any information regarding the European Union's GDPR or its deadline for reporting a data breach, as they only pertain to the Digital Personal Data Protection Act, 2023 of India.",
+        "refused": true,
+        "partial": false,
+        "citations": []
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": null,
+        "correctness_label": null,
+        "correctness_reason": "",
+        "citation_validity": null,
+        "citation_precision": null,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": null,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 59.87,
+        "rerank": 0.0,
+        "generate": 2.19,
+        "throttle": 0.0,
+        "api_generate": 2.19,
+        "total": 62.06,
+        "total_no_throttle": 62.06
+      },
+      "tokens": {
+        "prompt": 2217,
+        "completion": 52
+      }
+    },
+    {
+      "id": "dev_054",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "8",
+          "score": 0.6669778823852539
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "5",
+          "score": 0.6585400104522705
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "17",
+          "score": 0.6427949666976929
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "2",
+          "score": 0.6414567828178406
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "2",
+          "score": 0.6354605394052861
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE\nThe provided excerpts do not contain any information about the California Consumer Privacy Act or its regulation of the sale of personal information.",
+        "refused": true,
+        "partial": false,
+        "citations": []
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": null,
+        "correctness_label": null,
+        "correctness_reason": "",
+        "citation_validity": null,
+        "citation_precision": null,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": null,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 53.95,
+        "rerank": 0.0,
+        "generate": 1.13,
+        "throttle": 0.0,
+        "api_generate": 1.13,
+        "total": 55.09,
+        "total_no_throttle": 55.09
+      },
+      "tokens": {
+        "prompt": 2726,
+        "completion": 32
+      }
+    },
+    {
+      "id": "dev_055",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "67B",
+          "score": 0.6597226661526389
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "294",
+          "score": 0.6593613434599228
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "67",
+          "score": 0.647191009092868
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "2",
+          "score": 0.6374821878980298
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "2",
+          "score": 0.63212917351338
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE\nNothing in the provided excerpts mentions United States federal law or copyright infringement.",
+        "refused": true,
+        "partial": false,
+        "citations": []
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": null,
+        "correctness_label": null,
+        "correctness_reason": "",
+        "citation_validity": null,
+        "citation_precision": null,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": null,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 54.47,
+        "rerank": 0.0,
+        "generate": 1.12,
+        "throttle": 0.0,
+        "api_generate": 1.12,
+        "total": 55.59,
+        "total_no_throttle": 55.59
+      },
+      "tokens": {
+        "prompt": 2168,
+        "completion": 22
+      }
+    },
+    {
+      "id": "dev_056",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "144",
+          "score": 0.6120473973722828
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "59",
+          "score": 0.6050505042076111
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "66",
+          "score": 0.6036558387484657
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "88",
+          "score": 0.5991548538711765
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "504",
+          "score": 0.59832921038096
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE\nNothing in the provided excerpts contains provisions or procedures related to evicting a tenant for non-payment of rent.",
+        "refused": true,
+        "partial": false,
+        "citations": []
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": null,
+        "correctness_label": null,
+        "correctness_reason": "",
+        "citation_validity": null,
+        "citation_precision": null,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": null,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 52.24,
+        "rerank": 0.0,
+        "generate": 1.15,
+        "throttle": 0.0,
+        "api_generate": 1.15,
+        "total": 53.4,
+        "total_no_throttle": 53.4
+      },
+      "tokens": {
+        "prompt": 1482,
+        "completion": 31
+      }
+    },
+    {
+      "id": "dev_057",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "29",
+          "score": 0.5786409033154913
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "139",
+          "score": 0.5785937905311584
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "40",
+          "score": 0.5732347369194031
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "8",
+          "score": 0.5679395198822021
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "59",
+          "score": 0.5675925016403198
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {
+        "answer": "INSUFFICIENT_EVIDENCE: The provided excerpts do not contain any information regarding which advocate you should hire for a cheque bounce case.",
+        "refused": true,
+        "partial": false,
+        "citations": []
+      },
+      "judge_metrics": {
+        "faithfulness": null,
+        "correctness": null,
+        "correctness_label": null,
+        "correctness_reason": "",
+        "citation_validity": null,
+        "citation_precision": null,
+        "refusal_accuracy": 1.0,
+        "false_refusal_rate": null,
+        "judge_errors": 0,
+        "api_calls": 0
+      },
+      "latency_ms": {
+        "retrieve": 54.93,
+        "rerank": 0.0,
+        "generate": 1.13,
+        "throttle": 0.0,
+        "api_generate": 1.13,
+        "total": 56.07,
+        "total_no_throttle": 56.07
+      },
+      "tokens": {
+        "prompt": 767,
+        "completion": 28
+      }
+    },
+    {
+      "id": "dev_058",
+      "type": "paraphrased",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "29"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "29",
+          "score": 0.768623975679406
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "12",
+          "score": 0.7460769717601624
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "72",
+          "score": 0.737699031829834
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "163",
+          "score": 0.7375847414034966
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "19",
+          "score": 0.7354576587677002
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "An appeal to the Court of Session shall lie within thirty days from the date on which the order made by the Magistrate is served on the aggrieved person or the respondent, as the case may be, whichever is later [pwdva_2005 §29].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "pwdva_2005",
+            "section_no": "29",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately states the same thirty-day time limit and starting condition as the reference gold answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 50.92,
+        "rerank": 0.0,
+        "generate": 1.34,
+        "throttle": 0.0,
+        "api_generate": 1.34,
+        "total": 52.26,
+        "total_no_throttle": 52.26
+      },
+      "tokens": {
+        "prompt": 1942,
+        "completion": 54
+      }
+    },
+    {
+      "id": "dev_059",
+      "type": "paraphrased",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "13"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "13",
+          "score": 0.7326546630079008
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "3",
+          "score": 0.662315329175275
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "4",
+          "score": 0.6477782130241394
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "133",
+          "score": 0.6458957021360798
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "15",
+          "score": 0.6427110433578491
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "A promoter shall not accept a sum of more than ten per cent. of the cost of the apartment, plot, or building as an advance payment or an application fee from a person without first entering into a written agreement for sale with such person and registering the said agreement for sale under any law for the time being in force [rera_2016 §13].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "rera_2016",
+            "section_no": "13",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model answer accurately states the 10% limit on advance payments before a registered agreement for sale is executed, matching the reference answer.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 54.55,
+        "rerank": 0.0,
+        "generate": 1.16,
+        "throttle": 0.0,
+        "api_generate": 1.16,
+        "total": 55.71,
+        "total_no_throttle": 55.71
+      },
+      "tokens": {
+        "prompt": 2003,
+        "completion": 75
+      }
+    },
+    {
+      "id": "dev_060",
+      "type": "paraphrased",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "205"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "205",
+          "score": 0.7398419690320529
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "203",
+          "score": 0.7149994713068639
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "204",
+          "score": 0.6945821824918889
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "203",
+          "score": 0.6941696356231638
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "140",
+          "score": 0.6609737883257064
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {
+        "answer": "In any proceeding for an offence punishable under section 185, if it is proved that the accused refused, omitted, or failed to consent to taking or providing a specimen of breath for a breath test when requested by a police officer, that refusal, omission, or failure may—unless reasonable cause is shown—be presumed to be a circumstance supporting any evidence given on behalf of the prosecution, or rebutting any evidence given on behalf of the defence, regarding the accused's condition at that time [mv_1988 §205].",
+        "refused": false,
+        "partial": false,
+        "citations": [
+          {
+            "doc_id": "mv_1988",
+            "section_no": "205",
+            "valid": true
+          }
+        ]
+      },
+      "judge_metrics": {
+        "faithfulness": 1.0,
+        "correctness": 1.0,
+        "correctness_label": "correct",
+        "correctness_reason": "The model accurately explains that the refusal can be used as evidence supporting the prosecution or rebutting the defense unless reasonable cause is shown.",
+        "citation_validity": 1.0,
+        "citation_precision": 1.0,
+        "refusal_accuracy": null,
+        "false_refusal_rate": 0.0,
+        "judge_errors": 0,
+        "api_calls": 2
+      },
+      "latency_ms": {
+        "retrieve": 58.26,
+        "rerank": 0.0,
+        "generate": 1.42,
+        "throttle": 0.0,
+        "api_generate": 1.42,
+        "total": 59.68,
+        "total_no_throttle": 59.68
+      },
+      "tokens": {
+        "prompt": 1940,
+        "completion": 112
+      }
+    }
+  ]
+}
