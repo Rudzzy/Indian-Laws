@@ -30,9 +30,9 @@ jobs:
         run: |
           uv run pytest -q
 
-      - name: Run cached retrieval-only smoke eval (15 dev answerable, threshold=0.6333)
+      - name: Run cached retrieval-only smoke eval (15 dev answerable, threshold=0.70)
         run: |
-          uv run python -m eval.smoke_eval --mode cached --threshold 0.6333
+          uv run python -m eval.smoke_eval --mode cached --threshold 0.70
 
       - name: Set up Node 20 and build frontend
         uses: actions/setup-node@v4

@@ -1,14 +1,15 @@
 {
-  "source_results": "20261206T181153Z_5d66e88b.json",
+  "source_results": "20261207T154907Z_9e224ca9.json",
   "config": {
     "chunk": "recursive",
     "header": false,
     "embed": "bge",
     "retrieval": "dense",
     "rerank": false,
+    "reranker": "bge_reranker",
     "k": 5,
     "candidates": 30,
-    "prompt_version": "answer_v1"
+    "prompt_version": "answer_v2"
   },
   "n_questions": 15,
   "items": {
@@ -30,13 +31,13 @@
       },
       {
         "doc_id": "ni_1881",
-        "section_no": "4",
-        "score": 0.7011807173842408
+        "section_no": "3",
+        "score": 0.7038642377812936
       },
       {
         "doc_id": "ni_1881",
-        "section_no": "117",
-        "score": 0.6898471322610122
+        "section_no": "4",
+        "score": 0.7011807173842408
       }
     ],
     "dev_002": [

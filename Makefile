@@ -10,7 +10,7 @@ eval-dev:
 	uv run python -m eval.run_eval --split dev --config configs/baseline.json --retrieval-only
 
 smoke:
-	uv run python -m eval.smoke_eval --mode cached --threshold 0.6333
+	uv run python -m eval.smoke_eval --mode cached --threshold 0.70
 
 test:
 	uv run pytest -q

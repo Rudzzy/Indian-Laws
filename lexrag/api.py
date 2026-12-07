@@ -150,7 +150,11 @@ def ask(req: AskRequest) -> Answer:
     """Retrieve relevant statutory sections and return a cited answer."""
     cfg = req.config.model_copy() if req.config is not None else _default_config()
     if req.rerank is not None:
-        cfg = cfg.model_copy(update={"rerank": req.rerank})
+        update: dict = {"rerank": req.rerank}
+        if req.rerank and req.config is None:
+            # "Accurate mode" = pre-registered final config (configs/final.json): hybrid + rerank over 30.
+            update.update({"retrieval": "hybrid", "candidates": 30})
+        cfg = cfg.model_copy(update=update)
 
     try:
         ans = answer(req.question, cfg)

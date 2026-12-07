@@ -9,12 +9,12 @@ from lexrag.config import EVAL_DIR, RESULTS_DIR
 from lexrag.types import Config, Retrieved
 
 DEFAULT_SNAPSHOT = EVAL_DIR / "smoke_retrieved_baseline.json"
-DEFAULT_THRESHOLD = 0.6333
+DEFAULT_THRESHOLD = 0.70
 N_SMOKE_QUESTIONS = 15
 
 
 def export_snapshot(
-    results_json: Path = RESULTS_DIR / "20261206T181153Z_5d66e88b.json",
+    results_json: Path = RESULTS_DIR / "20261207T154907Z_9e224ca9.json",
     out_path: Path = DEFAULT_SNAPSHOT,
     n: int = N_SMOKE_QUESTIONS,
 ) -> Path:

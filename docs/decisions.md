@@ -89,3 +89,7 @@
 - **Dev evidence (judged, answer_v2, judge `gemini-2.5-flash`, 51 answerable + 9 unanswerable)**: baseline corr 0.833 / FR 0.059; C1 0.824 / 0.078; **C2 0.912 / 0.039**; C3 0.814 / 0.078 (1 judge error); refusal accuracy 1.0 for all. C2 beats the next best by ~8 points (~4 of 51 questions) so the tie rule does not apply. Files: see `results/` (C1 `*_ce26845e`, C2 `*_54000f4e`, baseline `*_9e224*`, C3 `*_df621*`).
 - **Caveats**: single dev set, one question ~2 points; judge is same family as generator (kappa 0.66 as-saved, see `docs/judge_validation.md`); C2 costs ~28 s/query on the CPU laptop (`results/latency_retrieval.json`) versus ~0.07 s for C1, so the demo should expose rerank as a switch and default to dense for responsiveness. k=3/8 were not judged (quota/time); k=5 stays.
 - **Alternatives**: ship C1 (fast, 9 points lower on dev correctness).
+
+## T19: CI smoke snapshot refreshed
+- **What**: `data/eval/smoke_retrieved_baseline.json` regenerated from the exact-search baseline run (`20261207T154907Z_9e224ca9.json`); threshold set to 0.70 (baseline recall@5-any on the first 15 answerable dev questions is 0.80; fails if it drops more than 10 points).
+- **Why**: the previous snapshot and 0.6333 threshold came from the approximate-HNSW era. Note the CI `cached` mode only checks the stored snapshot against gold (no DB in CI); `--mode live` needs Postgres.
