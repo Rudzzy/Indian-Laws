@@ -11,7 +11,7 @@ from typing import Any, Optional
 import numpy as np
 
 from eval.dataset import load_split
-from eval.judge import evaluate_answer
+from eval.judge import citation_metrics, evaluate_answer
 from eval.metrics import mrr, ndcg_at_10, recall_at_k_all, recall_at_k_any
 from lexrag.config import CACHE_DIR, EVAL_DIR, GENERATOR_MODEL, GENERATOR_TEMPERATURE, JUDGE_MODEL, RESULTS_DIR
 from lexrag.pipeline import answer
@@ -28,8 +28,11 @@ def _mean(vals: list[float]) -> Optional[float]:
     return sum(vals) / len(vals) if vals else None
 
 
-def _config_hash(cfg: Config, retrieval_only: bool) -> str:
-    payload = json.dumps({"cfg": cfg.model_dump(), "retrieval_only": retrieval_only}, sort_keys=True)
+def _config_hash(cfg: Config, retrieval_only: bool, generate_only: bool) -> str:
+    payload = json.dumps(
+        {"cfg": cfg.model_dump(), "retrieval_only": retrieval_only, "generate_only": generate_only},
+        sort_keys=True,
+    )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:8]
 
 
@@ -58,14 +61,22 @@ def _retrieve_with_timing(question: str, cfg: Config) -> tuple[list, dict[str, f
         "retrieve": round(t_ret, 2),
         "rerank": round(t_rerank, 2),
         "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
         "total": round(t_tot, 2),
+        "total_no_throttle": round(t_tot, 2),
     }
 
 
-def _aggregate_subset(rows: list[dict[str, Any]], retrieval_only: bool) -> dict[str, Any]:
+def _aggregate_subset(
+    rows: list[dict[str, Any]],
+    retrieval_only: bool,
+    generate_only: bool,
+) -> dict[str, Any]:
     ans_rows = [r for r in rows if r["answerable"]]
     unans_rows = [r for r in rows if not r["answerable"]]
     latencies = [r["latency_ms"]["total"] for r in rows]
+    api_latencies = [r["latency_ms"].get("total_no_throttle", r["latency_ms"]["total"]) for r in rows]
     tot_tokens = [r["tokens"]["prompt"] + r["tokens"]["completion"] for r in rows]
 
     agg: dict[str, Any] = {
@@ -78,6 +89,8 @@ def _aggregate_subset(rows: list[dict[str, Any]], retrieval_only: bool) -> dict[
         "ndcg_at_10": _mean([r["retrieval_metrics"]["ndcg_at_10"] for r in ans_rows]),
         "latency_mean_ms": float(np.mean(latencies)) if latencies else 0.0,
         "latency_p95_ms": float(np.percentile(latencies, 95)) if latencies else 0.0,
+        "api_latency_mean_ms": float(np.mean(api_latencies)) if api_latencies else 0.0,
+        "api_latency_p95_ms": float(np.percentile(api_latencies, 95)) if api_latencies else 0.0,
         "total_prompt_tokens": sum(r["tokens"]["prompt"] for r in rows),
         "total_completion_tokens": sum(r["tokens"]["completion"] for r in rows),
         "tokens_per_query": _mean([float(t) for t in tot_tokens]) if rows else 0.0,
@@ -85,12 +98,6 @@ def _aggregate_subset(rows: list[dict[str, Any]], retrieval_only: bool) -> dict[
     if not retrieval_only:
         agg.update(
             {
-                "correctness": _mean(
-                    [r["judge_metrics"]["correctness"] for r in ans_rows if r["judge_metrics"].get("correctness") is not None]
-                ),
-                "faithfulness": _mean(
-                    [r["judge_metrics"]["faithfulness"] for r in rows if r["judge_metrics"].get("faithfulness") is not None]
-                ),
                 "citation_validity": _mean(
                     [r["judge_metrics"]["citation_validity"] for r in rows if r["judge_metrics"].get("citation_validity") is not None]
                 ),
@@ -106,6 +113,17 @@ def _aggregate_subset(rows: list[dict[str, Any]], retrieval_only: bool) -> dict[
                 "partial_rate": _mean(
                     [1.0 if r["answer"].get("partial") else 0.0 for r in rows]
                 ),
+            }
+        )
+    if not retrieval_only and not generate_only:
+        agg.update(
+            {
+                "correctness": _mean(
+                    [r["judge_metrics"]["correctness"] for r in ans_rows if r["judge_metrics"].get("correctness") is not None]
+                ),
+                "faithfulness": _mean(
+                    [r["judge_metrics"]["faithfulness"] for r in rows if r["judge_metrics"].get("faithfulness") is not None]
+                ),
                 "judge_errors": sum(r["judge_metrics"].get("judge_errors", 0) for r in rows),
             }
         )
@@ -116,6 +134,7 @@ def run_evaluation(
     split: str,
     cfg: Config,
     retrieval_only: bool = False,
+    generate_only: bool = False,
     output_path: Optional[Path] = None,
     resume: bool = True,
 ) -> dict[str, Any]:
@@ -124,9 +143,11 @@ def run_evaluation(
         raise PermissionError("--split test is refused unless called from eval/run_final.py")
     if split not in {"dev", "test"}:
         raise ValueError(f"Invalid split: {split}")
+    if retrieval_only and generate_only:
+        raise ValueError("Cannot set both retrieval_only and generate_only")
 
     items = load_split(EVAL_DIR / f"{split}.jsonl")
-    chash = _config_hash(cfg, retrieval_only)
+    chash = _config_hash(cfg, retrieval_only, generate_only)
     ckpt_dir = CACHE_DIR / "eval"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     ckpt_path = ckpt_dir / f"{split}_{chash}.jsonl"
@@ -141,19 +162,18 @@ def run_evaluation(
     remaining_items = [it for it in items if it.id not in completed]
     if not retrieval_only:
         rem_ans = sum(1 for it in remaining_items if it.answerable)
-        rem_unans = len(remaining_items) - rem_ans
         est_gen = len(remaining_items)
-        est_judge = rem_ans * 2
+        est_judge = 0 if generate_only else rem_ans * 2
         est_total = est_gen + est_judge
         print(
             f"[Resume] {len(completed)}/{len(items)} items already checkpointed. "
-            f"Remaining: {len(remaining_items)} items ({rem_ans} answerable, {rem_unans} unanswerable) -> "
+            f"Remaining: {len(remaining_items)} items -> "
             f"Call estimate: up to {est_gen} gen + {est_judge} judge = {est_total} max API calls (cached calls take 0).",
             flush=True,
         )
 
     calls_used_session = 0
-    mode_tag = "retrieval" if retrieval_only else "full"
+    mode_tag = "retrieval" if retrieval_only else ("gen_only" if generate_only else "full")
     with ckpt_path.open("a", encoding="utf-8") as ckpt_f:
         for idx, it in enumerate(items, 1):
             if it.id in completed:
@@ -164,6 +184,29 @@ def run_evaluation(
                 tokens = {"prompt": 0, "completion": 0}
                 ans_dict: dict[str, Any] = {}
                 judge_res: dict[str, Any] = {}
+            elif generate_only:
+                ans = answer(it.question, cfg)
+                retrieved = ans.retrieved
+                lat = ans.latency_ms
+                tokens = ans.tokens
+                c_met = citation_metrics(ans, it)
+                judge_res = {
+                    "citation_validity": c_met["citation_validity"],
+                    "citation_precision": c_met["citation_precision"],
+                    "refusal_accuracy": (1.0 if ans.refused else 0.0) if not it.answerable else None,
+                    "false_refusal_rate": (1.0 if ans.refused else 0.0) if it.answerable else None,
+                    "judge_errors": 0,
+                    "api_calls": 0,
+                }
+                if lat.get("api_generate", 0.0) > 0 and lat.get("throttle", 0.0) >= 0:
+                    # approximate live gen calls from cache miss? Tracked via llm.py logs; keep count
+                    calls_used_session += 1
+                ans_dict = {
+                    "answer": ans.answer,
+                    "refused": ans.refused,
+                    "partial": ans.partial,
+                    "citations": ans.citations,
+                }
             else:
                 ans = answer(it.question, cfg)
                 retrieved = ans.retrieved
@@ -224,9 +267,9 @@ def run_evaluation(
     for r in per_item:
         by_type_rows[r["type"]].append(r)
 
-    aggregate = _aggregate_subset(per_item, retrieval_only=retrieval_only)
+    aggregate = _aggregate_subset(per_item, retrieval_only=retrieval_only, generate_only=generate_only)
     aggregate["by_type"] = {
-        t: _aggregate_subset(rows, retrieval_only=retrieval_only)
+        t: _aggregate_subset(rows, retrieval_only=retrieval_only, generate_only=generate_only)
         for t, rows in sorted(by_type_rows.items())
     }
 
@@ -234,6 +277,7 @@ def run_evaluation(
         "timestamp_utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
         "split": split,
         "retrieval_only": retrieval_only,
+        "generate_only": generate_only,
         "config": cfg.model_dump(),
         "prompt_versions": {
             "answer": cfg.prompt_version,
@@ -264,6 +308,7 @@ if __name__ == "__main__":
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--retrieval-only", action="store_true")
+    parser.add_argument("--generate-only", action="store_true")
     parser.add_argument("--no-resume", action="store_true")
     args = parser.parse_args()
 
@@ -272,6 +317,7 @@ if __name__ == "__main__":
         split=args.split,
         cfg=cfg,
         retrieval_only=args.retrieval_only,
+        generate_only=args.generate_only,
         resume=not args.no_resume,
     )
     print("Saved:", res["output_path"])

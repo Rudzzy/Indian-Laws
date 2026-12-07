@@ -35,6 +35,7 @@ def answer(question: str, cfg: Config | None = None) -> Answer:
     gen = generate_answer(question, retrieved, cfg)
     t_gen = (time.perf_counter() - t2) * 1000.0
     t_tot = (time.perf_counter() - t0) * 1000.0
+    throttle_ms = float(gen.get("throttle_ms", 0.0))
 
     return Answer(
         question=question,
@@ -47,7 +48,10 @@ def answer(question: str, cfg: Config | None = None) -> Answer:
             "retrieve": round(t_ret, 2),
             "rerank": round(t_rerank, 2),
             "generate": round(t_gen, 2),
+            "throttle": round(throttle_ms, 2),
+            "api_generate": round(max(0.0, t_gen - throttle_ms), 2),
             "total": round(t_tot, 2),
+            "total_no_throttle": round(max(0.0, t_tot - throttle_ms), 2),
         },
         tokens={
             "prompt": gen["prompt_tokens"],

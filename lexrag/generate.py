@@ -78,4 +78,5 @@ def generate_answer(
         "citations": citations,
         "prompt_tokens": resp["prompt_tokens"],
         "completion_tokens": resp["completion_tokens"],
+        "throttle_ms": float(resp.get("throttle_ms", 0.0)),
     }

@@ -25,11 +25,12 @@ def _rpm_limit_for_model(model: str) -> int:
     return 9
 
 
-def _throttle(model: str) -> None:
-    """Sliding-window throttle over a 62-second window on live API calls."""
+def _throttle(model: str) -> float:
+    """Sliding-window throttle over a 62-second window on live API calls. Returns seconds slept."""
     limit = _rpm_limit_for_model(model)
     window = 62.0
     q = _CALL_TIMESTAMPS[model]
+    slept = 0.0
     now = time.monotonic()
     while q and now - q[0] >= window:
         q.popleft()
@@ -38,10 +39,12 @@ def _throttle(model: str) -> None:
         if sleep_s > 0:
             logger.info("Throttling %s for %.1fs to stay under %d RPM free-tier limit", model, sleep_s, limit)
             time.sleep(sleep_s)
+            slept = sleep_s
         now = time.monotonic()
         while q and now - q[0] >= window:
             q.popleft()
     q.append(time.monotonic())
+    return slept
 
 
 def _get_client() -> genai.Client:
@@ -83,7 +86,7 @@ def _call_api_raw(
     temperature: float,
     response_mime_type: Optional[str],
 ) -> dict[str, Any]:
-    _throttle(model)
+    slept_s = _throttle(model)
     client = _get_client()
     cfg = genai_types.GenerateContentConfig(
         temperature=temperature,
@@ -104,6 +107,7 @@ def _call_api_raw(
         "text": text,
         "prompt_tokens": prompt_tokens,
         "completion_tokens": completion_tokens,
+        "throttle_ms": round(slept_s * 1000.0, 2),
     }
 
 
@@ -134,6 +138,7 @@ def generate_text(
     if cache_file.exists():
         data = json.loads(cache_file.read_text(encoding="utf-8"))
         data["cache_hit"] = True
+        data["throttle_ms"] = 0.0
         logger.debug("LLM cache hit %s", key[:12])
         return data
 

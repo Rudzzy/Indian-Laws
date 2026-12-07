@@ -34,7 +34,11 @@ def _find_existing_result(cfg: Config, retrieval_only: bool) -> dict[str, Any] |
             data = json.loads(p.read_text(encoding="utf-8"))
         except Exception:
             continue
-        if data.get("retrieval_only") == retrieval_only and _cfg_key(data.get("config", {}), retrieval_only) == target_cfg:
+        if (
+            data.get("retrieval_only") == retrieval_only
+            and not data.get("generate_only", False)
+            and _cfg_key(data.get("config", {}), retrieval_only) == target_cfg
+        ):
             data["output_path"] = str(p)
             return data
     return None
@@ -56,6 +60,10 @@ def _primary_score(agg: dict[str, Any]) -> tuple[float, float, float]:
     )
 
 
+def _short_cfg(cfg: Config) -> str:
+    return f"{cfg.chunk}|hdr={int(cfg.header)}|{cfg.embed}|{cfg.retrieval}|rr={int(cfg.rerank)}|c={cfg.candidates}|k={cfg.k}"
+
+
 def run_ablations(
     ablations_path: Path = CONFIGS_DIR / "ablations.yaml",
     retrieval_only: bool = True,
@@ -72,12 +80,15 @@ def run_ablations(
 
     summary_rows: list[dict[str, Any]] = []
     chain_base = base_cfg
+    chain_base_hits = baseline_hits
 
     for exp in spec["experiments"]:
         exp_name = exp["name"]
         best_cfg = chain_base
+        best_hits = chain_base_hits
         best_score = (-1.0, -1.0, -1.0)
-        print(f"\n==================== {exp_name} ====================", flush=True)
+        chain_label = _short_cfg(chain_base)
+        print(f"\n==================== {exp_name} (chain_base={chain_label}) ====================", flush=True)
 
         for var in exp["variants"]:
             if "field" in exp:
@@ -104,8 +115,10 @@ def run_ablations(
 
             agg = res["aggregate"]
             hits = _hit_ids(res)
-            gained = sorted(hits - baseline_hits)
-            lost = sorted(baseline_hits - hits)
+            gained_base = sorted(hits - baseline_hits)
+            lost_base = sorted(baseline_hits - hits)
+            gained_chain = sorted(hits - chain_base_hits)
+            lost_chain = sorted(chain_base_hits - hits)
             sec_per_q = (agg.get("latency_mean_ms") or 0.0) / 1000.0
 
             print(
@@ -114,11 +127,15 @@ def run_ablations(
                 f"MRR={agg['mrr']:.4f} nDCG@10={agg['ndcg_at_10']:.4f} sec/q={sec_per_q:.3f}",
                 flush=True,
             )
-            print(f"    gained vs baseline ({len(gained)}): {gained} | lost ({len(lost)}): {lost}", flush=True)
+            print(
+                f"    vs chain_base: gained ({len(gained_chain)}): {gained_chain} | lost ({len(lost_chain)}): {lost_chain}",
+                flush=True,
+            )
 
             summary_rows.append(
                 {
                     "experiment": exp_name,
+                    "chain_base": chain_label,
                     "variant": var_label,
                     "chunk": cfg.chunk,
                     "header": cfg.header,
@@ -132,8 +149,10 @@ def run_ablations(
                     "mrr": round(agg["mrr"], 4),
                     "ndcg_at_10": round(agg["ndcg_at_10"], 4),
                     "sec_per_query": round(sec_per_q, 4),
-                    "gained_vs_baseline": ",".join(gained),
-                    "lost_vs_baseline": ",".join(lost),
+                    "gained_vs_chain_base": ",".join(gained_chain),
+                    "lost_vs_chain_base": ",".join(lost_chain),
+                    "gained_vs_baseline": ",".join(gained_base),
+                    "lost_vs_baseline": ",".join(lost_base),
                     "result_file": Path(res["output_path"]).name,
                 }
             )
@@ -142,8 +161,10 @@ def run_ablations(
             if sc > best_score:
                 best_score = sc
                 best_cfg = cfg
+                best_hits = hits
 
         chain_base = best_cfg
+        chain_base_hits = best_hits
         print(f"  -> Selected base for next experiment: {chain_base.model_dump()}", flush=True)
 
     out_csv = RESULTS_DIR / "ablations_summary.csv"
