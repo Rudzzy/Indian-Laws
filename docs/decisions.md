@@ -77,3 +77,15 @@
 - **What**: `pin_chain_base: true` on C_embed in `configs/ablations.yaml`; `bge_base` is reported but later experiments (D, E, E2, E3) stay on `bge-small`.
 - **Why**: Under exact search `bge_base` beats `bge-small` on recall@5 by exactly one question (0.902 vs 0.882, MRR 0.773 vs 0.744) at ~6x query latency (0.40 vs 0.06 s) and a 42-minute CPU embed, and a larger image for Docker. One question of 51 is within noise. Decided before seeing any D/E results on the bge_base chain.
 - **Alternatives**: chain on bge_base (slower, larger, no demonstrated gain); statistical tolerance rule.
+
+## D6: `.cache/eval` checkpoints are not valid across code changes (second re-run)
+- **What**: Moved `.cache/eval` aside and archived the interim results (`results/_superseded_stale_ckpt/`), then re-ran ablations and judged runs from scratch (LLM, embedding and rerank-score caches kept; they are keyed by exact input so remain valid).
+- **Why**: After the exact-search fix, `run_eval` replayed per-item checkpoints keyed only by config hash, so several "regenerated" results still contained approximate-search retrieval (e.g. hybrid+rerank/30 showed recall 0.922 in the ablation but 0.902 in the judged run; a direct re-run replayed the stale checkpoint, latency identical to the digit). The mix of old and new retrieval was the cause.
+- **Follow-up**: checkpoint key should include a code/index version; not changing the code now (out of scope), but any retrieval code change requires clearing `.cache/eval`.
+
+## R5: Pre-registered final configuration = C2
+- **What**: `configs/final.json` = section chunks / header off / bge-small / hybrid (RRF) / `bge-reranker-base` over 30 candidates / k=5 / `answer_v2`. Test is run once for two configs: `configs/baseline.json` (recursive/dense) and `configs/final.json`.
+- **Rule (fixed before any test run, from HANDOFF section 9 R5)**: highest dev correctness subject to false-refusal <= baseline's and refusal accuracy = 1.0; if within 3 points, pick the faster/simpler.
+- **Dev evidence (judged, answer_v2, judge `gemini-2.5-flash`, 51 answerable + 9 unanswerable)**: baseline corr 0.833 / FR 0.059; C1 0.824 / 0.078; **C2 0.912 / 0.039**; C3 0.814 / 0.078 (1 judge error); refusal accuracy 1.0 for all. C2 beats the next best by ~8 points (~4 of 51 questions) so the tie rule does not apply. Files: see `results/` (C1 `*_ce26845e`, C2 `*_54000f4e`, baseline `*_9e224*`, C3 `*_df621*`).
+- **Caveats**: single dev set, one question ~2 points; judge is same family as generator (kappa 0.66 as-saved, see `docs/judge_validation.md`); C2 costs ~28 s/query on the CPU laptop (`results/latency_retrieval.json`) versus ~0.07 s for C1, so the demo should expose rerank as a switch and default to dense for responsiveness. k=3/8 were not judged (quota/time); k=5 stays.
+- **Alternatives**: ship C1 (fast, 9 points lower on dev correctness).

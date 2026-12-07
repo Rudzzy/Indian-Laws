@@ -1,0 +1,50 @@
+{
+  "c1": {
+    "config": {
+      "chunk": "section",
+      "header": false,
+      "embed": "bge",
+      "retrieval": "dense",
+      "rerank": false,
+      "reranker": "bge_reranker",
+      "k": 5,
+      "candidates": 30,
+      "prompt_version": "answer_v2"
+    },
+    "n_queries": 10,
+    "mean_ms": 66.83574999915436,
+    "p95_ms": 74.77545500296401
+  },
+  "c2": {
+    "config": {
+      "chunk": "section",
+      "header": false,
+      "embed": "bge",
+      "retrieval": "hybrid",
+      "rerank": true,
+      "reranker": "bge_reranker",
+      "k": 5,
+      "candidates": 30,
+      "prompt_version": "answer_v2"
+    },
+    "n_queries": 10,
+    "mean_ms": 28574.924020000617,
+    "p95_ms": 35241.14345500566
+  },
+  "c3": {
+    "config": {
+      "chunk": "section",
+      "header": false,
+      "embed": "bge",
+      "retrieval": "hybrid",
+      "rerank": true,
+      "reranker": "minilm",
+      "k": 5,
+      "candidates": 30,
+      "prompt_version": "answer_v2"
+    },
+    "n_queries": 10,
+    "mean_ms": 4039.182129999972,
+    "p95_ms": 5110.72269000142
+  }
+}

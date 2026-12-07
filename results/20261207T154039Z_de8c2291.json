@@ -1,0 +1,3678 @@
+{
+  "timestamp_utc": "20261207T154039Z",
+  "split": "dev",
+  "retrieval_only": true,
+  "generate_only": false,
+  "config": {
+    "chunk": "section",
+    "header": false,
+    "embed": "bge",
+    "retrieval": "hybrid",
+    "rerank": true,
+    "reranker": "bge_reranker",
+    "k": 5,
+    "candidates": 30,
+    "prompt_version": "answer_v2"
+  },
+  "prompt_versions": {
+    "answer": "answer_v2",
+    "judge_faithfulness": "judge_faithfulness_v1",
+    "judge_correctness": "judge_correctness_v1"
+  },
+  "models": {
+    "generator": "gemini-2.5-flash",
+    "generator_temperature": 0.2,
+    "judge": "gemini-2.5-flash",
+    "embed": "bge"
+  },
+  "aggregate": {
+    "n_total": 60,
+    "n_answerable": 51,
+    "n_unanswerable": 9,
+    "recall_at_k_any": 0.9019607843137255,
+    "recall_at_k_all": 0.8594771241830066,
+    "mrr": 0.7669934640522876,
+    "ndcg_at_10": 0.7666708936112719,
+    "latency_mean_ms": 81.16149999999999,
+    "latency_p95_ms": 89.023,
+    "api_latency_mean_ms": 81.16149999999999,
+    "api_latency_p95_ms": 89.023,
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "tokens_per_query": 0.0,
+    "by_type": {
+      "cross_act": {
+        "n_total": 5,
+        "n_answerable": 5,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 0.8,
+        "recall_at_k_all": 0.5666666666666667,
+        "mrr": 0.7,
+        "ndcg_at_10": 0.5454083985510495,
+        "latency_mean_ms": 78.65200000000002,
+        "latency_p95_ms": 83.208,
+        "api_latency_mean_ms": 78.65200000000002,
+        "api_latency_p95_ms": 83.208,
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "tokens_per_query": 0.0
+      },
+      "definition": {
+        "n_total": 8,
+        "n_answerable": 8,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 0.875,
+        "recall_at_k_all": 0.875,
+        "mrr": 0.7291666666666666,
+        "ndcg_at_10": 0.7663662191964322,
+        "latency_mean_ms": 79.12375,
+        "latency_p95_ms": 88.0505,
+        "api_latency_mean_ms": 79.12375,
+        "api_latency_p95_ms": 88.0505,
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "tokens_per_query": 0.0
+      },
+      "lookup": {
+        "n_total": 19,
+        "n_answerable": 19,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.7780701754385965,
+        "ndcg_at_10": 0.8337499147154613,
+        "latency_mean_ms": 81.43631578947368,
+        "latency_p95_ms": 92.21499999999999,
+        "api_latency_mean_ms": 81.43631578947368,
+        "api_latency_p95_ms": 92.21499999999999,
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "tokens_per_query": 0.0
+      },
+      "multi_section": {
+        "n_total": 9,
+        "n_answerable": 9,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.8888888888888888,
+        "mrr": 0.9444444444444444,
+        "ndcg_at_10": 0.8633406327425491,
+        "latency_mean_ms": 83.26222222222222,
+        "latency_p95_ms": 88.566,
+        "api_latency_mean_ms": 83.26222222222222,
+        "api_latency_p95_ms": 88.566,
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "tokens_per_query": 0.0
+      },
+      "paraphrased": {
+        "n_total": 3,
+        "n_answerable": 3,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 0.6666666666666666,
+        "recall_at_k_all": 0.6666666666666666,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.5436432511904858,
+        "latency_mean_ms": 80.53333333333333,
+        "latency_p95_ms": 83.843,
+        "api_latency_mean_ms": 80.53333333333333,
+        "api_latency_p95_ms": 83.843,
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "tokens_per_query": 0.0
+      },
+      "procedural": {
+        "n_total": 7,
+        "n_answerable": 7,
+        "n_unanswerable": 0,
+        "recall_at_k_any": 0.7142857142857143,
+        "recall_at_k_all": 0.7142857142857143,
+        "mrr": 0.7142857142857143,
+        "ndcg_at_10": 0.7142857142857143,
+        "latency_mean_ms": 81.06428571428572,
+        "latency_p95_ms": 86.91399999999999,
+        "api_latency_mean_ms": 81.06428571428572,
+        "api_latency_p95_ms": 86.91399999999999,
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "tokens_per_query": 0.0
+      },
+      "unanswerable": {
+        "n_total": 9,
+        "n_answerable": 0,
+        "n_unanswerable": 9,
+        "recall_at_k_any": null,
+        "recall_at_k_all": null,
+        "mrr": null,
+        "ndcg_at_10": null,
+        "latency_mean_ms": 81.97111111111111,
+        "latency_p95_ms": 87.28,
+        "api_latency_mean_ms": 81.97111111111111,
+        "api_latency_p95_ms": 87.28,
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "tokens_per_query": 0.0
+      }
+    }
+  },
+  "per_item": [
+    {
+      "id": "dev_001",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "3"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "3",
+          "score": 0.15069977939128876
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "335",
+          "score": 0.10615521669387817
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "137",
+          "score": 0.0902087613940239
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "81",
+          "score": 0.04779380187392235
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "29",
+          "score": 0.03375135362148285
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 83.99,
+        "rerank": 6.99,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 90.98,
+        "total_no_throttle": 90.98
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_002",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "2"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "13",
+          "score": 0.7549092173576355
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "2",
+          "score": 0.6334153413772583
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "10",
+          "score": 0.03965051472187042
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "15",
+          "score": 0.030637670308351517
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "9",
+          "score": 0.012944687157869339
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309297535714575
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 72.77,
+        "rerank": 5.84,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 78.61,
+        "total_no_throttle": 78.61
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_003",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "2"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "2",
+          "score": 0.998895525932312
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "2",
+          "score": 0.9185161590576172
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "2",
+          "score": 0.26024508476257324
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "30",
+          "score": 0.18331553041934967
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "37",
+          "score": 0.08086477220058441
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 73.77,
+        "rerank": 6.41,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 80.18,
+        "total_no_throttle": 80.18
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_004",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2",
+          "score": 0.9131007194519043
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "4",
+          "score": 0.08099312335252762
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "305",
+          "score": 0.0021284371614456177
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2",
+          "score": 0.0014168909983709455
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2",
+          "score": 0.0013730713399127126
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 76.21,
+        "rerank": 6.41,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 82.61,
+        "total_no_throttle": 82.61
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_005",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "15"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "15",
+          "score": 0.9550549983978271
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "18",
+          "score": 0.37854161858558655
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "17",
+          "score": 0.1850973665714264
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "16",
+          "score": 0.1670229583978653
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "19",
+          "score": 0.13176293671131134
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 70.01,
+        "rerank": 6.11,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 76.12,
+        "total_no_throttle": 76.12
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_006",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "172"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "172",
+          "score": 0.7241595387458801
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "179",
+          "score": 0.13720187544822693
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "178",
+          "score": 0.042574815452098846
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "178A",
+          "score": 0.040228404104709625
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "177",
+          "score": 0.03532228246331215
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 68.91,
+        "rerank": 1.82,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 70.73,
+        "total_no_throttle": 70.73
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_007",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "3"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "1",
+          "score": 0.8619170188903809
+        },
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "2",
+          "score": 0.5721499919891357
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "3",
+          "score": 0.37405991554260254
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "3",
+          "score": 0.32961151003837585
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "2",
+          "score": 0.19489645957946777
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_10": 0.5
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 71.09,
+        "rerank": 6.34,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 77.43,
+        "total_no_throttle": 77.43
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_008",
+      "type": "definition",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "2"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "66",
+          "score": 0.7993913292884827
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "323",
+          "score": 0.3978431522846222
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "320",
+          "score": 0.34308910369873047
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "316",
+          "score": 0.2737353444099426
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "321",
+          "score": 0.26285994052886963
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 0.0,
+        "recall_at_k_all": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 70.59,
+        "rerank": 5.73,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 76.33,
+        "total_no_throttle": 76.33
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_009",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "36"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "36",
+          "score": 0.9921899437904358
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "7",
+          "score": 0.1336015909910202
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "215",
+          "score": 0.12444112449884415
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "9",
+          "score": 0.12167836725711823
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "35",
+          "score": 0.05714137479662895
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 81.35,
+        "rerank": 6.52,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 87.88,
+        "total_no_throttle": 87.88
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_010",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "70"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "70",
+          "score": 0.9680573344230652
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "96",
+          "score": 0.8454602956771851
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "80",
+          "score": 0.8138883709907532
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "72",
+          "score": 0.7646478414535522
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "66",
+          "score": 0.6665467619895935
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 73.73,
+        "rerank": 6.39,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 80.13,
+        "total_no_throttle": 80.13
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_011",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "61"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "81",
+          "score": 0.16207332909107208
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "60",
+          "score": 0.0463329516351223
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "24",
+          "score": 0.027082189917564392
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "59",
+          "score": 0.021039016544818878
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "63",
+          "score": 0.01761392503976822
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 0.0,
+        "recall_at_k_all": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 74.7,
+        "rerank": 1.5,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 76.19,
+        "total_no_throttle": 76.19
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_012",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "29"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "29",
+          "score": 0.7418693900108337
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "12",
+          "score": 0.5162168145179749
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "273",
+          "score": 0.15155154466629028
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "57",
+          "score": 0.042309392243623734
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "163",
+          "score": 0.04188155010342598
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 69.21,
+        "rerank": 6.33,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 75.54,
+        "total_no_throttle": 75.54
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_013",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "13"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "43A",
+          "score": 0.3358195722103119
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "6",
+          "score": 0.2741895318031311
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "5",
+          "score": 0.2739008367061615
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "2",
+          "score": 0.23082029819488525
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "27",
+          "score": 0.18176127970218658
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 0.0,
+        "recall_at_k_all": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 75.04,
+        "rerank": 5.88,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 80.92,
+        "total_no_throttle": 80.92
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_014",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "416"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "416",
+          "score": 0.999477207660675
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "420",
+          "score": 0.9389181137084961
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "415",
+          "score": 0.9065432548522949
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "252",
+          "score": 0.8815755248069763
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "273",
+          "score": 0.8505437970161438
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 78.08,
+        "rerank": 6.58,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 84.66,
+        "total_no_throttle": 84.66
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_015",
+      "type": "procedural",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "162"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "162",
+          "score": 0.6596008539199829
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "163",
+          "score": 0.048665761947631836
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "347",
+          "score": 0.030778978019952774
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "283",
+          "score": 0.008831650950014591
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "151",
+          "score": 0.0063980137929320335
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 76.0,
+        "rerank": 6.14,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 82.13,
+        "total_no_throttle": 82.13
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_016",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "84"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "84",
+          "score": 0.8224506974220276
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "90",
+          "score": 0.6504647731781006
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "35",
+          "score": 0.5283569693565369
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "30",
+          "score": 0.07965528964996338
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "35",
+          "score": 0.06441289931535721
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 75.01,
+        "rerank": 5.79,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 80.8,
+        "total_no_throttle": 80.8
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_017",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "242"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "242",
+          "score": 0.769435703754425
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "319",
+          "score": 0.5981951355934143
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "232",
+          "score": 0.19046112895011902
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "71",
+          "score": 0.14912749826908112
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "246",
+          "score": 0.14541326463222504
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 73.7,
+        "rerank": 6.71,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 80.41,
+        "total_no_throttle": 80.41
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_018",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "20"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "38",
+          "score": 0.9947627186775208
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "20",
+          "score": 0.7962250113487244
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "19",
+          "score": 0.16703468561172485
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "1",
+          "score": 0.07763626426458359
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "39",
+          "score": 0.059816762804985046
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309297535714575
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 78.71,
+        "rerank": 6.51,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 85.21,
+        "total_no_throttle": 85.21
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_019",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "83"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "83",
+          "score": 0.9713773727416992
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "82",
+          "score": 0.12333738803863525
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "2",
+          "score": 0.10564996302127838
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "66",
+          "score": 0.053235266357660294
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "80",
+          "score": 0.047755807638168335
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 77.89,
+        "rerank": 6.38,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 84.27,
+        "total_no_throttle": 84.27
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_020",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "18"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "84C",
+          "score": 0.9055802226066589
+        },
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "14",
+          "score": 0.8465412855148315
+        },
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "12",
+          "score": 0.8065946698188782
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "95",
+          "score": 0.8043206334114075
+        },
+        {
+          "doc_id": "pocso_2012",
+          "section_no": "18",
+          "score": 0.7875644564628601
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.2,
+        "ndcg_at_10": 0.38685280723454163
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 76.85,
+        "rerank": 6.23,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 83.09,
+        "total_no_throttle": 83.09
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_021",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "44"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "44",
+          "score": 0.9595388174057007
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "30",
+          "score": 0.8182170391082764
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "46",
+          "score": 0.7614684104919434
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "43",
+          "score": 0.6369178295135498
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "102",
+          "score": 0.4136544167995453
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 77.65,
+        "rerank": 6.37,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 84.02,
+        "total_no_throttle": 84.02
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_022",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "134"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "128",
+          "score": 0.996799111366272
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "134",
+          "score": 0.9955744743347168
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "127",
+          "score": 0.9453844428062439
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "129",
+          "score": 0.6921159029006958
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "142",
+          "score": 0.5770077705383301
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309297535714575
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 78.13,
+        "rerank": 1.59,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 79.71,
+        "total_no_throttle": 79.71
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_023",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rti_2005",
+          "section_no": "22"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "40",
+          "score": 0.989914059638977
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "2",
+          "score": 0.807618260383606
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "22",
+          "score": 0.6405559778213501
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "8",
+          "score": 0.45526814460754395
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "1",
+          "score": 0.35888218879699707
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_10": 0.5
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 69.91,
+        "rerank": 2.28,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 72.2,
+        "total_no_throttle": 72.2
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_024",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "42"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "42",
+          "score": 0.9989556074142456
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "45",
+          "score": 0.9928070306777954
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "40",
+          "score": 0.9482085704803467
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "44",
+          "score": 0.9466111063957214
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "43",
+          "score": 0.9406937956809998
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 72.3,
+        "rerank": 5.84,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 78.14,
+        "total_no_throttle": 78.14
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_025",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "22"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "22",
+          "score": 0.9994862079620361
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "273",
+          "score": 0.029310235753655434
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "369",
+          "score": 0.028448689728975296
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "2",
+          "score": 0.026962129399180412
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "396",
+          "score": 0.021575026214122772
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 80.53,
+        "rerank": 6.16,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 86.69,
+        "total_no_throttle": 86.69
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_026",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "69"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "69",
+          "score": 0.9987679123878479
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "68",
+          "score": 0.9147955179214478
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "81",
+          "score": 0.7844759225845337
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "98",
+          "score": 0.6640698909759521
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "63",
+          "score": 0.3493112027645111
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 84.56,
+        "rerank": 7.46,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 92.02,
+        "total_no_throttle": 92.02
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_027",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "79"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "79",
+          "score": 0.9965853691101074
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "134",
+          "score": 0.5372056365013123
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "117",
+          "score": 0.06409714370965958
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "80",
+          "score": 0.024060022085905075
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "4",
+          "score": 0.023914003744721413
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 70.49,
+        "rerank": 6.77,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 77.27,
+        "total_no_throttle": 77.27
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_028",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "347"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "347",
+          "score": 0.9721288681030273
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "525",
+          "score": 0.06045250967144966
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "176",
+          "score": 0.05703679099678993
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "491",
+          "score": 0.01969902589917183
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "182",
+          "score": 0.01688970811665058
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 70.8,
+        "rerank": 1.33,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 72.13,
+        "total_no_throttle": 72.13
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_029",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "13"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "95",
+          "score": 0.7127125263214111
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "13",
+          "score": 0.5503657460212708
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "73",
+          "score": 0.08979805558919907
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "11",
+          "score": 0.029166826978325844
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "133",
+          "score": 0.019906602799892426
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309297535714575
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 67.83,
+        "rerank": 4.49,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 72.33,
+        "total_no_throttle": 72.33
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_030",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "28"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "28",
+          "score": 0.9964560866355896
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "27",
+          "score": 0.7562733292579651
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "28",
+          "score": 0.644866943359375
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "15",
+          "score": 0.6158022880554199
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "38",
+          "score": 0.24496245384216309
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 75.41,
+        "rerank": 6.16,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 81.56,
+        "total_no_throttle": 81.56
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_031",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rti_2005",
+          "section_no": "8"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rti_2005",
+          "section_no": "8",
+          "score": 0.1078341156244278
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "8",
+          "score": 0.07852771133184433
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "13",
+          "score": 0.009972204454243183
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "11",
+          "score": 0.006923104170709848
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "10",
+          "score": 0.006823996547609568
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 86.84,
+        "rerank": 7.13,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 93.97,
+        "total_no_throttle": 93.97
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_032",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "78"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "69",
+          "score": 0.9913138747215271
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "28",
+          "score": 0.9160731434822083
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "176",
+          "score": 0.7529297471046448
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "78",
+          "score": 0.6558698415756226
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "204",
+          "score": 0.2716465890407562
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.25,
+        "ndcg_at_10": 0.43067655807339306
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 69.4,
+        "rerank": 6.18,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 75.58,
+        "total_no_throttle": 75.58
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_033",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "26"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rte_2009",
+          "section_no": "25",
+          "score": 0.20895889401435852
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "26",
+          "score": 0.00523395324125886
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "38",
+          "score": 0.0025466440711170435
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "8",
+          "score": 0.000703876547049731
+        },
+        {
+          "doc_id": "rte_2009",
+          "section_no": "9",
+          "score": 0.0004742601013276726
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309297535714575
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 76.51,
+        "rerank": 5.96,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 82.47,
+        "total_no_throttle": 82.47
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_034",
+      "type": "lookup",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "205"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "205",
+          "score": 0.9956992864608765
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "203",
+          "score": 0.954684317111969
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "203",
+          "score": 0.8078093528747559
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "204",
+          "score": 0.43710699677467346
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "185",
+          "score": 0.3523397743701935
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 78.97,
+        "rerank": 6.45,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 85.42,
+        "total_no_throttle": 85.42
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_035",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "324"
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "325"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "325",
+          "score": 0.5781881213188171
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "319",
+          "score": 0.30308976769447327
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "321",
+          "score": 0.0747319683432579
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "322",
+          "score": 0.05689516291022301
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "324",
+          "score": 0.056094083935022354
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8503449055347546
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 76.91,
+        "rerank": 1.49,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 78.4,
+        "total_no_throttle": 78.4
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_036",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "35"
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "37"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "37",
+          "score": 0.9789770841598511
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "35",
+          "score": 0.8838091492652893
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "36",
+          "score": 0.7637485861778259
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "38",
+          "score": 0.7588738203048706
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "34",
+          "score": 0.6874064803123474
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 80.12,
+        "rerank": 6.35,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 86.47,
+        "total_no_throttle": 86.47
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_037",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "21"
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "22"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "22",
+          "score": 0.9978577494621277
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "21",
+          "score": 0.9150024652481079
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "20",
+          "score": 0.30848461389541626
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "95",
+          "score": 0.13361474871635437
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "17",
+          "score": 0.08649862557649612
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 73.7,
+        "rerank": 6.38,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 80.08,
+        "total_no_throttle": 80.08
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_038",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "47"
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "48"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "48",
+          "score": 0.9063479900360107
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "47",
+          "score": 0.8689598441123962
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "160",
+          "score": 0.12561427056789398
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "49",
+          "score": 0.12192610651254654
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "84B",
+          "score": 0.11461178213357925
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 81.59,
+        "rerank": 6.66,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 88.26,
+        "total_no_throttle": 88.26
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_039",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "37"
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "38"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "ni_1881",
+          "section_no": "37",
+          "score": 0.9362732172012329
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "128",
+          "score": 0.9073924422264099
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "28",
+          "score": 0.9060570597648621
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "29",
+          "score": 0.8833169937133789
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "8",
+          "score": 0.6538836359977722
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.6131471927654584
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 74.53,
+        "rerank": 5.56,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 80.09,
+        "total_no_throttle": 80.09
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_040",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "43"
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "44"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "44",
+          "score": 0.991193950176239
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "64",
+          "score": 0.9900515675544739
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "43",
+          "score": 0.9629690051078796
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "51",
+          "score": 0.9471647143363953
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "39",
+          "score": 0.3487849831581116
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9197207891481876
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 78.73,
+        "rerank": 6.73,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 85.46,
+        "total_no_throttle": 85.46
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_041",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "229"
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "230"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "232",
+          "score": 0.853126585483551
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "230",
+          "score": 0.8470811247825623
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "71",
+          "score": 0.3314264714717865
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "231",
+          "score": 0.18918195366859436
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "246",
+          "score": 0.17243805527687073
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.5,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.38685280723454163
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 76.97,
+        "rerank": 6.81,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 83.78,
+        "total_no_throttle": 83.78
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_042",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "9"
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "10"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "10",
+          "score": 0.5830604434013367
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "9",
+          "score": 0.4071316421031952
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "2",
+          "score": 0.05388990044593811
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "19",
+          "score": 0.012879153713583946
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "3",
+          "score": 0.012354280799627304
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 76.46,
+        "rerank": 1.59,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 78.05,
+        "total_no_throttle": 78.05
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_043",
+      "type": "multi_section",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "70A"
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "70B"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "70A",
+          "score": 0.9878252148628235
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "70B",
+          "score": 0.874888002872467
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "70",
+          "score": 0.16718076169490814
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "66F",
+          "score": 0.10042102634906769
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "65",
+          "score": 0.004217559937387705
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 82.15,
+        "rerank": 6.62,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 88.77,
+        "total_no_throttle": 88.77
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_044",
+      "type": "cross_act",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "it_2000",
+          "section_no": "3A"
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "61"
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "66"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "241",
+          "score": 0.8377068042755127
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "86",
+          "score": 0.8187528252601624
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "85",
+          "score": 0.8100561499595642
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "41",
+          "score": 0.7239626049995422
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "93",
+          "score": 0.6736101508140564
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 0.0,
+        "recall_at_k_all": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 72.78,
+        "rerank": 1.55,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 74.33,
+        "total_no_throttle": 74.33
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_045",
+      "type": "cross_act",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "74"
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "2"
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "49"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "2",
+          "score": 0.5717307925224304
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "74",
+          "score": 0.15039843320846558
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "73",
+          "score": 0.055244263261556625
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "72A",
+          "score": 0.01730256713926792
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "178",
+          "score": 0.010780335403978825
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7653606369886217
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 75.71,
+        "rerank": 1.82,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 77.53,
+        "total_no_throttle": 77.53
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_046",
+      "type": "cross_act",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "30"
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "57"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "57",
+          "score": 0.5006886720657349
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "55",
+          "score": 0.48174354434013367
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "44",
+          "score": 0.42696765065193176
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2",
+          "score": 0.37082332372665405
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "30",
+          "score": 0.36817866563796997
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8503449055347546
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 69.73,
+        "rerank": 6.4,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 76.13,
+        "total_no_throttle": 76.13
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_047",
+      "type": "cross_act",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "3"
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "12"
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "85"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "80",
+          "score": 0.9211620092391968
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "85",
+          "score": 0.8948201537132263
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "118",
+          "score": 0.25595715641975403
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "3",
+          "score": 0.19671539962291718
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "2",
+          "score": 0.06577164679765701
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.6666666666666666,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.49818925746641285
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 77.77,
+        "rerank": 5.82,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 83.59,
+        "total_no_throttle": 83.59
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_048",
+      "type": "cross_act",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "bns_2023",
+          "section_no": "2"
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "2"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "2",
+          "score": 0.7608416676521301
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "61",
+          "score": 0.6156713366508484
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "241",
+          "score": 0.3310559093952179
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "72",
+          "score": 0.2565899193286896
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "340",
+          "score": 0.1960737109184265
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.6131471927654584
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 75.59,
+        "rerank": 6.09,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 81.68,
+        "total_no_throttle": 81.68
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_049",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "44",
+          "score": 0.005270295776426792
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "116",
+          "score": 0.0051573035307228565
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "26",
+          "score": 0.0027297011110931635
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "82",
+          "score": 0.002651417162269354
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "83",
+          "score": 0.0018131756223738194
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 78.21,
+        "rerank": 5.99,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 84.2,
+        "total_no_throttle": 84.2
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_050",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "19",
+          "score": 0.017295224592089653
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "95",
+          "score": 0.008562717586755753
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "335",
+          "score": 0.0073705860413610935
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "303",
+          "score": 0.0031028813682496548
+        },
+        {
+          "doc_id": "bns_2023",
+          "section_no": "315",
+          "score": 0.002956588286906481
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 73.52,
+        "rerank": 6.08,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 79.6,
+        "total_no_throttle": 79.6
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_051",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2",
+          "score": 0.994417667388916
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "17",
+          "score": 0.9683833122253418
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "51",
+          "score": 0.772913932800293
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "4",
+          "score": 0.3530915081501007
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "50",
+          "score": 0.3491698205471039
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 82.39,
+        "rerank": 6.54,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 88.92,
+        "total_no_throttle": 88.92
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_052",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "contract_1872",
+          "section_no": "73",
+          "score": 0.031902167946100235
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "95",
+          "score": 0.0160576980561018
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "11",
+          "score": 0.012158629484474659
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "2",
+          "score": 0.004636229015886784
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "19",
+          "score": 0.002822018228471279
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 71.64,
+        "rerank": 6.57,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 78.21,
+        "total_no_throttle": 78.21
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_053",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "40",
+          "score": 0.114259272813797
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "2",
+          "score": 0.09873738139867783
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "1",
+          "score": 0.008907606825232506
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "17",
+          "score": 0.00787709467113018
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "27",
+          "score": 0.003623692551627755
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 76.42,
+        "rerank": 6.46,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 82.89,
+        "total_no_throttle": 82.89
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_054",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "2",
+          "score": 0.8765804171562195
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "2",
+          "score": 0.36676010489463806
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "4",
+          "score": 0.050196707248687744
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "11",
+          "score": 0.04932591691613197
+        },
+        {
+          "doc_id": "dpdp_2023",
+          "section_no": "8",
+          "score": 0.044620439410209656
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 76.91,
+        "rerank": 6.24,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 83.15,
+        "total_no_throttle": 83.15
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_055",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "rti_2005",
+          "section_no": "9",
+          "score": 0.02363279089331627
+        },
+        {
+          "doc_id": "rti_2005",
+          "section_no": "2",
+          "score": 0.0038962175603955984
+        },
+        {
+          "doc_id": "it_2000",
+          "section_no": "67A",
+          "score": 0.0022550849243998528
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "32",
+          "score": 0.0021164817735552788
+        },
+        {
+          "doc_id": "consumer_2019",
+          "section_no": "2",
+          "score": 0.0021116009447723627
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 77.85,
+        "rerank": 6.97,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 84.82,
+        "total_no_throttle": 84.82
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_056",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "504",
+          "score": 0.3093709349632263
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "19",
+          "score": 0.03323560953140259
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "11",
+          "score": 0.029623813927173615
+        },
+        {
+          "doc_id": "contract_1872",
+          "section_no": "73",
+          "score": 0.02498502843081951
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "102",
+          "score": 0.00604561110958457
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 76.06,
+        "rerank": 1.43,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 77.49,
+        "total_no_throttle": 77.49
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_057",
+      "type": "unanswerable",
+      "answerable": false,
+      "gold_sections": [],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "56",
+          "score": 0.0032422197982668877
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "339",
+          "score": 0.0017214604886248708
+        },
+        {
+          "doc_id": "bsa_2023",
+          "section_no": "153",
+          "score": 0.0012015318498015404
+        },
+        {
+          "doc_id": "bnss_2023",
+          "section_no": "257",
+          "score": 0.0011710012331604958
+        },
+        {
+          "doc_id": "ni_1881",
+          "section_no": "130",
+          "score": 0.0008406902197748423
+        }
+      ],
+      "retrieval_metrics": {},
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 71.74,
+        "rerank": 6.72,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 78.46,
+        "total_no_throttle": 78.46
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_058",
+      "type": "paraphrased",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "29"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "19",
+          "score": 0.7746486067771912
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "29",
+          "score": 0.5370330810546875
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "22",
+          "score": 0.43714791536331177
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "18",
+          "score": 0.4203808903694153
+        },
+        {
+          "doc_id": "pwdva_2005",
+          "section_no": "23",
+          "score": 0.24327117204666138
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309297535714575
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 77.3,
+        "rerank": 6.98,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 84.28,
+        "total_no_throttle": 84.28
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_059",
+      "type": "paraphrased",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "13"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "rera_2016",
+          "section_no": "4",
+          "score": 0.004058256279677153
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "11",
+          "score": 0.0028052853886038065
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "19",
+          "score": 0.002166005317121744
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "9",
+          "score": 0.0016776329139247537
+        },
+        {
+          "doc_id": "rera_2016",
+          "section_no": "18",
+          "score": 0.0015242892550304532
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 0.0,
+        "recall_at_k_all": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 72.03,
+        "rerank": 7.87,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 79.91,
+        "total_no_throttle": 79.91
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    {
+      "id": "dev_060",
+      "type": "paraphrased",
+      "answerable": true,
+      "gold_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "205"
+        }
+      ],
+      "retrieved_sections": [
+        {
+          "doc_id": "mv_1988",
+          "section_no": "205",
+          "score": 0.7009660005569458
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "203",
+          "score": 0.09315390884876251
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "185",
+          "score": 0.06544851511716843
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "204",
+          "score": 0.025195728987455368
+        },
+        {
+          "doc_id": "mv_1988",
+          "section_no": "203",
+          "score": 0.018290571868419647
+        }
+      ],
+      "retrieval_metrics": {
+        "recall_at_k_any": 1.0,
+        "recall_at_k_all": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0
+      },
+      "answer": {},
+      "judge_metrics": {},
+      "latency_ms": {
+        "retrieve": 70.68,
+        "rerank": 6.73,
+        "generate": 0.0,
+        "throttle": 0.0,
+        "api_generate": 0.0,
+        "total": 77.41,
+        "total_no_throttle": 77.41
+      },
+      "tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    }
+  ]
+}

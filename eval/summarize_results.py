@@ -19,7 +19,7 @@ def main(files: list[str]) -> None:
         print(f.split("\\")[-1].split("/")[-1], d["split"],
               {k: c.get(k) for k in ("chunk", "retrieval", "rerank", "reranker", "k", "candidates")})
         print("  ", {k: (round(ov[k], 3) if isinstance(ov.get(k), float) else ov.get(k)) for k in KEYS})
-        print("   refusal_accuracy(unanswerable):", un.get("refusal_accuracy"))
+        print("   refusal_accuracy(unanswerable):", ov.get("refusal_accuracy"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,11 @@
+{
+  "chunk": "section",
+  "header": false,
+  "embed": "bge",
+  "retrieval": "hybrid",
+  "rerank": true,
+  "reranker": "bge_reranker",
+  "k": 5,
+  "candidates": 30,
+  "prompt_version": "answer_v2"
+}
