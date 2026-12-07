@@ -16,6 +16,7 @@ from eval.metrics import mrr, ndcg_at_10, recall_at_k_all, recall_at_k_any
 from lexrag.config import CACHE_DIR, EVAL_DIR, GENERATOR_MODEL, GENERATOR_TEMPERATURE, JUDGE_MODEL, RESULTS_DIR
 from lexrag.pipeline import answer
 from lexrag.retrieve import bm25_search, dense_search, hybrid_search, rerank
+from lexrag.retrieve.rerank import reranker_model_name
 from lexrag.types import Config
 
 logger = logging.getLogger(__name__)
@@ -29,8 +30,11 @@ def _mean(vals: list[float]) -> Optional[float]:
 
 
 def _config_hash(cfg: Config, retrieval_only: bool, generate_only: bool) -> str:
+    cfg_d = cfg.model_dump()
+    if cfg_d.get("reranker") == "bge_reranker":
+        cfg_d.pop("reranker", None)
     payload = json.dumps(
-        {"cfg": cfg.model_dump(), "retrieval_only": retrieval_only, "generate_only": generate_only},
+        {"cfg": cfg_d, "retrieval_only": retrieval_only, "generate_only": generate_only},
         sort_keys=True,
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:8]
@@ -51,7 +55,7 @@ def _retrieve_with_timing(question: str, cfg: Config) -> tuple[list, dict[str, f
 
     t1 = time.perf_counter()
     if cfg.rerank:
-        retrieved = rerank(question, cands, top=cfg.k)
+        retrieved = rerank(question, cands, top=cfg.k, model_name=reranker_model_name(cfg.reranker))
         t_rerank = (time.perf_counter() - t1) * 1000.0
     else:
         retrieved = cands[: cfg.k]

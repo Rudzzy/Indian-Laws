@@ -3,7 +3,7 @@ import logging
 
 from sqlalchemy import text
 
-from lexrag.db import get_engine
+from lexrag.db import embed_table_for, get_engine
 from lexrag.embed import embed_texts
 from lexrag.types import Config, Retrieved
 
@@ -16,7 +16,7 @@ def dense_search(q: str, cfg: Config, n: int) -> list[Retrieved]:
         return []
     q_vec = embed_texts([q], model=cfg.embed, is_query=True)[0]
     vec_str = json.dumps(q_vec.tolist())
-    table = "emb_bge" if cfg.embed == "bge" else "emb_gemini"
+    table = embed_table_for(cfg.embed)
 
     sql = text(
         f"""

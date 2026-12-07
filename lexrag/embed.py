@@ -11,6 +11,8 @@ from sentence_transformers import SentenceTransformer
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
 from lexrag.config import (
+    BGE_BASE_EMBED_DIM,
+    BGE_BASE_EMBED_MODEL,
     BGE_EMBED_DIM,
     BGE_EMBED_MODEL,
     BGE_QUERY_PREFIX,
@@ -24,10 +26,10 @@ from lexrag.types import EmbedModel
 logger = logging.getLogger(__name__)
 
 
-@lru_cache(maxsize=1)
-def _get_bge_model() -> SentenceTransformer:
-    logger.info("Loading local embedding model %s", BGE_EMBED_MODEL)
-    return SentenceTransformer(BGE_EMBED_MODEL)
+@lru_cache(maxsize=2)
+def _get_bge_model(model_name: str = BGE_EMBED_MODEL) -> SentenceTransformer:
+    logger.info("Loading local embedding model %s", model_name)
+    return SentenceTransformer(model_name)
 
 
 def _l2_normalize(arr: np.ndarray) -> np.ndarray:
@@ -81,8 +83,8 @@ def embed_texts(
     is_query: bool,
     batch_size: int = 64,
 ) -> np.ndarray:
-    """Embed texts using 'bge' or 'gemini', with SHA256 disk caching and L2 normalization."""
-    dim = BGE_EMBED_DIM if model == "bge" else GEMINI_EMBED_DIM
+    """Embed texts using 'bge', 'bge_base', or 'gemini', with SHA256 disk caching and L2 normalization."""
+    dim = {"bge": BGE_EMBED_DIM, "bge_base": BGE_BASE_EMBED_DIM, "gemini": GEMINI_EMBED_DIM}[model]
     if not texts:
         return np.zeros((0, dim), dtype=np.float32)
 
@@ -100,8 +102,9 @@ def embed_texts(
 
     if missing_indices:
         missing_texts = [texts[i] for i in missing_indices]
-        if model == "bge":
-            st = _get_bge_model()
+        if model in {"bge", "bge_base"}:
+            st_name = BGE_EMBED_MODEL if model == "bge" else BGE_BASE_EMBED_MODEL
+            st = _get_bge_model(st_name)
             inputs = [f"{BGE_QUERY_PREFIX}{t}" for t in missing_texts] if is_query else missing_texts
             computed = st.encode(
                 inputs,

@@ -24,8 +24,11 @@ CACHE_DIR = Path(os.getenv("CACHE_DIR", ".cache"))
 # Local models
 BGE_EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 BGE_EMBED_DIM = 384
+BGE_BASE_EMBED_MODEL = "BAAI/bge-base-en-v1.5"
+BGE_BASE_EMBED_DIM = 768
 BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 RERANKER_MODEL = "BAAI/bge-reranker-base"
+MINILM_RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 # Gemini models (populated per D1, D2, D3 when used)
 GEMINI_EMBED_MODEL = "gemini-embedding-001"

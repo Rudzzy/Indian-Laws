@@ -6,7 +6,7 @@ from pathlib import Path
 from sqlalchemy import text
 
 from lexrag.config import PROCESSED_DIR
-from lexrag.db import get_engine, init_db
+from lexrag.db import embed_table_for, get_engine, init_db
 from lexrag.embed import embed_texts
 from lexrag.ingest.chunk import chunk_sections
 from lexrag.types import Chunk, ChunkStrategy, EmbedModel, Section
@@ -85,7 +85,7 @@ def _build_index_with_stats(
     chunks = chunk_sections(sections, strategy)
     db_chunks = _upsert_chunks(chunks)
 
-    table = "emb_bge" if model == "bge" else "emb_gemini"
+    table = embed_table_for(model)
     engine = get_engine()
 
     with engine.connect() as conn:
@@ -137,7 +137,7 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
     parser = argparse.ArgumentParser(description="Build vector index in PostgreSQL")
     parser.add_argument("--strategy", choices=["fixed", "recursive", "section"], default="recursive")
-    parser.add_argument("--model", choices=["bge", "gemini"], default="bge")
+    parser.add_argument("--model", choices=["bge", "bge_base", "gemini"], default="bge")
     parser.add_argument("--header", choices=["on", "off"], default="off")
     args = parser.parse_args()
 

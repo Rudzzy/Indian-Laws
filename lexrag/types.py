@@ -2,8 +2,9 @@ from typing import Literal, Optional
 from pydantic import BaseModel
 
 ChunkStrategy = Literal["fixed", "recursive", "section"]
-EmbedModel = Literal["bge", "gemini"]
+EmbedModel = Literal["bge", "bge_base", "gemini"]
 RetrievalMode = Literal["dense", "bm25", "hybrid"]
+RerankerModel = Literal["bge_reranker", "minilm"]
 
 
 class Section(BaseModel):
@@ -40,6 +41,7 @@ class Config(BaseModel):
     embed: EmbedModel = "bge"
     retrieval: RetrievalMode = "dense"
     rerank: bool = False
+    reranker: RerankerModel = "bge_reranker"
     k: int = 5                  # chunks passed to the LLM
     candidates: int = 30        # candidates before rerank
     prompt_version: str = "answer_v2"

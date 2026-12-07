@@ -55,3 +55,9 @@
 - **What**: Selected `gemini-embedding-001` with `output_dimensionality=768`, `RETRIEVAL_DOCUMENT` for documents, and `RETRIEVAL_QUERY` for queries.
 - **Why**: `text-embedding-004` is superseded/unavailable on the API key; `gemini-embedding-001` is the current recommended Gemini text-embedding model supporting configurable MRL dimensionality (`768` matches the spec's D1 target). Docs: https://ai.google.dev/gemini-api/docs/embeddings.
 - **Alternatives**: `gemini-embedding-2` or native `3072` dimensions; `gemini-embedding-001` at `768` follows D1 directly and fits pgvector HNSW cleanly.
+
+## D1 Update: Local `BAAI/bge-base-en-v1.5` Experiment C Replacement & Gemini Resume Command
+- **What**: Added `BAAI/bge-base-en-v1.5` (768 dims, table `emb_bge_base`, logical id `bge_base`) as a local second embedding model for Experiment C on `section` chunks (`header=False`, `dense`), while keeping `gemini-embedding-001` documented rather than consuming 3 days of 1,000 RPD free-tier quota.
+- **Why**: `gemini-embedding-001` hits a 1,000 requests/day Free-Tier cap (`429 RESOURCE_EXHAUSTED`), requiring 3 daily cycles to index 2,455 section chunks. `BAAI/bge-base-en-v1.5` provides a 768-dim local comparison against `BAAI/bge-small-en-v1.5` (384 dims) with zero API cost.
+- **Resume command for Gemini embeddings (when quota/billing allows)**:
+  `uv run python -m lexrag.index --strategy section --model gemini --header off`

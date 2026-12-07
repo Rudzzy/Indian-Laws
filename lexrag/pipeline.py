@@ -4,6 +4,7 @@ import time
 
 from lexrag.generate import generate_answer
 from lexrag.retrieve import hybrid_search, bm25_search, dense_search, rerank
+from lexrag.retrieve.rerank import reranker_model_name
 from lexrag.types import Answer, Config
 
 
@@ -25,7 +26,7 @@ def answer(question: str, cfg: Config | None = None) -> Answer:
 
     t1 = time.perf_counter()
     if cfg.rerank:
-        retrieved = rerank(question, cands, top=cfg.k)
+        retrieved = rerank(question, cands, top=cfg.k, model_name=reranker_model_name(cfg.reranker))
         t_rerank = (time.perf_counter() - t1) * 1000.0
     else:
         retrieved = cands[: cfg.k]

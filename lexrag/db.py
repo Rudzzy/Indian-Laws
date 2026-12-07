@@ -3,11 +3,24 @@ import logging
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 
-from lexrag.config import BGE_EMBED_DIM, DATABASE_URL, GEMINI_EMBED_DIM
+from lexrag.config import BGE_BASE_EMBED_DIM, BGE_EMBED_DIM, DATABASE_URL, GEMINI_EMBED_DIM
+from lexrag.types import EmbedModel
 
 logger = logging.getLogger(__name__)
 
 _engine: Engine | None = None
+
+
+_EMBED_TABLES: dict[EmbedModel, str] = {
+    "bge": "emb_bge",
+    "bge_base": "emb_bge_base",
+    "gemini": "emb_gemini",
+}
+
+
+def embed_table_for(model: EmbedModel) -> str:
+    """Return pgvector table name for the given embedding model."""
+    return _EMBED_TABLES[model]
 
 
 def get_engine() -> Engine:
@@ -46,6 +59,13 @@ def init_db(engine: Engine | None = None) -> None:
       PRIMARY KEY (chunk_id, with_header)
     );
 
+    CREATE TABLE IF NOT EXISTS emb_bge_base (
+      chunk_id INT REFERENCES chunks ON DELETE CASCADE,
+      with_header BOOLEAN NOT NULL,
+      embedding VECTOR({BGE_BASE_EMBED_DIM}) NOT NULL,
+      PRIMARY KEY (chunk_id, with_header)
+    );
+
     CREATE TABLE IF NOT EXISTS emb_gemini (
       chunk_id INT REFERENCES chunks ON DELETE CASCADE,
       with_header BOOLEAN NOT NULL,
@@ -54,6 +74,7 @@ def init_db(engine: Engine | None = None) -> None:
     );
 
     CREATE INDEX IF NOT EXISTS emb_bge_hnsw ON emb_bge USING hnsw (embedding vector_cosine_ops);
+    CREATE INDEX IF NOT EXISTS emb_bge_base_hnsw ON emb_bge_base USING hnsw (embedding vector_cosine_ops);
     CREATE INDEX IF NOT EXISTS emb_gemini_hnsw ON emb_gemini USING hnsw (embedding vector_cosine_ops);
     """
     with eng.begin() as conn:

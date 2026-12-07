@@ -17,6 +17,8 @@ logger = logging.getLogger(__name__)
 
 def _cfg_key(cfg_dict: dict[str, Any], retrieval_only: bool) -> dict[str, Any]:
     d = dict(cfg_dict)
+    if d.get("reranker") == "bge_reranker":
+        d.pop("reranker", None)
     if retrieval_only:
         d.pop("prompt_version", None)
     return d
