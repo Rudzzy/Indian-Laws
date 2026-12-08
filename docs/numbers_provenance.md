@@ -15,4 +15,5 @@ Every number in `README.md` and where it comes from. "Dev table" rows come from 
 | 5 of 51 failures under C2; "about 4 questions" lead | `results/20261207T154816Z_54000f4e.json` per_item; difference in correctness (0.912 - 0.833) x 51 |
 | 2,165 active sections, 96 repealed, 14/14 Acts | `docs/parse_report.md`, `data/processed/sections.jsonl` |
 | 60 dev / 20 test, 51 / 17 answerable | `data/eval/dev.jsonl`; test counts are structural only (validator), test contents not read |
-| Test results | pending (T20): will be `results/test_run_*.json` |
+| Test table (baseline and final rows, counts, 5 baseline judge errors, 14 of 17 judged) | `results/test_run_20261208T081715Z.json` (`runs.<name>.aggregate`, per_item judge_metrics) |
+| Dev final correctness 0.912, citation 0.975 / 0.824 (comparison sentences) | `results/20261207T154816Z_54000f4e.json` |

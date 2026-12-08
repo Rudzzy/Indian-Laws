@@ -36,7 +36,16 @@ Corpus: RTI 2005, Consumer Protection 2019, IT 2000, DPDP 2023, PWDVA 2005, BNS 
 
 Refusal accuracy is reported with false-refusal rate: refusing every question would score 1.000 on the first and fail on the second. C2 was chosen by a rule fixed before any test run (`docs/decisions.md`, entry R5; `configs/final.json`). It leads the next best configuration by about 4 questions out of 51, so treat the ranking as suggestive, not conclusive. C2 costs about 28.6 s per query for retrieval and reranking on the CPU-only development laptop (C1: 0.07 s, C3: 4.0 s; `results/latency_retrieval.json`, 10 queries, no cache), so the API defaults to dense and offers reranking as an "accurate mode".
 
-**Test set** (20 questions: 17 answerable, 3 unanswerable): **pending.** It will be run once for the baseline and the final config (`eval/run_final.py`), and filled in here without any change to code or config.
+**Test set** (20 questions: 17 answerable, 3 unanswerable), run **once** for the baseline and the pre-registered final config (`results/test_run_20261208T081715Z.json`; no code or config changed afterwards). Counts are tiny: one answerable question is about 6 points.
+
+| Config | recall@5 (any) | MRR | correct | faithful | false refusal | refusal accuracy | cite validity | cite precision | judge errors |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Baseline (recursive, dense) | 0.765 (13/17) | 0.554 | 0.750 (**14 of 17 judged**) | 1.000 | 0.118 (2/17) | 1.000 (3/3) | 1.000 | 0.803 | 5 |
+| **Final (C2)** | 0.882 (15/17) | 0.696 | 0.824 (17 of 17) | 1.000 | 0.118 (2/17) | 1.000 (3/3) | 0.889 | 0.718 | 0 |
+
+- **Baseline judge errors:** 3 baseline items (test_002 to test_004, 5 failed judge calls) were judged while the free-tier daily quota was exhausted, so their judge calls failed. They are counted, not dropped, and the baseline correctness above is over the 14 answerable items that were judged. The final config has no judge errors. The baseline-vs-final correctness comparison is therefore not like for like.
+- The final config beats the baseline on retrieval (recall and MRR) and on judged correctness, but the gaps are 2 to 3 questions out of 17 and are not statistically meaningful. False-refusal rates are equal. Final citation validity on test (0.889) and citation precision (0.718) are lower than on dev (0.975 / 0.824); no reason is established.
+- Dev correctness of the final config (0.912) was higher than its test correctness (0.824); with this sample size both are consistent with the same underlying rate.
 
 ### Retrieval ablations (dev, retrieval metrics only, no LLM)
 
