@@ -63,7 +63,7 @@
   `uv run python -m lexrag.index --strategy section --model gemini --header off`
 
 ## D6: Exact dense search (replaces approximate HNSW scan) and re-run of all retrieval results
-- **What**: `lexrag/retrieve/dense.py` now runs `SET LOCAL enable_indexscan = off` so pgvector does an exact cosine scan. All earlier results (baseline, ablations A-E3, generate-only k sweep) were archived in `results/_superseded_hnsw/` and regenerated.
+- **What**: `lexrag/retrieve/dense.py` now runs `SET LOCAL enable_indexscan = off` so pgvector does an exact cosine scan. All earlier results (baseline, ablations A-E3, generate-only k sweep) were discarded (kept only in git history) and regenerated.
 - **Why**: Found while starting R4: the same section/dense/k=5 config gave recall@5 0.902 in the ablation run but 0.882 in a later run (top-5 differed at ranks 4-5 on ~10 questions, identical scores). The HNSW index spans all chunk strategies and the strategy/header filter is applied after the approximate scan, so results were run-dependent. That violates the "repeat run = identical metrics" rule and means the earlier published ablation numbers (e.g. section/dense 0.902, hybrid+rerank30 0.922) were partly approximate-search noise.
 - **Alternatives**: raise `hnsw.ef_search` (still approximate, post-filter issue remains); per-strategy tables (schema change). Exact scan over a few thousand vectors costs ~ms.
 - **Impact**: earlier numbers (including section/dense 0.902 and hybrid+rerank/30 0.922) are superseded; the old result files were removed from the repo in the final cleanup and remain only in git history. Rerank cache was moved aside before the re-run so latencies are uncached.
