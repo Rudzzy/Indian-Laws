@@ -85,16 +85,22 @@ Under C2, 5 of 51 answerable dev questions are not fully correct, all of them re
 
 ## Run it
 
+Requires Docker Desktop, [uv](https://docs.astral.sh/uv/), Node 20+, and a free [Gemini API key](https://aistudio.google.com/apikey). The parsed Act text is committed (`data/processed/`), so no PDFs are needed.
+
 ```bash
-cp .env.example .env              # add GEMINI_API_KEY
-uv sync && docker compose up -d db
-make ingest && make index         # needs the Act PDFs in data/raw/ (not distributed)
-uv run uvicorn lexrag.api:app     # or: docker compose up
-cd frontend && npm ci && npm run dev
+cp .env.example .env                  # then put your key in GEMINI_API_KEY
+docker compose up -d db               # Postgres + pgvector on localhost:5433
+uv sync
+uv run python -m lexrag.index --strategy section --model bge --header off   # one-time, embeds ~2.4k sections locally (CPU, several minutes)
+uv run uvicorn lexrag.api:app --port 8000
 ```
 
-`make test` runs the unit tests (no network); `make smoke` runs the CI retrieval smoke check; `make eval-dev` runs the dev retrieval evaluation. Dev judged runs: `uv run python -m eval.run_eval --split dev --config configs/final.json`. `POST /ask` takes `{"question": ..., "rerank": true}` for accurate mode.
+In a second terminal: `cd frontend && npm ci && npm run dev`, then open http://localhost:5173 (API docs at http://localhost:8000/docs).
+
+`POST /ask` takes `{"question": "..."}`; add `"rerank": true` for accurate mode (slow on CPU, downloads the reranker on first use). Each question makes one Gemini call; the free tier allows about 500 per day.
+
+Checks without any API key: `uv run pytest -q` (unit tests) and `uv run python -m eval.smoke_eval --mode cached` (retrieval smoke check). Dev evaluation: `uv run python -m eval.run_eval --split dev --config configs/final.json` (uses Gemini calls). Re-parsing the Acts from PDFs (`make ingest`) is optional and needs the PDFs in `data/raw/`.
 
 ## Design decisions
 
-Every non-trivial decision, with alternatives, is logged in `docs/decisions.md`; the evaluation rules are in `AGENTS.md`.
+Every non-trivial decision, with alternatives, is logged in `docs/decisions.md`.
