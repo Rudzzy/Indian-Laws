@@ -11,10 +11,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml uv.lock ./
-RUN pip install --no-cache-dir uv && uv pip install --system --no-cache .
-
+COPY pyproject.toml uv.lock README.md ./
 COPY lexrag ./lexrag
+RUN pip install --no-cache-dir uv && pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && uv pip install --system --no-cache .
+
 COPY eval ./eval
 COPY configs ./configs
 COPY data/manifest.csv ./data/manifest.csv
