@@ -66,7 +66,7 @@
 - **What**: `lexrag/retrieve/dense.py` now runs `SET LOCAL enable_indexscan = off` so pgvector does an exact cosine scan. All earlier results (baseline, ablations A-E3, generate-only k sweep) were archived in `results/_superseded_hnsw/` and regenerated.
 - **Why**: Found while starting R4: the same section/dense/k=5 config gave recall@5 0.902 in the ablation run but 0.882 in a later run (top-5 differed at ranks 4-5 on ~10 questions, identical scores). The HNSW index spans all chunk strategies and the strategy/header filter is applied after the approximate scan, so results were run-dependent. That violates the "repeat run = identical metrics" rule and means the earlier published ablation numbers (e.g. section/dense 0.902, hybrid+rerank30 0.922) were partly approximate-search noise.
 - **Alternatives**: raise `hnsw.ef_search` (still approximate, post-filter issue remains); per-strategy tables (schema change). Exact scan over a few thousand vectors costs ~ms.
-- **Impact**: numbers in HANDOFF.md section 7 are superseded; the old table is kept at `results/_superseded_hnsw/ablations_summary_hnsw_approx.csv` for transparency. Rerank cache was moved aside before the re-run so latencies are uncached.
+- **Impact**: earlier numbers (including section/dense 0.902 and hybrid+rerank/30 0.922) are superseded; the old result files were removed from the repo in the final cleanup and remain only in git history. Rerank cache was moved aside before the re-run so latencies are uncached.
 
 ## D6: Ablation chain-base ranking changed to (recall@5 any, MRR, recall@5 all)
 - **What**: `_primary_score` in `eval/run_ablations.py` now ranks by recall_any, then MRR, then recall_all (was any, all, MRR).
@@ -79,13 +79,13 @@
 - **Alternatives**: chain on bge_base (slower, larger, no demonstrated gain); statistical tolerance rule.
 
 ## D6: `.cache/eval` checkpoints are not valid across code changes (second re-run)
-- **What**: Moved `.cache/eval` aside and archived the interim results (`results/_superseded_stale_ckpt/`), then re-ran ablations and judged runs from scratch (LLM, embedding and rerank-score caches kept; they are keyed by exact input so remain valid).
+- **What**: Moved `.cache/eval` aside, discarded the interim results (kept only in git history), then re-ran ablations and judged runs from scratch (LLM, embedding and rerank-score caches kept; they are keyed by exact input so remain valid).
 - **Why**: After the exact-search fix, `run_eval` replayed per-item checkpoints keyed only by config hash, so several "regenerated" results still contained approximate-search retrieval (e.g. hybrid+rerank/30 showed recall 0.922 in the ablation but 0.902 in the judged run; a direct re-run replayed the stale checkpoint, latency identical to the digit). The mix of old and new retrieval was the cause.
 - **Follow-up**: checkpoint key should include a code/index version; not changing the code now (out of scope), but any retrieval code change requires clearing `.cache/eval`.
 
 ## R5: Pre-registered final configuration = C2
 - **What**: `configs/final.json` = section chunks / header off / bge-small / hybrid (RRF) / `bge-reranker-base` over 30 candidates / k=5 / `answer_v2`. Test is run once for two configs: `configs/baseline.json` (recursive/dense) and `configs/final.json`.
-- **Rule (fixed before any test run, from HANDOFF section 9 R5)**: highest dev correctness subject to false-refusal <= baseline's and refusal accuracy = 1.0; if within 3 points, pick the faster/simpler.
+- **Rule (fixed before any test run, from the project handoff notes, task R5)**: highest dev correctness subject to false-refusal <= baseline's and refusal accuracy = 1.0; if within 3 points, pick the faster/simpler.
 - **Dev evidence (judged, answer_v2, judge `gemini-2.5-flash`, 51 answerable + 9 unanswerable)**: baseline corr 0.833 / FR 0.059; C1 0.824 / 0.078; **C2 0.912 / 0.039**; C3 0.814 / 0.078 (1 judge error); refusal accuracy 1.0 for all. C2 beats the next best by ~8 points (~4 of 51 questions) so the tie rule does not apply. Files: see `results/` (C1 `*_ce26845e`, C2 `*_54000f4e`, baseline `*_9e224*`, C3 `*_df621*`).
 - **Caveats**: single dev set, one question ~2 points; judge is same family as generator (kappa 0.66 as-saved, see `docs/judge_validation.md`); C2 costs ~28 s/query on the CPU laptop (`results/latency_retrieval.json`) versus ~0.07 s for C1, so the demo should expose rerank as a switch and default to dense for responsiveness. k=3/8 were not judged (quota/time); k=5 stays.
 - **Alternatives**: ship C1 (fast, 9 points lower on dev correctness).
